@@ -8,6 +8,7 @@ import { KineticTitle } from '@/components/motion/KineticTitle';
 import { auth } from '@/lib/auth';
 import { formatTrtDate, gameDay, puzzleNumber } from '@/lib/date';
 import { getDb } from '@/lib/db';
+import { guestHomePuzzles } from '@/lib/guestCache';
 import { liveStreak } from '@/lib/game/streak';
 import { playSessions, puzzles, users } from '@/lib/schema';
 import { DIFFICULTIES } from '@/lib/types';
@@ -18,16 +19,18 @@ export default async function HomePage() {
   const db = getDb();
   const today = gameDay();
 
-  // Bulmaca listesi ile oturum kimliği birbirini beklemiyor — paralel.
+  // Oturum çerezden okunur (JWT), veritabanına gitmez. Girişsiz ziyaret —
+  // botlar dahil — bulmaca listesini önbellekten alır ve Neon'u hiç
+  // uyandırmaz (bkz. lib/guestCache.ts). Oyuncu canlı sorguya gider.
   // `entries` JSONB'i eskiden yalnızca uzunluğu için TAMAMEN çekiliyordu;
   // 10×10'da bu, sayfa başına onlarca kilobayt boşa taşınan ipucu metniydi.
-  const [rows, session] = await Promise.all([
-    db.select({
+  const session = await auth();
+  const rows = session
+    ? await db.select({
       id: puzzles.id, difficulty: puzzles.difficulty, size: puzzles.size,
       wordCount: sql<number>`jsonb_array_length(${puzzles.entries})`,
-    }).from(puzzles).where(eq(puzzles.date, today)),
-    auth(),
-  ]);
+    }).from(puzzles).where(eq(puzzles.date, today))
+    : await guestHomePuzzles(today);
 
   const userId = session ? Number(session.user.id) : null;
   const sessionByPuzzle = new Map<number, { status: string; durationMs: number | null }>();

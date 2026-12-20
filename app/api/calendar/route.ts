@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { currentUserId } from '@/lib/auth';
-import { CALENDAR_GRID_CELLS, isValidGameDate } from '@/lib/date';
+import { CALENDAR_GRID_CELLS, gameDay, isValidGameDate } from '@/lib/date';
 import { getDb } from '@/lib/db';
 import { getCalendarDays } from '@/lib/game/calendar';
+import { guestCalendarDays } from '@/lib/guestCache';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,10 @@ export async function GET(req: Request): Promise<NextResponse> {
     return NextResponse.json({ error: 'Aralık çok geniş.' }, { status: 400 });
   }
 
-  const days = await getCalendarDays(getDb(), { from, to, userId: await currentUserId() });
+  // Misafirde işaretler kişiye özel değil: önbellekten, Neon'u uyandırmadan.
+  const userId = await currentUserId();
+  const days = userId === null
+    ? await guestCalendarDays(from, to, gameDay())
+    : await getCalendarDays(getDb(), { from, to, userId });
   return NextResponse.json({ days });
 }
