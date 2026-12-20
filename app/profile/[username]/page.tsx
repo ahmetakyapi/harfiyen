@@ -9,6 +9,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { getDb } from '@/lib/db';
 import { CALENDAR_DAYS, getProfileStats } from '@/lib/game/stats';
+import { guestProfileStats } from '@/lib/guestCache';
 import { formatDuration } from '@/lib/share';
 import { TR_WEEKDAY_SHORT, addDays, formatTrtDate, gameDay, weekdayIndex } from '@/lib/date';
 import { normalizeUsername } from '@/lib/tr';
@@ -19,7 +20,11 @@ import { KineticTitle } from '@/components/motion/KineticTitle';
 export const dynamic = 'force-dynamic';
 
 // generateMetadata ve sayfa aynı isteği paylaşsın diye önbelleklenir.
-const loadStats = cache((username: string) => getProfileStats(getDb(), username));
+// Girişsiz bakış (botlar dahil) Vercel önbelleğinden gelir ve Neon'u
+// uyandırmaz (bkz. lib/guestCache.ts); giriş yapmış oyuncu canlı veriyi görür.
+const loadStats = cache(async (username: string) => (
+  (await auth()) ? getProfileStats(getDb(), username) : guestProfileStats(username)
+));
 
 export async function generateMetadata({ params }: { params: { username: string } }): Promise<Metadata> {
   const stats = await loadStats(normalizeUsername(params.username));

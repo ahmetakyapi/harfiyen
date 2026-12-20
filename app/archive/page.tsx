@@ -4,6 +4,7 @@ import { AutoRefresh } from '@/components/layout/AutoRefresh';
 import { ArchiveGallery } from '@/components/archive/ArchiveGallery';
 import { LAUNCH_DATE, addDays, gameDay, isValidGameDate } from '@/lib/date';
 import { getDb } from '@/lib/db';
+import { guestArchiveDates } from '@/lib/guestCache';
 import { archivePageOf } from '@/lib/game/calendar';
 import { playSessions, puzzles } from '@/lib/schema';
 
@@ -35,9 +36,9 @@ export default async function ArchivePage({ searchParams }: {
   // Sayfalama SQL'de: eskiden tüm geçmiş günler tek seferde çekiliyordu; arşiv
   // her gün bir satır büyüdüğünden hem sorgu hem DOM sınırsız şişerdi.
   //
-  // Üçü de birbirinden bağımsız, o yüzden PARALEL. Gün listesi normalde
-  // `safePage`i (yani toplam sayfa sayısını) beklemek zorundaydı; onun yerine
-  // istenen sayfa iyimser biçimde çekiliyor. Sıra dışı tek durum — URL'de
+  // Toplam ve gün listesi birbirinden bağımsız, o yüzden PARALEL. Gün listesi
+  // normalde `safePage`i (yani toplam sayfa sayısını) beklemek zorundaydı; onun
+  // yerine istenen sayfa iyimser biçimde çekiliyor. Sıra dışı tek durum — URL'de
   // var olmayan bir sayfa numarası — aşağıda tek ek sorguyla toparlanıyor.
   const pageOffset = (p: number): number => (p - 1) * PAGE_SIZE;
   const datesQuery = (p: number): Promise<{ date: string }[]> => db
@@ -46,17 +47,32 @@ export default async function ArchivePage({ searchParams }: {
     .orderBy(desc(puzzles.date))
     .limit(PAGE_SIZE).offset(pageOffset(p));
 
-  const [[{ total }], firstTry, session] = await Promise.all([
-    db.select({ total: sql<number>`count(distinct ${puzzles.date})` })
-      .from(puzzles).where(lt(puzzles.date, today)),
-    datesQuery(page),
-    auth(),
-  ]);
-  const totalDays = Number(total);
+  const session = await auth();
+  let totalDays: number;
+  let safePage: number;
+  let dates: string[];
+  if (!session) {
+    // Girişsiz ziyaret (botlar dahil) gün listesini önbellekten alır ve
+    // Neon'u uyandırmaz (bkz. lib/guestCache.ts). Gün listesi kişiye özel
+    // değil; oyuncunun ✓ işaretleri aşağıda yalnızca girişte çekiliyor.
+    const first = await guestArchiveDates(today, pageOffset(page), PAGE_SIZE);
+    totalDays = first.total;
+    safePage = Math.min(page, Math.max(1, Math.ceil(totalDays / PAGE_SIZE)));
+    dates = safePage === page
+      ? first.dates
+      : (await guestArchiveDates(today, pageOffset(safePage), PAGE_SIZE)).dates;
+  } else {
+    const [[{ total }], firstTry] = await Promise.all([
+      db.select({ total: sql<number>`count(distinct ${puzzles.date})` })
+        .from(puzzles).where(lt(puzzles.date, today)),
+      datesQuery(page),
+    ]);
+    totalDays = Number(total);
+    safePage = Math.min(page, Math.max(1, Math.ceil(totalDays / PAGE_SIZE)));
+    const dateRows = safePage === page ? firstTry : await datesQuery(safePage);
+    dates = dateRows.map((r) => r.date);
+  }
   const pageCount = Math.max(1, Math.ceil(totalDays / PAGE_SIZE));
-  const safePage = Math.min(page, pageCount);
-  const dateRows = safePage === page ? firstTry : await datesQuery(safePage);
-  const dates = dateRows.map((r) => r.date);
 
   // `${date}:${difficulty}` → tamamlanan oturumun süresi. Yalnızca bu
   // sayfadaki günler sorgulanır.

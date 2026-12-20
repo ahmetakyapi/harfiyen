@@ -6,6 +6,7 @@ import { LAUNCH_DATE, addDays, formatTrtDate, formatTrtWeekday, gameDay } from '
 import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { getDb } from '@/lib/db';
 import { getLeaderboard } from '@/lib/game/leaderboard';
+import { guestLeaderboardPast, guestLeaderboardToday } from '@/lib/guestCache';
 import { DIFFICULTIES, type Difficulty } from '@/lib/types';
 import { DateJump } from '@/components/calendar/DateJump';
 import { DifficultyTabs } from '@/components/leaderboard/DifficultyTabs';
@@ -29,7 +30,13 @@ export default async function LeaderboardPage({ searchParams }: {
     ? (searchParams.difficulty as Difficulty) : 'easy';
   const session = await auth();
   const userId = session ? Number(session.user.id) : null;
-  const board = await getLeaderboard(getDb(), { date, difficulty, userId });
+  // Girişsiz bakış (botlar dahil) önbellekten gelir, Neon'u uyandırmaz.
+  // Oyuncunun kendi sırası kişiye özel olduğundan o yol canlı kalır.
+  const board = userId !== null
+    ? await getLeaderboard(getDb(), { date, difficulty, userId })
+    : date === today
+      ? await guestLeaderboardToday(date, difficulty)
+      : await guestLeaderboardPast(date, difficulty);
 
   // Bu bölümü henüz bitirmemiş oyuncuya doğrudan oynama çağrısı gösterilir:
   // sıralamaya bakmanın en doğal devamı "ben de deneyeyim"dir, oysa oyuncu
