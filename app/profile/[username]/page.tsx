@@ -26,8 +26,8 @@ const loadStats = cache(async (username: string) => (
   (await auth()) ? getProfileStats(getDb(), username) : guestProfileStats(username)
 ));
 
-export async function generateMetadata({ params }: { params: { username: string } }): Promise<Metadata> {
-  const stats = await loadStats(normalizeUsername(params.username));
+export async function generateMetadata({ params }: { params: Promise<{ username: string }> }): Promise<Metadata> {
+  const stats = await loadStats(normalizeUsername((await params).username));
   if (!stats) return { title: 'Profil' };
   return {
     title: stats.username,
@@ -96,8 +96,8 @@ function StreakCalendar({ calendar }: { calendar: Record<string, number> }) {
   );
 }
 
-export default async function ProfilePage({ params }: { params: { username: string } }) {
-  const stats = await loadStats(normalizeUsername(params.username));
+export default async function ProfilePage({ params }: { params: Promise<{ username: string }> }) {
+  const stats = await loadStats(normalizeUsername((await params).username));
   if (!stats) notFound();
   const session = await auth();
   const isOwn = session?.user?.name === stats.username;

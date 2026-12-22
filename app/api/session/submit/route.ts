@@ -20,7 +20,9 @@ export async function POST(req: Request): Promise<NextResponse> {
     const result = await finishSession(getDb(), { ...parsed.data, identity });
     // Misafirlere önbellekten gösterilen bugünkü sıralama, yeni bitirişle
     // birlikte tazelensin (bkz. lib/guestCache.ts).
-    revalidateTag(TODAY_LEADERBOARD_TAG);
+    // `expire: 0`: Next 16'nın önerdiği 'max' profili bir sonraki ziyaretçiye
+    // eski tabloyu gösterirdi; burada anında geçersiz kılma isteniyor.
+    revalidateTag(TODAY_LEADERBOARD_TAG, { expire: 0 });
     return NextResponse.json(result);
   } catch (err) {
     const res = sessionErrorResponse(err);

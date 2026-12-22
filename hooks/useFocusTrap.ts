@@ -11,7 +11,7 @@ const FOCUSABLE =
  * geri ver. Bunlar olmadan `aria-modal` bir yalan olur — Tab bir tur sonra
  * arkadaki içeriğe kaçar ve geri dönmenin yolu kalmaz.
  */
-export function useFocusTrap(ref: RefObject<HTMLElement>, open: boolean): void {
+export function useFocusTrap(ref: RefObject<HTMLElement | null>, open: boolean): void {
   useEffect(() => {
     if (!open) return;
     const container = ref.current;

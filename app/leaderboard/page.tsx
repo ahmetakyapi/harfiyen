@@ -17,9 +17,10 @@ import { KineticTitle } from '@/components/motion/KineticTitle';
 export const metadata = { title: 'Sıralama' };
 export const dynamic = 'force-dynamic';
 
-export default async function LeaderboardPage({ searchParams }: {
-  searchParams: { date?: string; difficulty?: string };
+export default async function LeaderboardPage(props: {
+  searchParams: Promise<{ date?: string; difficulty?: string }>;
 }) {
+  const searchParams = await props.searchParams;
   const today = gameDay();
   // Tarih iki uçtan da kırpılır: geleceğe bakılamaz (yayınlanmamış bulmaca
   // sızmasın) ve lansmandan öncesine gidilemez (eskiden "önceki gün" oku

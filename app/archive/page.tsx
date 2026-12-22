@@ -17,9 +17,10 @@ export const dynamic = 'force-dynamic';
 // Sayfa başına gün: 3 sütunlu ızgarada tam 4 sıra, 2 sütunda 6 sıra.
 const PAGE_SIZE = 12;
 
-export default async function ArchivePage({ searchParams }: {
-  searchParams: { sayfa?: string; gun?: string };
+export default async function ArchivePage(props: {
+  searchParams: Promise<{ sayfa?: string; gun?: string }>;
 }) {
+  const searchParams = await props.searchParams;
   const db = getDb();
   const today = gameDay();
   // `gun` verilmişse `sayfa`yı EZER: takvimden bir gün seçmek, o günün

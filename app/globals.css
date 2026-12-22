@@ -196,8 +196,8 @@ body::after {
   top: 0;
   z-index: 40;
   background: color-mix(in srgb, var(--paper) 78%, transparent);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   /* Buzlu cam, altından geçen her pikseli her karede yeniden bulanıklaştırır.
      `contain` tarayıcıya "bu kutunun dışına hiçbir şey taşmaz" der ve
      bulanıklık hesabını başlığın kendi kutusuyla sınırlar; `translateZ` de onu

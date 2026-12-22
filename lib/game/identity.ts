@@ -12,7 +12,7 @@ function secret(): string {
 export async function getIdentity(): Promise<Identity> {
   const userId = await currentUserId();
   if (userId !== null) return { userId, anonId: null };
-  const token = cookies().get(ANON_COOKIE)?.value ?? '';
+  const token = (await cookies()).get(ANON_COOKIE)?.value ?? '';
   return { userId: null, anonId: verifyAnonToken(token, secret()) };
 }
 

@@ -4,8 +4,8 @@ import { KineticTitle } from '@/components/motion/KineticTitle';
 
 export const metadata = { title: 'Giriş Yap' };
 
-export default function LoginPage({ searchParams }: { searchParams: { next?: string } }) {
-  const { next } = searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const { next } = await searchParams;
   return (
     <main className="page-enter px-4 py-12">
       <KineticTitle text="Giriş Yap"

@@ -22,16 +22,16 @@ function parseParams(params: Params): { date: string; difficulty: Difficulty } |
   return { date: params.date, difficulty: params.difficulty as Difficulty };
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
-  const parsed = parseParams(params);
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const parsed = parseParams(await params);
   if (!parsed) return { title: 'Bulmaca' };
   return {
     title: `${DIFFICULTY_LABELS[parsed.difficulty]} · ${formatTrtDate(parsed.date)}`,
   };
 }
 
-export default async function PlayPage({ params }: { params: Params }) {
-  const parsed = parseParams(params);
+export default async function PlayPage({ params }: { params: Promise<Params> }) {
+  const parsed = parseParams(await params);
   if (!parsed) notFound();
   const { date, difficulty } = parsed;
   const today = gameDay();
