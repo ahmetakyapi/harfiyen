@@ -53,9 +53,6 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // Zemin rengi <html> üzerinde: atmosfer katmanı (body::after, z-index -1)
-    // kök yığın bağlamında kökün arka planından SONRA, içerikten ÖNCE boyanır.
-    // Renk <body>de kalsaydı katman onun altında kalıp görünmezdi.
     <html lang="tr" className="bg-[var(--paper)]" suppressHydrationWarning>
       <head>
         {/* Açılış perdesine ilk boyamadan ÖNCE karar verilmeli: hidrasyonu

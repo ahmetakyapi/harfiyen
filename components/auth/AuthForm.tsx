@@ -12,8 +12,8 @@ function safeNext(next: string | undefined): string {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
 }
 
-// Odakta çerçeve vurgu rengine döner ve hafifçe "kalkar".
-const INPUT = 'w-full min-h-12 rounded-[0.9rem] border border-[color:color-mix(in_srgb,var(--ink)_38%,transparent)] bg-[var(--paper)] px-3.5 py-2 text-base transition-[border-color,box-shadow] duration-300 focus:border-[var(--accent)] focus:shadow-[0_8px_24px_-16px_var(--accent)]';
+// Odakta çerçeve vurgu rengine döner.
+const INPUT = 'w-full min-h-12 rounded-[0.9rem] border border-[color:color-mix(in_srgb,var(--ink)_38%,transparent)] bg-[var(--paper-raised)] px-3.5 py-2 text-base transition-colors duration-200 focus:border-[var(--accent)]';
 
 export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: string }) {
   const router = useRouter();
@@ -54,8 +54,7 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
 
   return (
     <form onSubmit={submit}
-      className="deal panel flex w-full flex-col gap-5 p-5 shadow-[0_28px_70px_-48px_var(--shade)] sm:p-6"
-      style={{ '--i': 1 } as React.CSSProperties}>
+      className="flex w-full flex-col gap-5">
       <div className="flex flex-col gap-2">
         <label className="font-semibold" htmlFor={`${id}-user`}>Kullanıcı Adı</label>
         <input id={`${id}-user`}
@@ -70,7 +69,7 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
             eskiden ancak gönderdikten sonra geliyordu. */}
         {mode === 'register' && (
           <p id={`${id}-user-hint`} className="text-sm text-[var(--ink-soft)]">
-            En az 3, en çok 20 karakter. Küçük harf, rakam ve alt çizgi kullanabilirsin; Türkçe harf olmaz.
+            3-20 karakter. Türkçe harf ve boşluk olmaz.
           </p>
         )}
       </div>

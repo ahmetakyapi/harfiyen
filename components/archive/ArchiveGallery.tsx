@@ -1,106 +1,119 @@
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ArchiveDayCard } from '@/components/archive/ArchiveDayCard';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DateJump } from '@/components/calendar/DateJump';
-import {
-  formatTrtDayMonth, formatTrtDayNumber, formatTrtMonth, formatTrtWeekday,
-} from '@/lib/date';
-import { DIFFICULTIES } from '@/lib/types';
 import { KineticTitle } from '@/components/motion/KineticTitle';
+import {
+  formatTrtDayMonth, formatTrtDayNumber, formatTrtMonth, formatTrtWeekday, monthOf, TR_WEEKDAY_SHORT, weekdayIndex,
+} from '@/lib/date';
+import { DIFFICULTY_LABELS } from '@/lib/difficulty';
+import { formatDuration } from '@/lib/share';
+import { DIFFICULTIES } from '@/lib/types';
 
-// Arşivin görsel katmanı, veri katmanından ayrı: sayfa yalnızca sorgu atar,
-// yerleşim/tipografi burada. Böylece tasarım gerçek veriye ihtiyaç duymadan
-// da render edilip doğrulanabiliyor.
+const ROW = 'grid grid-cols-[1fr_repeat(3,3.5rem)] min-[360px]:grid-cols-[1fr_repeat(3,3.9rem)] items-center sm:grid-cols-[1fr_repeat(3,7rem)]';
+
+// Arşiv tek bir çizelgedir: satır gün, sütun zorluk. Her hücre doğrudan
+// oyunu açar; çözülmüş olan soluk süresini gösterir, renk yalnız oynanacak olandadır. Görsel katman veriden
+// ayrıdır, sayfa yalnızca sorgu atar.
 export function ArchiveGallery({
-  dates, doneMs, shapes, page, pageCount, totalDays, today, highlight, latest,
+  dates, doneMs, page, pageCount, today, highlight, latest,
 }: {
   dates: string[];
   doneMs: Map<string, number | null>;
-  /** `${date}:${difficulty}` → o bulmacanın siyah/beyaz düzeni. */
-  shapes: Map<string, boolean[][]>;
-  page: number; pageCount: number; totalDays: number;
-  /** Oyun günü — takvimde bundan sonrası "henüz yayınlanmadı". */
+  page: number; pageCount: number;
+  /** Oyun günü: takvimde bundan sonrası "henüz yayınlanmadı". */
   today: string;
-  /** Takvimden seçilerek gelinen gün: kartı işaretlenir. */
+  /** Takvimden seçilerek gelinen gün: satırı işaretlenir. */
   highlight: string | null;
-  /** Arşivin en yeni günü — takvim bu güne kadar seçilebilir. */
+  /** Arşivin en yeni günü: takvim bu güne kadar seçilebilir. */
   latest: string;
 }) {
   const pageHref = (p: number): string => (p <= 1 ? '/archive' : `/archive?sayfa=${p}`);
-  const solvedOnPage = dates.filter((d) => DIFFICULTIES.every((x) => doneMs.has(`${d}:${x}`))).length;
+  const months = [...new Set(dates.map(monthOf))];
 
   return (
     <>
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <header>
+        <div className="flex items-center justify-between gap-4">
           <KineticTitle text="Arşiv" className="page-title" />
-          <p className="rise mt-2 max-w-[44ch] text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
-            {totalDays > 0 && `${totalDays} günde ${totalDays * 3} bulmaca. `}Buradaki oyunlar sıralamaya girmez.
-          </p>
+          {/* Sayfa sayfa ay öncesine gitmek onlarca tık ediyordu. */}
+          {dates.length > 0 && (
+            <div className="-mr-3 shrink-0 text-[var(--accent)]">
+              <DateJump selected={highlight ?? latest} today={today} maxSelectable={latest}
+                hrefPattern="/archive?gun={date}#gun-{date}"
+                label={<span className="font-semibold">Güne Git</span>} />
+            </div>
+          )}
         </div>
-        {/* 12'şer sayfalarda ay öncesine gitmek onlarca tık ediyordu. */}
-        {totalDays > 0 && (
-          <div className="rise w-fit rounded-[0.9rem] border border-[var(--line)] bg-[var(--paper-raised)]" style={{ '--i': 3 } as React.CSSProperties}>
-            <DateJump selected={highlight ?? latest} today={today} maxSelectable={latest}
-              hrefPattern="/archive?gun={date}#gun-{date}"
-              label={<span className="text-sm font-semibold">Güne Git</span>} />
-          </div>
-        )}
+        <p className="rise mt-2 text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
+          Buradaki oyunlar sıralamaya girmez.
+        </p>
       </header>
-      {(highlight || solvedOnPage > 0) && (
-        <p role="status" className="mt-4 text-sm text-[var(--ink-soft)]">
-          {highlight
-            ? dates.includes(highlight)
-              ? `${formatTrtDayMonth(highlight)} aşağıda işaretlendi.`
-              : `${formatTrtDayMonth(highlight)} için bulmaca yok. En yakın günler aşağıda.`
-            : `Bu sayfadaki ${solvedOnPage} günü eksiksiz bitirdin.`}
+      {highlight && !dates.includes(highlight) && (
+        <p role="status" className="mt-4 text-[var(--ink-soft)]">
+          {formatTrtDayMonth(highlight)} için bulmaca yok. En yakın günler aşağıda.
         </p>
       )}
 
       {dates.length === 0 && (
-        <div className="panel mt-8 px-5 py-14 text-center">
+        <div className="py-20 text-center">
           <p className="font-display text-2xl">Arşiv Henüz Boş</p>
           <p className="mt-2 text-[var(--ink-soft)]">Bugünün bulmacaları yarın sabah buraya taşınır.</p>
           <Link href="/" className="btn btn-primary mt-6">Bugünün Bulmacaları</Link>
         </div>
       )}
 
-      <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
-        {/* İlk sıra sayfa açılırken dağıtılır; sonrakiler kaydırdıkça gazete
-            sayfası gibi üst kenarından katlanarak açılır (saf CSS, bkz.
-            .reveal-fold). Animasyon sarmalayıcıda: kartın kendi hover
-            transform'u ile çakışmasın. */}
-        {dates.map((date, i) => (
-          <div key={date} className={i < 3 ? 'deal' : 'reveal-fold'}
-            style={{ '--i': i, '--tilt': (i % 3) - 1 } as React.CSSProperties}>
-            <ArchiveDayCard date={date} highlighted={date === highlight}
-              dayNumber={formatTrtDayNumber(date)}
-              weekday={formatTrtWeekday(date)}
-              monthName={formatTrtMonth(date)}
-              shapes={shapes} doneMs={doneMs} />
+      {months.map((month, m) => (
+        <section key={month} className="mt-10">
+          <div className={`${ROW} px-3 pb-2 sm:px-4`}>
+            <h2 className="whitespace-nowrap font-display text-lg sm:text-2xl">{formatTrtMonth(`${month}-01`)}</h2>
+            {m === 0 && DIFFICULTIES.map((d) => (
+              <span key={d} aria-hidden className="text-center text-sm text-[var(--ink-soft)]">{DIFFICULTY_LABELS[d]}</span>
+            ))}
           </div>
-        ))}
-      </div>
+          <ul>
+            {dates.filter((date) => monthOf(date) === month).map((date) => (
+              <li key={date} id={`gun-${date}`}
+                className={`${ROW} min-h-14 scroll-mt-24 rounded-[0.9rem] px-3 sm:px-4 ${date === highlight ? 'bg-[var(--row-me)]' : ''}`}>
+                <span className="flex min-w-0 items-baseline gap-2.5">
+                  <span className="w-7 shrink-0 font-display text-2xl font-semibold tabular-nums">{formatTrtDayNumber(date)}</span>
+                  <span className="text-[var(--ink-soft)] max-[359px]:hidden">{formatTrtWeekday(date)}</span>
+                  <span aria-hidden className="text-[var(--ink-soft)] min-[360px]:hidden">{TR_WEEKDAY_SHORT[weekdayIndex(date)]}</span>
+                </span>
+                {DIFFICULTIES.map((d) => {
+                  const key = `${date}:${d}`;
+                  const ms = doneMs.get(key) ?? null;
+                  const done = doneMs.has(key);
+                  return (
+                    <Link key={d} href={`/play/${date}/${d}`}
+                      aria-label={`${formatTrtDayMonth(date)} ${DIFFICULTY_LABELS[d]}${done ? ', çözüldü' : ', oyna'}`}
+                      className={`flex min-h-11 items-center justify-center gap-1 rounded-[0.65rem] transition-colors hover:bg-[var(--row-hover)] ${
+                        done ? 'font-mono text-sm tabular-nums text-[var(--ink-soft)] sm:text-base' : 'font-semibold text-[var(--accent)]'
+                      }`}>
+                      {done
+                        ? <>{ms !== null ? formatDuration(ms) : <Check className="h-4 w-4" strokeWidth={3} />}</>
+                        : 'Oyna'}
+                    </Link>
+                  );
+                })}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       {pageCount > 1 && (
-        <nav aria-label="Arşiv sayfaları" className="mt-10 flex items-center justify-center gap-3">
+        <nav aria-label="Arşiv sayfaları" className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           {page > 1
-            ? <Link href={pageHref(page - 1)} rel="prev"
-                className="btn btn-secondary btn-sm sm:w-[8.5rem] sm:px-0">
+            ? <Link href={pageHref(page - 1)} rel="prev" className="btn btn-quiet btn-sm justify-self-start">
                 <ChevronLeft aria-hidden className="h-4 w-4" /> Daha Yeni
               </Link>
-            : <span aria-hidden className="hidden sm:block sm:h-11 sm:w-[8.5rem]" />}
-
-          <span className="shrink-0 text-center font-mono text-sm tabular-nums text-[var(--ink-soft)]">
-            {page} / {pageCount}
-          </span>
-
+            : <span />}
+          <span className="text-sm tabular-nums text-[var(--ink-soft)]">{page} / {pageCount}</span>
           {page < pageCount
-            ? <Link href={pageHref(page + 1)} rel="next"
-                className="btn btn-secondary btn-sm sm:w-[8.5rem] sm:px-0">
+            ? <Link href={pageHref(page + 1)} rel="next" className="btn btn-quiet btn-sm justify-self-end">
                 Daha Eski <ChevronRight aria-hidden className="h-4 w-4" />
               </Link>
-            : <span aria-hidden className="hidden sm:block sm:h-11 sm:w-[8.5rem]" />}
+            : <span />}
         </nav>
       )}
     </>

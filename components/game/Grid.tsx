@@ -6,12 +6,12 @@ import { cellsOf } from '@/hooks/useGameState';
 import type { ClientPuzzle, Letters } from '@/lib/types';
 import type { Selection } from '@/hooks/useGameState';
 
-export const GRID_PAD = 3;
+export const GRID_PAD = 2;
 // Giriş dalgasında köşegen başına gecikme; dalganın toplam süresi bundan ve
 // grid boyutundan türetilir (10×10'da ~0.95 sn).
 const ENTER_STEP_MS = 24;
 const ENTER_MS = 500;
-export const GRID_GAP = 2;
+export const GRID_GAP = 1;
 
 /** Kenar boşlukları/aralıklar çıkarıldıktan sonra tek bir hücrenin px kenarı. */
 export function cellSizeOf(gridPx: number, size: number): number {
@@ -73,7 +73,7 @@ export function Grid({
 
   return (
     <div role="grid" aria-label={`${puzzle.size}×${puzzle.size} bulmaca`}
-      className="pointer-events-none grid h-full w-full select-none rounded-2xl border border-[var(--line)] bg-[var(--line)] shadow-[0_24px_60px_-42px_var(--shade)]"
+      className="pointer-events-none grid h-full w-full select-none bg-[var(--grid-line)]"
       style={{
         gridTemplateColumns: `repeat(${puzzle.size}, minmax(0, 1fr))`,
         gap: GRID_GAP, padding: GRID_PAD,
@@ -87,7 +87,7 @@ export function Grid({
           {rowArr.map((isBlack, c) => {
             const key = `${r}:${c}`;
             if (isBlack) {
-              return <div key={key} role="gridcell" aria-hidden className={`cell-void rounded-[3px] ${enterClass}`} style={enterStyle(r, c)} />;
+              return <div key={key} role="gridcell" aria-hidden className={`cell-void ${enterClass}`} style={enterStyle(r, c)} />;
             }
             const isSel = sel.row === r && sel.col === c;
             const isCorrect = correctCells.has(key);
@@ -98,11 +98,11 @@ export function Grid({
             const bg = isSel ? 'bg-[var(--cell-active)]'
               : activeCells.has(key) ? 'bg-[var(--cell-word)]'
               : 'bg-[var(--cell)]';
-            // Seçim yalnızca renkle değil, kalın bir halka + hafif büyütmeyle de
+            // Seçim yalnızca renkle değil, kalın bir halkayla da
             // işaretlenir — renk körlüğünde veya düşük kontrastlı ekranlarda bile
             // "hangi hücredeyim" tek bakışta net olsun.
             const ring = isSel
-              ? 'z-20 scale-[1.08] ring-[3px] ring-inset ring-[var(--accent)] shadow-lg'
+              ? 'z-20 ring-[3px] ring-[var(--accent)]'
               : '';
             const isWrong = wrongCells.has(key);
             return (
@@ -117,17 +117,17 @@ export function Grid({
                   (hintCells.has(key) ? ', ipucuyla açıldı' : '')
                 }
                 style={enterStyle(r, c)}
-                className={`relative aspect-square rounded-[3px] ${bg} ${ring} ${isWrong ? 'cell-wrong' : enterClass} transition-[background-color,transform] duration-100`}>
+                className={`relative aspect-square ${bg} ${ring} ${isWrong ? 'cell-wrong' : enterClass} transition-[background-color,transform] duration-100`}>
                 {isWrong && (
                   // Sarsıntıya renk de eşlik eder: hangi harflerin gideceği
                   // (kilitli olanlar bu kümede yok) tek bakışta belli olsun.
                   <span aria-hidden
-                    className="pointer-events-none absolute inset-0 z-0 rounded-[3px] bg-[var(--wrong-soft)] ring-2 ring-inset ring-[var(--wrong)]" />
+                    className="pointer-events-none absolute inset-0 z-0 bg-[var(--wrong-soft)] ring-2 ring-inset ring-[var(--wrong)]" />
                 )}
                 {isCorrect && (
                   <motion.span
                     key={`wave-${key}`}
-                    className="pointer-events-none absolute inset-0 z-0 rounded-[3px] bg-[var(--correct-soft)]"
+                    className="pointer-events-none absolute inset-0 z-0 bg-[var(--correct-soft)]"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1], delay: (waveIndex.get(key) ?? 0) * 0.03 }}
@@ -136,7 +136,7 @@ export function Grid({
                 {flashCell === key && (
                   <motion.span
                     key={`flash-${key}`}
-                    className="pointer-events-none absolute inset-0 z-0 rounded-[3px] bg-[var(--accent)]"
+                    className="pointer-events-none absolute inset-0 z-0 bg-[var(--accent)]"
                     initial={{ opacity: 0.55 }}
                     animate={{ opacity: 0 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -148,7 +148,7 @@ export function Grid({
                   // sonradan yeşile dönse bile işaret kalır — kim bakarsa baksın
                   // bu harfin ipucuyla geldiği belli olur.
                   <span aria-hidden
-                    className="pointer-events-none absolute right-0 top-0 z-10 rounded-tr-[3px] border-l-transparent border-t-[var(--hint-mark)]"
+                    className="pointer-events-none absolute right-0 top-0 z-10 border-l-transparent border-t-[var(--hint-mark)]"
                     // Altına hücre renginden bağımsız ince bir kâğıt kenarı
                     // çizilir: işaret hangi dolgunun (seçili/aktif/doğru)
                     // üstüne düşerse düşsün kontrast sınırı korunur.
@@ -160,7 +160,7 @@ export function Grid({
                 {numberAt.has(key) && (
                   <span aria-hidden
                     className="pointer-events-none absolute left-[0.09em] top-[0.02em] z-10 font-bold leading-tight text-[var(--ink)]"
-                    style={{ fontSize: '0.28em' }}>
+                    style={{ fontSize: 'min(0.28em, 1.1rem)' }}>
                     {numberAt.get(key)}
                   </span>
                 )}

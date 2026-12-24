@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, eq, gte, sql } from 'drizzle-orm';
 import { addDays, gameDay, trtDate } from '@/lib/date';
 import type { Db } from '@/lib/db';
 import { playSessions, puzzles, users } from '@/lib/schema';
@@ -11,7 +11,6 @@ export type ProfileStats = {
   /** Arşiv (pratik) modunda çözülen FARKLI bulmaca sayısı. */
   practiceSolved: number;
   perDifficulty: Record<Difficulty, { solved: number; bestMs: number | null; avgMs: number | null }>;
-  recent: { date: string; difficulty: Difficulty; durationMs: number }[];
   /** Son 56 gün: tarih → o gün bitirilen zorluk sayısı (0-3). */
   calendar: Record<string, number>;
 };
@@ -34,8 +33,8 @@ export async function getProfileStats(
   const since = addDays(today, -CALENDAR_DAYS);
 
   // Eskiden kullanıcının BÜTÜN oturumları Node'a çekilip orada toplanıyordu;
-  // her sütun aggregate'e taşındı ve dört sorgu paralel gidiyor.
-  const [byDifficulty, recentRows, practiceRows, calendarRows] = await Promise.all([
+  // her sütun aggregate'e taşındı ve üç sorgu paralel gidiyor.
+  const [byDifficulty, practiceRows, calendarRows] = await Promise.all([
     db.select({
       difficulty: puzzles.difficulty,
       solved: sql<number>`count(*)`,
@@ -45,13 +44,6 @@ export async function getProfileStats(
       .innerJoin(puzzles, eq(puzzles.id, playSessions.puzzleId))
       .where(ranked)
       .groupBy(puzzles.difficulty),
-    db.select({
-      date: puzzles.date, difficulty: puzzles.difficulty, durationMs: playSessions.durationMs,
-    }).from(playSessions)
-      .innerJoin(puzzles, eq(puzzles.id, playSessions.puzzleId))
-      .where(ranked)
-      .orderBy(desc(playSessions.submittedAt))
-      .limit(10),
     // Arşivde aynı bulmaca birden çok kez çözülebiliyor: DISTINCT olmadan
     // "çözülen" sayısı tekrar oynamalarla şişerdi.
     db.select({ n: sql<number>`count(distinct ${playSessions.puzzleId})` })
@@ -89,9 +81,6 @@ export async function getProfileStats(
     totalSolved: DIFFICULTIES.reduce((n, d) => n + perDifficulty[d].solved, 0),
     practiceSolved: Number(practiceRows[0]?.n ?? 0),
     perDifficulty,
-    recent: recentRows.map((r) => ({
-      date: r.date, difficulty: r.difficulty, durationMs: r.durationMs ?? 0,
-    })),
     calendar,
   };
 }

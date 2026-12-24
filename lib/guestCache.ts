@@ -3,7 +3,6 @@ import { desc, eq, lt, sql } from 'drizzle-orm';
 import { getDb } from './db';
 import { getCalendarDays } from './game/calendar';
 import { getLeaderboard } from './game/leaderboard';
-import { getDayShapes } from './game/puzzle';
 import { getProfileStats } from './game/stats';
 import { puzzles } from './schema';
 import type { Difficulty } from './types';
@@ -99,14 +98,4 @@ export const guestCalendarDays = unstable_cache(
     getCalendarDays(getDb(), { from, to, userId: null, maxDate: today }),
   ['guest-calendar-days'],
   { revalidate: HOUR },
-);
-
-/**
- * Geçmiş günlerin ızgara biçimleri. Yayınlanmış bir bulmaca değişmez, bu yüzden
- * bir gün boyunca taze sayılır; anahtar gün listesidir.
- */
-export const guestDayShapes = unstable_cache(
-  async (dates: string[]) => getDayShapes(getDb(), dates),
-  ['guest-day-shapes'],
-  { revalidate: 24 * HOUR },
 );

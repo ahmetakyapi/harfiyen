@@ -8,7 +8,7 @@ export async function Header() {
   const session = await auth();
   const initial = session?.user?.name?.charAt(0).toLocaleUpperCase('tr-TR') ?? '';
   return (
-    <header className="site-header border-b border-[var(--line)]">
+    <header className="site-header">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 sm:gap-2.5">
           <Logo className="h-8 w-8 shrink-0" />
@@ -29,13 +29,8 @@ export async function Header() {
               <Link href={`/profile/${session.user.name}`}
                 className="flex items-center gap-2">
                 <span className="sr-only">Profilim: {session.user.name}</span>
-                {/* Profil, imza taş dilinde bir baş harf avatarı: gradyan
-                    çerçeve + krem zemin — her ekran boyutunda görünür,
-                    kullanıcı adı yalnızca geniş ekranda yanında yazar. */}
-                <span className="block h-10 w-10 rounded-full transition-transform duration-500 ease-[var(--ease-expo)] hover:rotate-[-10deg] hover:scale-105 bg-gradient-to-br from-[var(--ladder-2-from)] to-[var(--ladder-2-to)] p-[2px] shadow-sm">
-                  <span className="flex h-full w-full items-center justify-center rounded-full bg-[var(--tile-face)] font-display text-sm font-bold text-[var(--ladder-2-ink)]">
-                    {initial}
-                  </span>
+                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--row-me)] font-display font-semibold transition-colors hover:bg-[var(--cell-word)]">
+                  {initial}
                 </span>
                 <span className="hidden max-w-[7rem] truncate font-medium sm:block">{session.user.name}</span>
               </Link>
@@ -44,8 +39,6 @@ export async function Header() {
           <ThemeToggle />
         </nav>
       </div>
-      {/* Sayfanın ne kadarının okunduğu: kaydırmaya bağlı, saf CSS. */}
-      <span aria-hidden className="scroll-progress" />
     </header>
   );
 }

@@ -48,21 +48,29 @@ Bu kural sahibinin tüm repolarında geçerli (9 Ekim 2026).
   `/archive`, `/login`, `/register`, `/how-to-play`.
 - Hareket sistemi `app/globals.css` → "HAREKET SİSTEMİ" bölümü; bileşenler
   `components/motion/` (Intro = açılış perdesi, RouteCurtain = sayfa geçişi,
-  KineticTitle, Tilt, CountUp, LetterBurst, RollingText). Yalnızca
+  KineticTitle, CountUp, LetterBurst, RollingText). Yalnızca
   opacity/transform canlandır (tek istisna: tema düğmesinin View Transition
-  dairesi). Sayfa girişleri `.rise`/`.deal` (`--i` sırası),
-  kaydırmaya bağlı açılışlar `.reveal`/`.reveal-fold` (saf CSS,
+  dairesi). Sayfa girişleri `.rise` (`--i` sırası),
+  kaydırmaya bağlı açılışlar `.reveal` (saf CSS,
   `animation-timeline: view()`). Giriş animasyonu `backwards` dolgulu biter,
   geride transform bırakmaz. Özel imleç YOK (CellCursor Ekim 2026'da kaldırıldı).
-- Ortak parçalar `app/globals.css` → "ORTAK PARÇALAR": `.btn` + `-primary` (vurgu
-  rengi, ekrandaki tek ana eylem) / `-secondary` / `-danger` / `-sm`, `.panel`,
-  `.page-title`, `.section-title`. Yeni düğme ya da kart elle çizilmez. Vurgu
-  zemininde yazı `--on-accent`, gölge `--shade` (`--ink` koyuda parlar), sayfa
-  boyu renkli panel `--wash`. Sayfa kabı `max-w-6xl px-4`; telefonda ızgaraya
+- Sadelik kuralı (Aralık 2026, sahibinin isteği): her ekran tek soruya cevap
+  verir. Ekranda TEK dolu düğme (`.btn-primary`), en çok bir `.panel`, tek dar
+  sütun (`max-w-2xl`/`3xl`; yalnız açılış `max-w-6xl`). Zemin düz: ışıma, doku,
+  desen, gölgeli kart yok. Ayırma sırası: boşluk, ton, çizgi. Aynı bilgi iki
+  kez yazılmaz. Yeni öğe eklemeden önce neyin çıkacağına bak.
+- Ortak parçalar `app/globals.css` → "ORTAK PARÇALAR": `.btn` + `-primary` /
+  `-secondary` (çerçeveli) / `-quiet` (yalnız yazı) / `-danger` / `-sm`,
+  `.panel`, `.page-title`, `.section-title`. Yeni düğme ya da kart elle
+  çizilmez. Vurgu zemininde yazı `--on-accent`. Telefonda ızgaraya
   `grid-cols-1` ver, yoksa içerik 320 px'te taşar.
-- Görsel dil ızgaranın kendisidir: `components/ui/GridShape.tsx` gerçek
-  bulmacanın siyah/beyaz düzenini çizer (`getDayShapes`, misafirde
-  `guestDayShapes`; harf taşımaz). Dönen anlatım sahneleri `components/howto/`.
+- Zorluk renkle kodlanmaz: adı yazar, ızgarası büyür (6, 8, 10 kare). Renk
+  yalnız anlam taşır: vurgu = eylem, yeşil = çözüldü, `--cell-word` = aktif
+  kelime (ipucu şeridi de aynı ton).
+- Görsel dil bulmacanın kendisidir: `components/ui/GridShape.tsx` günün gerçek
+  siyah/beyaz düzenini çizer (harf taşımaz). Siyah kare `.cell-void` DOLUDUR
+  (`--void`), köşesi yuvarlatılmaz. Dönen anlatım sahneleri
+  `components/howto/Scenes.tsx`.
 - Açılışın oynanabilir tahtası `lib/demo.ts`teki UYDURMA bulmacadır; oraya
   gerçek bir günün kelimelerini koyma, cevapları istemcide durur.
 - Paylaşım görseli `app/opengraph-image.png` durağandır: kahraman bölümü

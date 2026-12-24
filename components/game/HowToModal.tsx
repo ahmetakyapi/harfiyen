@@ -50,15 +50,15 @@ export function HowToModal({ forceOpen = false, onClose }: {
     // Oyun ortasında "?" ile açılınca karşılama dili yersiz: oyuncu zaten
     // oynuyor, kuralları hatırlamak istiyor.
     <div role="dialog" aria-modal="true" aria-label={forceOpen ? 'Nasıl oynanır' : "Harfiyen'e hoş geldin"}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--overlay)] p-4 backdrop-blur-sm">
-      <div ref={panelRef} className="my-auto w-full max-w-md overflow-hidden rounded-[1.4rem] border border-[var(--line)] bg-[var(--paper-raised)] shadow-2xl">
-        <div className="howto-scene grid-paper flex h-44 items-center justify-center border-b border-[var(--line)] bg-[var(--wash)]">
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--overlay)] p-4">
+      <div ref={panelRef} className="my-auto w-full max-w-md overflow-hidden rounded-[1.25rem] bg-[var(--paper-raised)] shadow-2xl">
+        <div className="howto-scene flex items-center justify-center px-6 pt-9">
           <TypeScene size="clamp(2.2rem, 11vw, 3rem)" />
         </div>
         <div className="p-6">
           <KineticTitle as="p" text={forceOpen ? 'Nasıl Oynanır?' : "Harfiyen'e Hoş Geldin"}
             className="font-display text-3xl leading-tight tracking-tight" />
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[var(--ink-soft)] marker:text-[var(--accent)]">
+          <ul className="mt-3 space-y-1.5 text-[var(--ink-soft)]">
             <li>Doğru biten kelime yeşile döner, yanlış kelime kendiliğinden boşalır.</li>
             <li>Aynı kareye ikinci kez dokunursan yön değişir.</li>
             <li>Harf Aç, sürene 15 saniye ekler.</li>
@@ -67,7 +67,7 @@ export function HowToModal({ forceOpen = false, onClose }: {
             <button type="button" onClick={close} ref={closeRef} className="btn btn-primary flex-1">
               {forceOpen ? 'Oyuna Dön' : 'Anladım'}
             </button>
-            <Link href="/how-to-play" className="btn btn-secondary" onClick={close}>Ayrıntılar</Link>
+            <Link href="/how-to-play" className="btn btn-quiet" onClick={close}>Ayrıntılar</Link>
           </div>
         </div>
       </div>

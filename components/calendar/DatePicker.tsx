@@ -162,12 +162,12 @@ export function DatePicker({ selected, today, onSelect, label, maxSelectable }: 
         // `page-enter` animasyonu (transform) taşıyor. Paneli doğrudan body'ye
         // taşımak bu sınıf hatayı kökten kaldırır — hangi sayfaya konursa
         // konsun aynı yerde açılır.
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-sm"
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4"
           onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
           <div ref={panelRef} role="dialog" aria-modal="true" aria-label="Tarih Seç"
             // max-h + iç kaydırma: yatay telefonda ve kısa pencerede gösterge
             // satırı ekranın altında kalmasın.
-            className="max-h-[92dvh] w-full max-w-[22rem] overflow-y-auto overscroll-contain rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper-raised)] px-0.5 pb-2 pt-2 shadow-2xl">
+            className="max-h-[92dvh] w-full max-w-[22rem] overflow-y-auto overscroll-contain rounded-[1.25rem] bg-[var(--paper-raised)] px-0.5 pb-2 pt-2 shadow-2xl">
             {/* Ay başlığı: üç sütun sabit — sınırda ok GİZLENMEZ, disabled olur;
                 yerleşim zıplamaz ve kontrol keşfedilebilir kalır. */}
             <div className="flex items-center justify-between px-2">
@@ -257,7 +257,7 @@ function Cell({
   const complete = total > 0 && done >= total;
 
   // Her durum RENKTEN BAĞIMSIZ ikinci bir sinyal taşır:
-  //  · yok           → çapraz tarama dokusu (oyundaki bloklu hücrenin dili)
+  //  · yok           → soluk dolgu
   //  · yayınlanmadı  → HİÇ döşeme yok (boşluk)
   //  · oynanmamış    → kenarlı düz kâğıt döşeme, alt cetvel yok
   //  · oynanmış      → alt kenarda SAYILABİLİR segmentler (1/3, 2/3, 3/3)
@@ -270,7 +270,7 @@ function Cell({
   const tone = isSelected
     ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
     : state === 'yok'
-      ? 'cell-void text-[color:color-mix(in_srgb,var(--ink-soft)_50%,transparent)]'
+      ? 'bg-[color:color-mix(in_srgb,var(--line)_60%,transparent)] text-[color:color-mix(in_srgb,var(--ink-soft)_50%,transparent)]'
       : state === 'yayinlanmadi'
         ? 'text-[color:color-mix(in_srgb,var(--ink-soft)_30%,transparent)]'
         : complete
@@ -332,7 +332,7 @@ function Legend() {
         Oynadın
       </span>
       <span className={item}>
-        <span aria-hidden className="cell-void h-3.5 w-3.5 rounded-[3px]" />
+        <span aria-hidden className="bg-[color:color-mix(in_srgb,var(--line)_60%,transparent)] h-3.5 w-3.5 rounded-[3px]" />
         Bulmaca Yok
       </span>
     </div>

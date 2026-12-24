@@ -4,7 +4,7 @@ import { AutoRefresh } from '@/components/layout/AutoRefresh';
 import { ArchiveGallery } from '@/components/archive/ArchiveGallery';
 import { LAUNCH_DATE, addDays, gameDay, isValidGameDate } from '@/lib/date';
 import { getDb } from '@/lib/db';
-import { guestArchiveDates, guestDayShapes } from '@/lib/guestCache';
+import { guestArchiveDates } from '@/lib/guestCache';
 import { archivePageOf } from '@/lib/game/calendar';
 import { playSessions, puzzles } from '@/lib/schema';
 
@@ -14,8 +14,8 @@ export const metadata = {
 };
 export const dynamic = 'force-dynamic';
 
-// Sayfa başına gün: 3 sütunlu ızgarada tam 4 sıra, 2 sütunda 6 sıra.
-const PAGE_SIZE = 12;
+// Sayfa başına gün: iki hafta.
+const PAGE_SIZE = 14;
 
 export default async function ArchivePage(props: {
   searchParams: Promise<{ sayfa?: string; gun?: string }>;
@@ -101,15 +101,11 @@ export default async function ArchivePage(props: {
     }
   }
 
-  // Yayınlanmış bir ızgaranın biçimi değişmez: oyuncu da misafir de önbellekten.
-  const shapes = new Map((await guestDayShapes(dates))
-    .map((s) => [`${s.date}:${s.difficulty}`, s.black] as const));
-
   return (
-    <main className="page-enter mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+    <main className="page-enter mx-auto max-w-2xl px-4 pb-20 pt-8 sm:pt-14">
       <AutoRefresh />
-      <ArchiveGallery dates={dates} doneMs={doneMs} shapes={shapes}
-        page={safePage} pageCount={pageCount} totalDays={totalDays}
+      <ArchiveGallery dates={dates} doneMs={doneMs}
+        page={safePage} pageCount={pageCount}
         today={today} highlight={jumpTo} latest={dates[0] ?? addDays(today, -1)} />
     </main>
   );

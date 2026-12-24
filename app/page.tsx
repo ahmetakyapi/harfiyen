@@ -1,10 +1,9 @@
-import { Archive, Trophy } from 'lucide-react';
+import { Flame } from 'lucide-react';
 import Link from 'next/link';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { AutoRefresh } from '@/components/layout/AutoRefresh';
 import { Countdown } from '@/components/home/Countdown';
-import { DailyCard } from '@/components/home/DailyCard';
-import { StreakBadge } from '@/components/home/StreakBadge';
+import { type Daily, NextPuzzle, PuzzleRow } from '@/components/home/DailyCard';
 import { WeekStrip } from '@/components/home/WeekStrip';
 import { Landing } from '@/components/landing/Landing';
 import { KineticTitle } from '@/components/motion/KineticTitle';
@@ -74,83 +73,60 @@ export default async function HomePage() {
     return { date, done: doneByDate.get(date) ?? 0 };
   });
 
-  const doneCount = rows.filter((r) => sessionByPuzzle.get(r.id)?.status === 'completed').length;
-  const allDone = rows.length > 0 && doneCount === rows.length;
-  const totalMs = rows.reduce((sum, r) => sum + (sessionByPuzzle.get(r.id)?.durationMs ?? 0), 0);
+  const daily: Daily[] = DIFFICULTIES.flatMap((d) => {
+    const row = rows.find((r) => r.difficulty === d);
+    if (!row) return [];
+    const played = sessionByPuzzle.get(row.id);
+    return [{
+      difficulty: d, size: row.size, black: row.black as boolean[][],
+      wordCount: Number(row.wordCount), href: `/play/${today}/${d}`,
+      status: played?.status === 'completed' ? 'bitti' : played ? 'devam' : 'yeni',
+      durationMs: played?.durationMs ?? null,
+    }];
+  });
+  // Yarım kalan oyunun süresi işlediği için önce o; yoksa sıradaki en kolay.
+  const next = daily.find((p) => p.status === 'devam') ?? daily.find((p) => p.status === 'yeni');
+  const totalMs = daily.reduce((sum, p) => sum + (p.durationMs ?? 0), 0);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+    <main className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:pt-14">
       <AutoRefresh />
-      <header className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <span aria-hidden className="hero-grid" />
-        <div className="relative">
-          <KineticTitle text="Günün Bulmacaları" className="page-title" />
-          <p className="rise mt-2 text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
-            {formatTrtDate(today)}, {TR_WEEKDAY_LONG[weekdayIndex(today)]}
-          </p>
-        </div>
-        {streak && (
-          <div className="rise relative" style={{ '--i': 3 } as React.CSSProperties}>
-            <StreakBadge current={streak.current} best={streak.best} />
-          </div>
-        )}
-      </header>
+      <KineticTitle text={daily.length > 0 && !next ? 'Bugünlük Bu Kadar' : 'Günün Bulmacaları'} className="page-title" />
+      <p className="rise mt-2 text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
+        {daily.length > 0 && !next
+          ? <>Üçünü <span className="font-mono font-semibold tabular-nums text-[var(--ink)]">{formatDuration(totalMs)}</span> sürede bitirdin. Yenilerine <Countdown /> var.</>
+          : <>{formatTrtDate(today)}, {TR_WEEKDAY_LONG[weekdayIndex(today)]}</>}
+      </p>
 
-      {rows.length === 0 ? (
+      {daily.length === 0 ? (
         <div className="panel mt-8 px-5 py-12 text-center">
           <p className="font-display text-2xl">Bugünün Bulmacaları Hazırlanıyor</p>
           <p className="mt-2 text-[var(--ink-soft)]">Birazdan yeniden bak. O arada arşivden bir bulmaca çözebilirsin.</p>
           <Link href="/archive" className="btn btn-primary mt-6">Arşive Git</Link>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
-          {DIFFICULTIES.map((d, i) => {
-            const row = rows.find((r) => r.difficulty === d);
-            if (!row) return null;
-            const s = sessionByPuzzle.get(row.id);
-            return (
-              // Kartlar masaya dağıtılır gibi gelir: her biri biraz farklı açıyla.
-              <div key={d} className="deal" style={{ '--i': i, '--tilt': (i - 1) * 2 } as React.CSSProperties}>
-                <DailyCard difficulty={d} size={row.size} black={row.black as boolean[][]}
-                  wordCount={Number(row.wordCount)} date={today}
-                  status={s?.status === 'completed' ? 'bitti' : s ? 'devam' : 'yeni'}
-                  durationMs={s?.durationMs ?? null} />
-              </div>
-            );
-          })}
+        <div className="rise mt-8" style={{ '--i': 3 } as React.CSSProperties}>
+          {next && <NextPuzzle puzzle={next} />}
+          <ul className={next ? 'mt-3' : '-mx-3 sm:-mx-4'}>
+            {daily.filter((p) => p !== next).map((p) => <li key={p.difficulty}><PuzzleRow puzzle={p} /></li>)}
+          </ul>
+          {!next && <Link href="/leaderboard" className="btn btn-primary mt-5">Sıralamayı Gör</Link>}
         </div>
       )}
 
-      <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-[1.35fr_1fr] md:gap-4">
-        <section className="rise panel p-5 sm:p-6" style={{ '--i': 6 } as React.CSSProperties}>
-          <h2 className="font-display text-2xl">Son Yedi Günün</h2>
-          <p className="mb-5 mt-1 text-[var(--ink-soft)]">
-            {streak?.atRisk
-              ? 'Serini sürdürmek için bugünün bulmacalarından birini bitir.'
-              : `Bugün 3 bulmacadan ${doneCount} tanesi bitti.`}
-          </p>
-          <WeekStrip days={week} today={today} />
-        </section>
-        {allDone ? (
-          <section className="rise flex flex-col justify-between rounded-[1.4rem] bg-[var(--correct-soft)] p-5 sm:p-6" style={{ '--i': 7 } as React.CSSProperties}>
-            <div>
-              <h2 className="font-display text-2xl text-[var(--correct)]">Günün Üçlüsü Tamam</h2>
-              <p className="mt-1 text-[var(--ink-soft)]">
-                Toplam süren <span className="font-mono font-semibold tabular-nums text-[var(--ink)]">{formatDuration(totalMs)}</span>. Yenilerine <Countdown /> kaldı.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/leaderboard" className="btn btn-primary btn-sm flex-1"><Trophy aria-hidden className="h-4 w-4" /> Sıralama</Link>
-              <Link href="/archive" className="btn btn-secondary btn-sm flex-1"><Archive aria-hidden className="h-4 w-4" /> Arşiv</Link>
-            </div>
-          </section>
-        ) : (
-          <section className="rise grid-paper flex flex-col justify-center rounded-[1.4rem] border border-[var(--line)] bg-[var(--wash)] p-5 text-center sm:p-6" style={{ '--i': 7 } as React.CSSProperties}>
-            <h2 className="font-medium text-[var(--ink-soft)]">Yeni Bulmacalara Kalan Süre</h2>
-            <p className="mt-2 text-5xl font-semibold leading-none tracking-tight"><Countdown /></p>
-          </section>
-        )}
-      </div>
+      <section className="rise mt-14 sm:mt-16" style={{ '--i': 5 } as React.CSSProperties}>
+        <h2 className="flex items-center gap-2 font-display text-2xl">
+          {streak && streak.current > 0
+            ? <><Flame aria-hidden className="h-6 w-6 text-[var(--flame)]" strokeWidth={2} />{streak.current} Günlük Seri</>
+            : 'Son Yedi Gün'}
+        </h2>
+        <p className="mb-5 mt-1 text-[var(--ink-soft)]">
+          {streak?.atRisk
+            ? 'Bugün bir bulmaca bitir, serin sürsün.'
+            : streak && streak.best > 0 ? `En uzun serin ${streak.best} gün.` : 'Bir bulmaca bitir, serin başlasın.'}
+        </p>
+        <WeekStrip days={week} today={today} />
+      </section>
     </main>
   );
 }

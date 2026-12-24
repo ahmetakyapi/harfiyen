@@ -149,11 +149,9 @@ export function DemoBoard({ playHref }: { playHref: string }) {
   return (
     <div className="w-full">
       {done ? (
-        <div role="status" className="rise flex min-h-[4rem] items-center gap-3 rounded-2xl bg-[var(--correct-soft)] py-2 pl-3 pr-2" style={{ '--intro-delay': '0s' } as React.CSSProperties}>
-          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--correct)] text-[var(--paper)]">
-            <Check className="h-4 w-4" strokeWidth={3} />
-          </span>
-          <span className="flex-1 font-medium">Çözdün. Bugünküler seni bekliyor.</span>
+        <div role="status" className="rise flex min-h-[4rem] items-center gap-3 rounded-[0.9rem] bg-[var(--correct-soft)] py-2 pl-4 pr-2" style={{ '--intro-delay': '0s' } as React.CSSProperties}>
+          <Check aria-hidden className="h-5 w-5 shrink-0 text-[var(--correct)]" strokeWidth={3} />
+          <span className="flex-1 font-medium">Çözdün! Sıra bugünkülerde.</span>
           <Link href={playHref} className="btn btn-primary btn-sm">Üye Ol</Link>
         </div>
       ) : (
@@ -170,7 +168,7 @@ export function DemoBoard({ playHref }: { playHref: string }) {
         {!done && (
           <input ref={inputRef} type="text" lang="tr" defaultValue={PAD}
             aria-label="Deneme bulmacası, harf gir"
-            className="absolute inset-0 z-10 h-full w-full cursor-pointer rounded-2xl bg-transparent text-transparent"
+            className="absolute inset-0 z-10 h-full w-full cursor-pointer bg-transparent text-transparent"
             // 16 px altı yazı iOS'te sayfayı yakınlaştırır. Odak göstergesi
             // seçili hücredir; ayrıca çerçeve de korunur (klavyeyle gelen için).
             style={{ fontSize: 16, caretColor: 'transparent' }}
@@ -187,13 +185,13 @@ export function DemoBoard({ playHref }: { playHref: string }) {
             }} />
         )}
       </div>
-      <div className="mt-2.5 flex items-center justify-between gap-3">
+      <div className="mt-1.5 flex items-center justify-between gap-3">
         <p className="text-sm text-[var(--ink-soft)]">
-          {done ? 'Altı kelimenin altısı doğru.' : 'Kareye dokun ve yaz.'}
+          {!done && 'Kareye dokun ve yaz.'}
         </p>
         <button type="button" onClick={reveal} disabled={done} onPointerDown={(e) => e.preventDefault()}
-          className="btn btn-sm bg-[var(--accent-soft)] text-[var(--ink)]">
-          <Lightbulb aria-hidden className="h-4 w-4 text-[var(--accent)]" /> Harf Aç
+          className="btn btn-quiet btn-sm -mr-3">
+          <Lightbulb aria-hidden className="h-4 w-4" /> Harf Aç
         </button>
       </div>
     </div>

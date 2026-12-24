@@ -3,80 +3,44 @@ import { Lightbulb } from 'lucide-react';
 import { formatDuration } from '@/lib/share';
 import type { LeaderboardRow } from '@/lib/game/leaderboard';
 
-// İlk üç sıra: imza harf-taşı dilinde gradyan çerçeveli krem taş + parıltı
-// (mavi merdiven: 1. lacivert → 3. turkuaz). 4. ve sonrası da AYNI dilde ama
-// sade: kenarlı, düz taş + display fontlu numara. Böylece tüm liste "1 2 3"
-// mantığında tutarlı görünür.
-const PODIUM: Record<number, { ring: string; num: string; glow: string }> = {
-  1: { ring: 'bg-gradient-to-br from-[var(--ladder-3-from)] to-[var(--ladder-3-to)]', num: 'text-[var(--ladder-3-ink)]', glow: 'shadow-[0_0_0_3px_color-mix(in_srgb,var(--ladder-3-to)_18%,transparent),0_6px_16px_-6px_var(--ladder-3-to)]' },
-  2: { ring: 'bg-gradient-to-br from-[var(--ladder-2-from)] to-[var(--ladder-2-to)]', num: 'text-[var(--ladder-2-ink)]', glow: 'shadow-[0_0_0_3px_color-mix(in_srgb,var(--ladder-2-to)_18%,transparent),0_6px_16px_-6px_var(--ladder-2-to)]' },
-  3: { ring: 'bg-gradient-to-br from-[var(--ladder-1-from)] to-[var(--ladder-1-to)]', num: 'text-[var(--ladder-1-ink)]', glow: 'shadow-[0_0_0_3px_color-mix(in_srgb,var(--ladder-1-to)_18%,transparent),0_6px_16px_-6px_var(--ladder-1-to)]' },
-};
+const ROW = 'flex min-h-12 items-center gap-4 rounded-[0.9rem] px-3 sm:px-4';
 
-export function LeaderboardTable({ rows, myUsername, isToday = true }: {
+// Sıra, ad, süre. İlk üç yalnızca daha büyük sıra numarasıyla ayrılır;
+// oyuncunun kendi satırı renklidir, listede tek renk odur.
+export function LeaderboardTable({ rows, myUsername, me }: {
   rows: LeaderboardRow[]; myUsername?: string | null;
-  // Boş durum metni güne göre değişir: geçmiş bir günde "ilk sen ol" çağrısı
-  // yanlış — o gün çoktan kapandı, oradaki oyun artık pratik.
-  isToday?: boolean;
+  /** Oyuncu listelenen ilk 100'ün dışındaysa kendi satırı en alta eklenir. */
+  me: { rank: number; durationMs: number } | null;
 }) {
-  if (rows.length === 0) {
-    return (
-      <div className="panel grid-paper px-5 py-16 text-center">
-        <p className="font-display text-2xl">
-          {isToday ? 'Bugün Henüz Kimse Bitirmedi' : 'O Gün Sıralama Boş Kaldı'}
-        </p>
-        <p className="mt-2 text-[var(--ink-soft)]">
-          {isToday
-            ? 'İlk bitiren sen ol, adın en üste yazılsın.'
-            : 'Bu bulmacayı arşivden çözebilirsin ama süren sıralamaya girmez.'}
-        </p>
-      </div>
-    );
-  }
   return (
-    <ol className="rise panel overflow-hidden" style={{ '--i': 3 } as React.CSSProperties}>
+    <ol>
       {rows.map((r, i) => {
-        const podium = PODIUM[r.rank];
         const isMe = r.username === myUsername;
+        const lead = r.rank <= 3;
         return (
-          // İlk ekranı dolduran satırlar sırayla kayarak girer; sonrası
-          // kaydırdıkça (CSS kaydırma zaman çizelgesi).
           <li key={r.rank} style={{ '--i': i } as React.CSSProperties}
-            className={`${i < 12 ? 'row-in' : 'reveal'} flex items-center gap-3 px-3 py-2 transition-colors sm:px-5 ${
-              isMe ? 'bg-[var(--row-me)]' : 'bg-[var(--paper-raised)] hover:bg-[var(--row-hover)]'
-            }`}>
-            {podium
-              ? <span className={`podium block h-9 w-9 shrink-0 rounded-[0.7rem] p-[2px] ${podium.ring} ${podium.glow}`}>
-                  <span className={`flex h-full w-full items-center justify-center rounded-[0.56rem] bg-[var(--tile-face)] font-display text-base font-bold ${podium.num}`}>
-                    {r.rank}
-                  </span>
-                </span>
-              : <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] border border-[var(--line)] bg-[var(--paper)] font-display text-base font-semibold text-[var(--ink-soft)]">
-                  {r.rank}
-                </span>}
-            {/* Kullanıcı adı profile bağlanır: profiller herkese açık ama
-                sıralamadan başka keşif yolu yoktu. */}
+            className={`${i < 12 ? 'row-in' : ''} ${ROW} ${isMe ? 'bg-[var(--row-me)]' : ''}`}>
+            <span className={`w-9 shrink-0 text-center font-display tabular-nums ${lead ? 'text-2xl font-semibold' : 'text-lg text-[var(--ink-soft)]'}`}>{r.rank}</span>
             <Link href={`/profile/${r.username}`}
-              className={`min-w-0 flex-1 truncate rounded px-1 py-0.5 hover:underline ${podium ? 'font-semibold' : ''}`}>
-              {r.username}
+              className={`min-w-0 flex-1 truncate py-2 hover:underline ${lead || isMe ? 'font-semibold' : ''}`}>
+              {r.username}{isMe && <span className="font-normal text-[var(--ink-soft)]"> (sen)</span>}
             </Link>
-            {/* Kendi satırını renk farkıyla bulmak, uzun listede tarama
-                gerektiriyordu; rozet onu tek bakışta veriyor. */}
-            {isMe && (
-              <span className="shrink-0 rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-semibold text-[var(--on-accent)]">
-                Sen
-              </span>
-            )}
             {r.hintCount > 0 && (
-              <span className="flex items-center gap-0.5 text-xs text-[var(--ink-soft)]" title={`${r.hintCount} harf açıldı`}>
-                <Lightbulb className="h-3.5 w-3.5 text-[var(--flame)]" />
-                {r.hintCount}
+              <span className="flex items-center gap-0.5 text-sm text-[var(--ink-soft)]" title={`${r.hintCount} harf açıldı`}>
+                <Lightbulb aria-hidden className="h-3.5 w-3.5" />{r.hintCount}<span className="sr-only"> harf açıldı</span>
               </span>
             )}
-            <span className={`font-mono tabular-nums ${podium ? 'font-semibold' : ''}`}>{formatDuration(r.durationMs)}</span>
+            <span className={`font-mono tabular-nums ${lead || isMe ? 'font-semibold' : ''}`}>{formatDuration(r.durationMs)}</span>
           </li>
         );
       })}
+      {me && (
+        <li className={`${ROW} mt-4 bg-[var(--row-me)]`}>
+          <span className="w-9 shrink-0 text-center font-display text-lg tabular-nums">{me.rank}</span>
+          <span className="min-w-0 flex-1 truncate font-semibold">{myUsername} <span className="font-normal text-[var(--ink-soft)]">(sen)</span></span>
+          <span className="font-mono font-semibold tabular-nums">{formatDuration(me.durationMs)}</span>
+        </li>
+      )}
     </ol>
   );
 }

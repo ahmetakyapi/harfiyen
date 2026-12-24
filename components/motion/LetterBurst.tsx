@@ -7,8 +7,8 @@ import { useMemo } from 'react';
 // dönerek düşer. Konfeti değil harf — oyunun malzemesi. Rastgelelik
 // bileşen bağlanırken bir kez üretilir; yeniden render'da taşlar zıplamaz.
 const ALPHABET = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
-const COUNT = 32;
-const TONES = ['var(--diff-easy)', 'var(--diff-medium)', 'var(--correct)', 'var(--flame)', 'var(--ink)'];
+const COUNT = 22;
+const TONES = ['var(--ink)', 'var(--accent)', 'var(--correct)'];
 
 export function LetterBurst() {
   const reduce = useReducedMotion();
@@ -34,7 +34,7 @@ export function LetterBurst() {
     <div className="absolute left-1/2 top-1/2 h-0 w-0">
       {pieces.map((p, i) => (
         <motion.span key={i}
-          className="absolute flex items-center justify-center rounded-[0.3em] bg-[var(--tile-face)] font-display font-semibold shadow-md"
+          className="absolute flex items-center justify-center bg-[var(--cell)] font-semibold ring-1 ring-[var(--grid-line)]"
           style={{ width: p.size, height: p.size, marginLeft: -p.size / 2, marginTop: -p.size / 2, fontSize: p.size * 0.58, color: p.tone }}
           initial={{ x: 0, y: 0, scale: 0.2, rotate: 0, opacity: 1 }}
           animate={{

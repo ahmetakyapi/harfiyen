@@ -32,7 +32,6 @@ describe('getProfileStats', () => {
     expect(stats.perDifficulty.medium.solved).toBe(1);
     expect(stats.perDifficulty.hard).toEqual({ solved: 0, bestMs: null, avgMs: null });
     expect(stats.currentStreak).toBe(1);
-    expect(stats.recent).toHaveLength(2);
   });
   it('ara verilmiş serinin eski sayısını göstermez', async () => {
     const db = await createTestDb();

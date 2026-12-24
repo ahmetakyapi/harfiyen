@@ -2,13 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Check, ChevronLeft, HelpCircle, Lightbulb, List, Play, RotateCcw, Sparkles, Trash2, X } from 'lucide-react';
+import { Check, ChevronLeft, HelpCircle, Lightbulb, List, X } from 'lucide-react';
 import { activeEntry, allCellsFilled, cellsOf, entryString, useGameState } from '@/hooks/useGameState';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { usePlayViewport } from '@/hooks/usePlayHeight';
 import { readJson, remove as removeStored, writeJson } from '@/lib/storage';
-import { LetterTile } from '@/components/ui/LetterTile';
-import { DIFFICULTY_BADGE_CLASS, DIFFICULTY_LABELS } from '@/lib/difficulty';
+import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { hapticSolve, hapticWrong } from '@/lib/haptics';
 import { wordHash } from '@/lib/hash';
 import { isTrLetter, trUpper } from '@/lib/tr';
@@ -23,10 +22,6 @@ import { HowToModal } from './HowToModal';
 import { Timer } from './Timer';
 import { KineticTitle } from '@/components/motion/KineticTitle';
 import { GridShape } from '@/components/ui/GridShape';
-
-const START_PANEL: Record<Difficulty, string> = {
-  easy: 'bg-[var(--diff-easy-soft)]', medium: 'bg-[var(--diff-medium-soft)]', hard: 'bg-[var(--diff-hard-soft)]',
-};
 
 type SessionInfo = {
   sessionId: number; startedAt: string; serverNow: string; existing: boolean;
@@ -676,61 +671,48 @@ export function GameBoard({
       );
     }
     return (
-      <div className="mx-auto max-w-4xl px-4 pb-12">
+      <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 pb-10">
         {/* Global başlık /play altında gizli (oyun tam ekran) — bu yüzden
-            başlama kartının kendi geri bağlantısı var. */}
-        <div className="flex h-14 items-center sm:h-20">
+            başlama ekranının kendi geri bağlantısı var. */}
+        <div className="flex h-14 shrink-0 items-center sm:h-16">
           <Link href={isArchive ? '/archive' : '/'} className="-ml-2 flex min-h-11 items-center gap-1 rounded-[0.9rem] px-2 font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]">
             <ChevronLeft aria-hidden className="h-5 w-5" /> {isArchive ? 'Arşiv' : 'Bugün'}
           </Link>
         </div>
-        {/* Solda çözülecek ızgaranın kendisi, sağda künyesi ve tek eylem. */}
-        <div className="deal panel grid overflow-hidden p-2.5 shadow-[0_40px_80px_-55px_var(--shade)] md:grid-cols-[1.05fr_1fr] md:p-3">
-          <div className={`grid-paper flex h-[min(17rem,34dvh)] items-center justify-center rounded-[1rem] md:h-auto md:min-h-[26rem] ${START_PANEL[puzzle.difficulty]}`}>
-            <GridShape black={puzzle.black} difficulty={puzzle.difficulty} solved={alreadyCompleted} wave className="h-[78%] md:h-auto md:w-[72%]" />
-          </div>
-          <div className="flex flex-col px-3 pb-3 pt-5 md:px-8 md:py-7">
-            <KineticTitle as="h1" text={`${DIFFICULTY_LABELS[puzzle.difficulty]} Bulmaca`} className="section-title" />
-            <p className="mt-1 text-lg text-[var(--ink-soft)]">{formatTrtDate(puzzle.date)}</p>
-            <dl className="mt-5 flex gap-8">
-              {[['Izgara', `${puzzle.size}×${puzzle.size}`], ['Kelime', String(puzzle.entries.length)], ['Sayı', String(puzzleNumber)]].map(([k, v]) => (
-                <div key={k} className="flex flex-col-reverse">
-                  <dt className="text-sm text-[var(--ink-soft)]">{k}</dt>
-                  <dd className="font-display text-3xl leading-tight">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-auto pt-6">
-              {/* Süren oyunda "süre şimdi başlar" demek yalan olurdu: oturum
-                  sunucuda açık, sayaç sekme kapalıyken de işliyor (spec §4). */}
-              <p className="mb-4 text-[var(--ink-soft)]">
-                {alreadyCompleted && completedMs !== null
-                  ? <>Bu bulmacayı <strong className="font-mono tabular-nums text-[var(--ink)]">{formatDuration(completedMs)}</strong> sürede çözdün.</>
-                  : activeStartedAt !== null
-                    ? 'Süren sen yokken de işledi.'
-                    : 'Süre, Başla dediğin an işler.'}
-                {isArchive && ' Arşiv oyunları sıralamaya girmez.'}
-              </p>
-              {error && <p role="alert" className="mb-3 text-sm font-medium text-[var(--wrong)]">{error}</p>}
-              {alreadyCompleted ? (
-                // İki eylem AÇIKÇA ayrılır: eskiden hiçbir şeye dokunmadan yeni
-                // bir oturum açılıyor, oyuncu çalışan bir sayacın içine düşüyordu.
-                <div className="flex flex-col gap-2">
-                  <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary w-full text-lg">
-                    {phase === 'starting' ? 'Yükleniyor…' : 'Sonucumu Gör'}
-                  </button>
-                  <button type="button" onClick={() => void start(true)} disabled={phase === 'starting'} className="btn btn-secondary w-full">
-                    <RotateCcw aria-hidden className="h-4 w-4" /> Sıfırdan Oyna
-                  </button>
-                </div>
-              ) : (
-                <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary min-h-[3.5rem] w-full text-lg">
-                  <Play aria-hidden className="h-[18px] w-[18px] fill-current" />
-                  {phase === 'starting' ? 'Hazırlanıyor…' : activeStartedAt !== null ? 'Devam Et' : 'Başla'}
-                </button>
-              )}
+        {/* Çözülecek ızgara, adı ve tek eylem. */}
+        <div className="m-auto flex w-full max-w-xs flex-col items-center text-center">
+          <GridShape black={puzzle.black} solved={alreadyCompleted} wave className="w-[min(16rem,34dvh)]" />
+          <KineticTitle as="h1" text={DIFFICULTY_LABELS[puzzle.difficulty]} className="page-title mt-7" />
+          <p className="mt-1 text-lg text-[var(--ink-soft)]">
+            {puzzle.size}×{puzzle.size}, {puzzle.entries.length} kelime
+          </p>
+          {isArchive && <p className="text-[var(--ink-soft)]">{formatTrtDate(puzzle.date)}</p>}
+          {error && <p role="alert" className="mt-4 text-sm font-medium text-[var(--wrong)]">{error}</p>}
+          {alreadyCompleted ? (
+            // İki eylem AÇIKÇA ayrılır: eskiden hiçbir şeye dokunmadan yeni
+            // bir oturum açılıyor, oyuncu çalışan bir sayacın içine düşüyordu.
+            <div className="mt-7 flex w-full flex-col gap-1">
+              <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary w-full text-lg">
+                {phase === 'starting' ? 'Yükleniyor…' : 'Sonucumu Gör'}
+              </button>
+              <button type="button" onClick={() => void start(true)} disabled={phase === 'starting'} className="btn btn-quiet w-full">
+                Sıfırdan Oyna
+              </button>
             </div>
-          </div>
+          ) : (
+            <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary mt-7 min-h-[3.5rem] w-full text-lg">
+              {phase === 'starting' ? 'Hazırlanıyor…' : activeStartedAt !== null ? 'Devam Et' : 'Başla'}
+            </button>
+          )}
+          {/* Süren oyunda "süre şimdi başlar" demek yalan olurdu: oturum
+              sunucuda açık, sayaç sekme kapalıyken de işliyor (spec §4). */}
+          <p className="mt-4 text-[var(--ink-soft)]">
+            {alreadyCompleted && completedMs !== null
+              ? <>Bunu <span className="font-mono font-semibold tabular-nums text-[var(--ink)]">{formatDuration(completedMs)}</span> sürede çözdün.</>
+              : activeStartedAt !== null
+                ? 'Süren sen yokken de işledi.'
+                : isArchive ? 'Bu oyun sıralamaya girmez.' : 'Süren, Başla dediğin an işler.'}
+          </p>
         </div>
         <HowToModal />
       </div>
@@ -747,7 +729,7 @@ export function GameBoard({
         isRanked={result?.isRanked ?? false} streak={result?.streak ?? null}
         stats={result?.stats} sessionId={session?.sessionId ?? null} siblings={siblings}
         hintCount={hintCount} puzzleNumber={puzzleNumber} isArchive={isArchive}
-        difficulty={puzzle.difficulty} date={puzzle.date} black={puzzle.black} />
+        difficulty={puzzle.difficulty} date={puzzle.date} />
     );
   }
 
@@ -772,34 +754,21 @@ export function GameBoard({
         // Klavye açıkken çentik payı gereksiz (görünür alan zaten aşağıda başlar)
         paddingTop: keyboardOpen ? 0 : 'env(safe-area-inset-top)',
       }}>
-      {/* Çözüm ilerlemesi: yatayda yer kaplamayan ince bir şerit. Sayı olarak
-          da başlıkta var ama bu, göz ucuyla "ne kadar kaldı" hissini verir. */}
-      <div className="h-[3px] shrink-0 bg-[var(--line)]" role="progressbar"
-        aria-label="Çözülen kelime oranı" aria-valuemin={0} aria-valuemax={totalCount}
-        aria-valuenow={solvedCount}>
-        {/* Genişlik değil ölçek canlandırılır: her kelimede yerleşim yeniden
-            hesaplanmasın, geçiş compositor'da kalsın. */}
-        <div className="h-full origin-left bg-[var(--correct)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `scaleX(${solvedCount / totalCount})` }} />
-      </div>
-
       {/* Başlık şeridi 320 px'e kadar TAŞMADAN sığmalı: metin etiketleri
           kademeli olarak devreye girer (çözülen sayacı 360'tan, "Harf Aç"
-          380'den, "+15 sn" 420'den sonra), böylece en dar telefonda bile
+          380'den sonra), böylece en dar telefonda bile
           hiçbir düğme kırpılmaz.
           Masaüstünde süre/sayaç/harf açma buradan ÇIKAR (sağ paneldeki HUD'a
           taşınır — ekranın en sağ ucu oyun alanından çok uzaktaydı) ve başlık
           oyun alanıyla aynı genişliğe hizalanır. */}
       <header className="flex shrink-0 items-center gap-1 px-1 py-1 sm:gap-2 sm:px-3 lg:mx-auto lg:w-full lg:max-w-6xl lg:px-6">
         <Link href="/" aria-label="Oyundan çık, ana sayfaya dön"
-          className="flex h-11 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-raised)] hover:text-[var(--ink)]">
+          className="flex h-11 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--ink)]">
           <ChevronLeft aria-hidden className="h-6 w-6" />
         </Link>
-        <LetterTile difficulty={puzzle.difficulty} size="sm" />
-        <span className="font-display text-lg font-semibold leading-none text-[var(--ink)]">
-          #{puzzleNumber}
+        <span className="font-display text-xl font-semibold leading-none">
+          {DIFFICULTY_LABELS[puzzle.difficulty]}
         </span>
-        {/* Gazete başlığı gibi: solda sayı, sağda tarih (yalnızca masaüstü). */}
         <span className="hidden text-sm text-[var(--ink-soft)] lg:ml-auto lg:inline">
           {formatTrtDate(puzzle.date)}
         </span>
@@ -807,38 +776,37 @@ export function GameBoard({
             yalnızca mobil ipucu panelindeydi. */}
         <button type="button" onClick={() => setHowToOpen(true)} onPointerDown={(e) => e.preventDefault()}
           aria-label="Nasıl oynanır"
-          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-raised)] hover:text-[var(--ink)] lg:flex">
+          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--ink)] lg:flex">
           <HelpCircle aria-hidden className="h-5 w-5" />
         </button>
         <span className="ml-auto hidden shrink-0 font-mono text-xs tabular-nums text-[var(--ink-soft)] min-[360px]:inline lg:hidden">
           {solvedCount}/{totalCount}
         </span>
         {session && (
-          <span className="ml-auto shrink-0 rounded-full border border-[var(--line)] bg-[var(--paper-raised)] px-2 py-1.5 min-[360px]:ml-0 lg:hidden">
+          <span className="ml-auto shrink-0 px-1.5 min-[360px]:ml-0 lg:hidden">
             <Timer startedAt={session.startedAt} serverNow={session.serverNow}
               penaltyMs={penaltyMs} finalMs={result?.durationMs ?? null} />
           </span>
         )}
         {/* Masaüstünde liste hep görünür olduğundan düğme yalnızca dar ekranda */}
         <button type="button" onClick={() => setListOpen(true)} onPointerDown={(e) => e.preventDefault()} aria-label="İpucu listesini aç"
-          className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-raised)] lg:hidden">
+          className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--row-hover)] lg:hidden">
           <List aria-hidden className="h-[18px] w-[18px]" />
         </button>
         {/* Bulmaca bitince harf açacak bir şey kalmıyor; düğme orada durup
             hiçbir şey yapmıyordu. */}
         {inGame && (
           <button type="button" onClick={hint} disabled={hintBusy} onPointerDown={(e) => e.preventDefault()} aria-label="Harf aç (+15 saniye ceza)"
-            className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 text-sm font-medium text-[var(--ink)] transition-transform active:scale-95 disabled:opacity-60 lg:hidden">
+            className="flex min-h-11 shrink-0 items-center gap-1 rounded-[0.9rem] px-2 text-sm font-semibold text-[var(--accent)] transition-transform active:scale-95 disabled:opacity-60 lg:hidden">
             <Lightbulb aria-hidden className={`h-4 w-4 shrink-0 text-[var(--accent)] ${hintBusy ? 'animate-pulse' : ''}`} />
             <span className="hidden min-[380px]:inline">Harf Aç</span>
-            <span className="hidden text-[var(--ink-soft)] min-[420px]:inline">+15 sn</span>
           </button>
         )}
       </header>
 
       {error && (
         <p role="status"
-          className="mx-2 mb-1 shrink-0 rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-center text-sm text-[var(--accent)] lg:mx-auto lg:w-full lg:max-w-md">
+          className="mx-2 mb-1 shrink-0 rounded-[0.9rem] bg-[var(--row-me)] px-3 py-2 text-center text-sm lg:mx-auto lg:w-full lg:max-w-md">
           {error}
         </p>
       )}
@@ -860,22 +828,20 @@ export function GameBoard({
         {phase === 'done' && (
           <div className="play-clue">
             <div
-              className="rise flex min-h-[3.25rem] items-center gap-2.5 rounded-2xl border border-[color:color-mix(in_srgb,var(--correct)_35%,transparent)] bg-[var(--correct-soft)] py-1.5 pl-2.5 pr-1.5 lg:min-h-[4rem] lg:gap-3 lg:pl-3">
-              <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--correct)] text-[var(--paper)] lg:h-9 lg:w-9">
-                <Check className="h-4 w-4" strokeWidth={3} />
-              </span>
+              className="rise flex min-h-[3.25rem] items-center gap-2.5 rounded-[0.9rem] bg-[var(--correct-soft)] py-1.5 pl-3.5 pr-1.5 lg:min-h-[4rem] lg:gap-3 lg:pl-3">
+              <Check aria-hidden className="h-5 w-5 shrink-0 text-[var(--correct)]" strokeWidth={3} />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block font-medium text-[var(--ink)] lg:text-lg">Bulmaca Çözüldü</span>
                 {result && (
                   <span className="block text-sm text-[var(--ink-soft)]">
                     <span className="font-mono tabular-nums">{formatDuration(result.durationMs)}</span>
-                    {hintCount > 0 && ` · ${hintCount} harf açıldı`}
+                    {hintCount > 0 && `, ${hintCount} harf açıldı`}
                   </span>
                 )}
               </span>
               <button type="button" ref={resultBtnRef} onClick={() => setFinishOpen(true)}
-                className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--ink)] px-3.5 text-sm font-semibold text-[var(--paper)] transition-transform active:scale-[0.97]">
-                <Sparkles aria-hidden className="h-4 w-4" /> Sonucu Gör
+                className="btn btn-primary btn-sm shrink-0">
+                Sonucu Gör
               </button>
             </div>
           </div>
@@ -903,7 +869,7 @@ export function GameBoard({
                 boşuna açıyordu. */}
             {inGame && <input ref={inputRef} type="text" inputMode="text" lang="tr"
               defaultValue={INPUT_PAD} aria-label="Bulmaca, harf gir"
-              className="absolute inset-0 z-10 h-full w-full cursor-pointer select-none rounded-2xl bg-transparent text-transparent outline-none"
+              className="absolute inset-0 z-10 h-full w-full cursor-pointer select-none bg-transparent text-transparent outline-none"
               style={{
                 fontSize: 16, caretColor: 'transparent',
                 WebkitUserSelect: 'none', WebkitTouchCallout: 'none',
@@ -928,62 +894,37 @@ export function GameBoard({
                 Başlığın en sağ ucundaki eski konumları, ortalanmış oyun
                 alanından çok uzaktı — göz sürekli köşeye gidip geliyordu. */}
             {session && (
-              <div className="mb-3 shrink-0 rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-4 shadow-[0_18px_40px_-34px_var(--shade)]">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-[var(--ink-soft)]">Süre</p>
-                    <Timer startedAt={session.startedAt} serverNow={session.serverNow}
-                      penaltyMs={penaltyMs} finalMs={result?.durationMs ?? null}
-                      className="text-[1.75rem] leading-tight" />
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs font-medium text-[var(--ink-soft)]">Çözülen</p>
-                    <p className="font-mono text-[1.75rem] font-semibold leading-tight tabular-nums text-[var(--ink)]">
-                      {solvedCount}
-                      <span className="text-base font-medium text-[var(--ink-soft)]">/{totalCount}</span>
-                    </p>
-                  </div>
+              <div className="mb-5 shrink-0 px-2">
+                <div className="flex min-h-[4rem] items-center justify-between gap-4">
+                  <Timer startedAt={session.startedAt} serverNow={session.serverNow}
+                    penaltyMs={penaltyMs} finalMs={result?.durationMs ?? null}
+                    className="text-4xl leading-none" />
+                  {/* Bitişte burada düğme yok: sonucu geri açan tek yer, ipucu
+                      şeridinin yerine gelen "çözüldü" şeridi. */}
+                  {inGame && (
+                    <button type="button" onClick={hint} disabled={hintBusy} onPointerDown={(e) => e.preventDefault()}
+                      title="Seçili karenin harfini açar, süreye 15 saniye ekler"
+                      className="btn btn-secondary btn-sm">
+                      <Lightbulb aria-hidden className={`h-4 w-4 shrink-0 text-[var(--accent)] ${hintBusy ? 'animate-pulse' : ''}`} />
+                      Harf Aç
+                    </button>
+                  )}
                 </div>
-                {/* Bitişte burada düğme yok: sonucu geri açan tek yer, ipucu
-                    şeridinin yerine gelen "çözüldü" şeridi. */}
-                {inGame && (
-                  <button type="button" onClick={hint} disabled={hintBusy} onPointerDown={(e) => e.preventDefault()}
-                    title="Seçili hücrenin harfini açar; süreye 15 saniye eklenir"
-                    className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-soft)] text-sm font-semibold text-[var(--ink)] transition-transform active:scale-[0.98] disabled:opacity-60">
-                    <Lightbulb aria-hidden className={`h-4 w-4 shrink-0 text-[var(--accent)] ${hintBusy ? 'animate-pulse' : ''}`} />
-                    {hintBusy ? 'Harf Açılıyor…' : 'Harf Aç'}
-                    <span className="font-normal text-[var(--ink-soft)]">+15 sn</span>
-                  </button>
-                )}
-                {hintCount > 0 && (
-                  <p className="mt-2 text-center text-xs text-[var(--ink-soft)]">
-                    {hintCount} harf açıldı · süreye +{Math.round(penaltyMs / 1000)} sn eklendi
-                  </p>
-                )}
+                <p className="text-sm text-[var(--ink-soft)]">
+                  {solvedCount}/{totalCount} kelime
+                  {hintCount > 0 && `, ${hintCount} harf açıldı`}
+                </p>
               </div>
             )}
             <ClueList entries={puzzle.entries} active={entry} solvedKeys={correctKeys}
               onPick={(e) => pickEntry(e.no, e.dir)} keepFocus />
             {inGame && (
               <button type="button" onClick={clearAll} onPointerDown={(e) => e.preventDefault()}
-                className={`mt-2 flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border text-sm transition-colors ${
-                  confirmClear
-                    ? 'border-[var(--wrong)] text-[var(--wrong)]'
-                    : 'border-[var(--line)] text-[var(--ink-soft)] hover:bg-[var(--paper-raised)]'
+                className={`mt-2 min-h-11 shrink-0 self-start rounded-[0.9rem] px-2 text-sm transition-colors ${
+                  confirmClear ? 'font-semibold text-[var(--wrong)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
                 }`}>
-                <Trash2 aria-hidden className="h-4 w-4" />
                 {confirmClear ? 'Emin misin? Dokun ve Sil' : 'Tümünü Temizle'}
               </button>
-            )}
-            {/* Klavye kısayolları hiçbir yerde yazmıyordu: Enter ile kelime
-                değiştirmek bir masaüstü oyuncusunun tahmin edeceği şey değil.
-                Bu panel yalnızca geniş ekranda görünür; satır ayrıca yalnızca
-                fareli cihazda (geniş dokunmatik tablette bu tuşlar yok —
-                HowToModal'daki satırla aynı koşul). */}
-            {inGame && (
-              <p className="mt-2.5 hidden shrink-0 text-center text-xs leading-relaxed text-[var(--ink-soft)] [@media(hover:hover)_and_(pointer:fine)]:block">
-                <kbd className="kbd">Enter</kbd> sonraki kelime · <kbd className="kbd">Boşluk</kbd> yön değiştirir
-              </p>
             )}
           </div>
         </aside>
@@ -995,15 +936,15 @@ export function GameBoard({
         <div ref={listPanelRef} role="dialog" aria-modal="true" aria-label="Tüm ipuçları"
           className="fixed inset-0 z-50 flex flex-col bg-[var(--paper)] lg:hidden"
           style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-          <div className="flex shrink-0 items-center justify-between border-b border-[var(--line)] px-3 py-2">
+          <div className="flex shrink-0 items-center justify-between px-3 py-2">
             <p className="font-display text-xl font-semibold">İpuçları</p>
             <div className="flex items-center gap-1">
               <button type="button" onClick={() => setHowToOpen(true)} aria-label="Nasıl oynanır"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--paper-raised)]">
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--row-hover)]">
                 <HelpCircle aria-hidden className="h-5 w-5" />
               </button>
               <button type="button" onClick={() => setListOpen(false)} aria-label="Kapat"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--paper-raised)]">
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--row-hover)]">
                 <X aria-hidden className="h-5 w-5" />
               </button>
             </div>
@@ -1013,10 +954,9 @@ export function GameBoard({
               onPick={(e) => pickEntry(e.no, e.dir)} />
             {inGame && (
               <button type="button" onClick={() => { clearAll(); if (confirmClear) setListOpen(false); }}
-                className={`mt-2 flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border text-sm ${
-                  confirmClear ? 'border-[var(--wrong)] text-[var(--wrong)]' : 'border-[var(--line)] text-[var(--ink-soft)]'
+                className={`mt-2 min-h-11 shrink-0 rounded-[0.9rem] text-sm ${
+                  confirmClear ? 'font-semibold text-[var(--wrong)]' : 'text-[var(--ink-soft)]'
                 }`}>
-                <Trash2 aria-hidden className="h-4 w-4" />
                 {confirmClear ? 'Emin misin? Dokun ve Sil' : 'Tümünü Temizle'}
               </button>
             )}
@@ -1031,7 +971,7 @@ export function GameBoard({
 
       {howToOpen && <HowToModal forceOpen onClose={() => setHowToOpen(false)} />}
 
-      <FinishDialog black={puzzle.black} open={phase === 'done' && finishOpen}
+      <FinishDialog open={phase === 'done' && finishOpen}
         // Bitişte gizli grid input'u kaldırıldığından odak tuzağının geri
         // vereceği bir hedef kalmıyor ve odak <body>'ye düşüyordu. Klavyeyle
         // oynayan için doğal hedef, sonucu geri açan düğme (mobilde düğmeye

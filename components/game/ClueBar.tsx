@@ -17,24 +17,21 @@ export function ClueBar({ entry, solved, onPrev, onNext, onToggleDir, onClearWor
   onPrev: () => void; onNext: () => void; onToggleDir: () => void; onClearWord: () => void;
 }) {
   return (
-    <div className="flex min-h-[3.25rem] shrink-0 items-stretch gap-1 rounded-2xl bg-[var(--ink)] px-1 text-[var(--paper)] shadow-[0_10px_28px_-20px_var(--shade)] lg:min-h-[4rem] lg:px-1.5">
+    <div className="flex min-h-[3.25rem] shrink-0 items-stretch gap-1 rounded-[0.9rem] bg-[var(--cell-word)] px-1 lg:min-h-[4rem] lg:px-1.5">
       <button type="button" onClick={onPrev} onPointerDown={keepFocus} aria-label="Önceki ipucu" className={ARROW_BTN}>
         <ChevronLeft aria-hidden className="h-5 w-5 lg:h-6 lg:w-6" />
       </button>
       <button type="button" onClick={onToggleDir} onPointerDown={keepFocus}
         aria-label={`${entry.clue}, yönü değiştir`}
         className="flex min-w-0 flex-1 items-center gap-2.5 py-1.5 text-left lg:gap-3 lg:py-2">
-        {/* text-white DEĞİL: --paper her iki temada da doğru yönde ters döner. */}
-        <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold lg:h-9 lg:w-9 lg:text-base ${
-            solved ? 'bg-[var(--correct)] text-[var(--paper)]' : 'bg-[var(--accent)] text-[var(--on-accent)]'
-          }`}
-          aria-hidden>
-          {solved ? <Check className="h-4 w-4" strokeWidth={3} /> : entry.no}
+        {/* Şerit, ızgaradaki aktif kelimeyle AYNI mavidir: ikisinin aynı
+            kelime olduğu renkten okunur. */}
+        <span className="flex w-7 shrink-0 justify-center font-display text-2xl font-semibold lg:w-9 lg:text-3xl" aria-hidden>
+          {solved ? <Check className="h-5 w-5 text-[var(--correct)]" strokeWidth={3} /> : entry.no}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-medium text-[color:color-mix(in_srgb,var(--paper)_78%,transparent)]">
-            {`${DIR_LABEL[entry.dir]} · ${entry.len} Harf`}
+          <span className="block truncate text-xs text-[color:color-mix(in_srgb,var(--ink)_92%,transparent)] lg:text-sm">
+            {`${DIR_LABEL[entry.dir]}, ${entry.len} harf`}
           </span>
           {/* İpuçları uzun olabiliyor; iki satıra izin verilir, fazlası kırpılır
               (tam metin her zaman ipucu listesinde görünür). `block` KOYMA:

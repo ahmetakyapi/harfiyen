@@ -28,7 +28,7 @@ function Column({ entries, dir, active, solvedKeys, onPick, keepFocusOnPick }: {
     // aralarında kocaman bir boşluk bırakıyordu — gruplar içeriğe göre akar,
     // taşarsa kapsayıcı kaydırır.
     <div className="min-w-0">
-      <p className="sticky top-0 z-10 bg-[var(--paper)] pb-1.5 pt-0.5 text-xs font-medium text-[var(--ink-soft)]">
+      <p className="sticky top-0 z-10 bg-[var(--paper)] px-2 pb-1.5 pt-0.5 font-semibold">
         {DIR_TITLE[dir]}
       </p>
       <ul className="flex flex-col">
@@ -43,12 +43,12 @@ function Column({ entries, dir, active, solvedKeys, onPick, keepFocusOnPick }: {
                 className={`flex w-full gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-colors xl:text-[0.9375rem] ${
                   isActive
                     ? 'bg-[var(--cell-word)] font-medium text-[var(--ink)]'
-                    : 'hover:bg-[var(--paper-raised)]'
+                    : 'hover:bg-[var(--row-hover)]'
                 } ${solved && !isActive ? 'text-[var(--ink-soft)]' : ''}`}>
                 <span className="w-5 shrink-0 text-right font-mono text-xs font-semibold tabular-nums text-[var(--ink-soft)]">
                   {e.no}
                 </span>
-                <span className={`min-w-0 flex-1 leading-snug ${solved ? 'line-through decoration-[var(--correct)] decoration-2' : ''}`}>
+                <span className="min-w-0 flex-1 leading-snug">
                   {e.clue}
                 </span>
                 {solved && <Check aria-label="çözüldü" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--correct)]" strokeWidth={3} />}
