@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Check, ChevronLeft, HelpCircle, Lightbulb, List, Sparkles, Trash2, X } from 'lucide-react';
+import { Check, ChevronLeft, HelpCircle, Lightbulb, List, Play, RotateCcw, Sparkles, Trash2, X } from 'lucide-react';
 import { activeEntry, allCellsFilled, cellsOf, entryString, useGameState } from '@/hooks/useGameState';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { usePlayViewport } from '@/hooks/usePlayHeight';
@@ -22,6 +22,11 @@ import { GRID_GAP, GRID_PAD, Grid, cellSizeOf } from './Grid';
 import { HowToModal } from './HowToModal';
 import { Timer } from './Timer';
 import { KineticTitle } from '@/components/motion/KineticTitle';
+import { GridShape } from '@/components/ui/GridShape';
+
+const START_PANEL: Record<Difficulty, string> = {
+  easy: 'bg-[var(--diff-easy-soft)]', medium: 'bg-[var(--diff-medium-soft)]', hard: 'bg-[var(--diff-hard-soft)]',
+};
 
 type SessionInfo = {
   sessionId: number; startedAt: string; serverNow: string; existing: boolean;
@@ -286,7 +291,7 @@ export function GameBoard({
             if (hintsKey) removeStored(hintsKey);
           } else {
             rejectedRef.current = payload;
-            setError('Bir şeyler uyuşmuyor — bir harfi düzeltip tekrar dene.');
+            setError('Bir harf uyuşmuyor. Düzeltip tekrar dene.');
             setPhase('playing');
           }
           submitting.current = false;
@@ -295,7 +300,7 @@ export function GameBoard({
           await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
         }
       }
-      setError('Gönderilemedi. Bağlantını kontrol et — süren sunucuda güvende.');
+      setError('Gönderilemedi. Bağlantını kontrol et, süren kayıtlı.');
       setPhase('playing');
       submitting.current = false;
     })();
@@ -351,7 +356,7 @@ export function GameBoard({
     hapticWrong();
     setLiveMessage(
       `${wrongEntry.no} ${wrongEntry.dir === 'across' ? 'soldan sağa' : 'yukarıdan aşağıya'} `
-      + 'yanlış — harfler temizleniyor.',
+      + 'yanlış, harfler temizleniyor.',
     );
     const id = setTimeout(() => {
       dispatch({
@@ -660,9 +665,9 @@ export function GameBoard({
           <p className="text-sm text-[var(--ink-soft)]">Sonucun yükleniyor…</p>
           {error && (
             <>
-              <p className="mt-3 text-sm text-[var(--accent)]">{error}</p>
+              <p className="mt-3 text-sm text-[var(--wrong)]">{error}</p>
               <button type="button" onClick={() => void start(false)}
-                className="mt-4 min-h-11 rounded-xl border border-[var(--line)] px-5 text-sm font-medium">
+                className="btn btn-secondary btn-sm mt-4">
                 Tekrar Dene
               </button>
             </>
@@ -671,74 +676,61 @@ export function GameBoard({
       );
     }
     return (
-      <div className="mx-auto max-w-sm px-4 pb-12">
+      <div className="mx-auto max-w-4xl px-4 pb-12">
         {/* Global başlık /play altında gizli (oyun tam ekran) — bu yüzden
             başlama kartının kendi geri bağlantısı var. */}
-        <div className="flex h-14 items-center">
-          <Link href="/" className="-ml-2 flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]">
-            <ChevronLeft aria-hidden className="h-5 w-5" /> Harfiyen
+        <div className="flex h-14 items-center sm:h-20">
+          <Link href={isArchive ? '/archive' : '/'} className="-ml-2 flex min-h-11 items-center gap-1 rounded-[0.9rem] px-2 font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]">
+            <ChevronLeft aria-hidden className="h-5 w-5" /> {isArchive ? 'Arşiv' : 'Bugün'}
           </Link>
         </div>
-        <div className="deal rounded-[1.8rem] border border-[var(--line)] bg-[var(--paper-raised)] p-6 text-center shadow-[0_28px_70px_-45px_var(--diff-hard)] sm:p-8">
-          <div className="avatar-pop flex justify-center"><LetterTile difficulty={puzzle.difficulty} /></div>
-          <KineticTitle as="h1" text={`Harfiyen #${puzzleNumber}`}
-            className="font-display-flourish mt-4 font-display text-[2.5rem] leading-tight tracking-tight" />
-          <p className="mt-1 text-sm text-[var(--ink-soft)]">{formatTrtDate(puzzle.date)}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold">
-            <span className={`rounded-full px-3 py-1 ${DIFFICULTY_BADGE_CLASS[puzzle.difficulty]}`}>
-              {DIFFICULTY_LABELS[puzzle.difficulty]}
-            </span>
-            <span className="rounded-full bg-[var(--paper)] px-3 py-1 text-[var(--ink-soft)]">
-              {puzzle.size}×{puzzle.size}
-            </span>
-            <span className="rounded-full bg-[var(--paper)] px-3 py-1 text-[var(--ink-soft)]">
-              {puzzle.entries.length} kelime
-            </span>
+        {/* Solda çözülecek ızgaranın kendisi, sağda künyesi ve tek eylem. */}
+        <div className="deal panel grid overflow-hidden p-2.5 shadow-[0_40px_80px_-55px_var(--shade)] md:grid-cols-[1.05fr_1fr] md:p-3">
+          <div className={`grid-paper flex h-[min(17rem,34dvh)] items-center justify-center rounded-[1rem] md:h-auto md:min-h-[26rem] ${START_PANEL[puzzle.difficulty]}`}>
+            <GridShape black={puzzle.black} difficulty={puzzle.difficulty} solved={alreadyCompleted} wave className="h-[78%] md:h-auto md:w-[72%]" />
           </div>
-          {isArchive && <p className="mt-4 text-sm text-[var(--ink-soft)]">Arşiv oyunu — sıralamaya girmez.</p>}
-          {alreadyCompleted && completedMs !== null && (
-            <p className="mt-4 text-sm text-[var(--ink-soft)]">
-              Bu bulmacayı{' '}
-              <strong className="font-mono tabular-nums text-[var(--ink)]">
-                {formatDuration(completedMs)}
-              </strong>{' '}
-              sürede çözmüştün.
-            </p>
-          )}
-          {/* Devam eden oyunda "süre şimdi başlar" bir yalandı: oturum
-              sunucuda açık kaldığı için sayaç kapatılan sekmeden beri kesintisiz
-              işliyordu (spec §4: duraklatma yok). */}
-          {/* Çözülmüş arşiv bulmacasında "Başla" düğmesi yok; satır orada
-              var olmayan bir düğmeyi anlatıyordu ("Tekrar Oyna" süreyi zaten
-              kendi etiketinde söylüyor). */}
-          {!alreadyCompleted && (
-            <p className="mt-4 text-sm text-[var(--ink-soft)]">
-              {activeStartedAt !== null
-                ? 'Süren kaldığı yerden işliyor — duraklatma yok.'
-                : 'Süre “Başla” dediğin an işlemeye başlar.'}
-            </p>
-          )}
-          {error && <p className="mt-3 text-sm text-[var(--accent)]">{error}</p>}
-          {alreadyCompleted ? (
-            // Arşivde çözülmüş bulmaca: iki eylem AÇIKÇA ayrılır. Eskiden hiçbir
-            // şeye dokunmadan yeni bir oturum açılıyor, oyuncu farkında olmadan
-            // çalışan bir sayacın içinde buluyordu kendini.
-            <div className="mt-6 flex flex-col gap-2">
-              <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'}
-                className="btn-wipe w-full rounded-2xl bg-[var(--ink)] py-3.5 text-lg font-semibold text-[var(--paper)] shadow-lg transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-50">
-                {phase === 'starting' ? 'Yükleniyor…' : 'Sonucumu Gör'}
-              </button>
-              <button type="button" onClick={() => void start(true)} disabled={phase === 'starting'}
-                className="min-h-11 w-full rounded-2xl border border-[var(--line)] text-sm font-medium text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper)] disabled:opacity-50">
-                Tekrar Oyna · süre yeniden başlar
-              </button>
+          <div className="flex flex-col px-3 pb-3 pt-5 md:px-8 md:py-7">
+            <KineticTitle as="h1" text={`${DIFFICULTY_LABELS[puzzle.difficulty]} Bulmaca`} className="section-title" />
+            <p className="mt-1 text-lg text-[var(--ink-soft)]">{formatTrtDate(puzzle.date)}</p>
+            <dl className="mt-5 flex gap-8">
+              {[['Izgara', `${puzzle.size}×${puzzle.size}`], ['Kelime', String(puzzle.entries.length)], ['Sayı', String(puzzleNumber)]].map(([k, v]) => (
+                <div key={k} className="flex flex-col-reverse">
+                  <dt className="text-sm text-[var(--ink-soft)]">{k}</dt>
+                  <dd className="font-display text-3xl leading-tight">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto pt-6">
+              {/* Süren oyunda "süre şimdi başlar" demek yalan olurdu: oturum
+                  sunucuda açık, sayaç sekme kapalıyken de işliyor (spec §4). */}
+              <p className="mb-4 text-[var(--ink-soft)]">
+                {alreadyCompleted && completedMs !== null
+                  ? <>Bu bulmacayı <strong className="font-mono tabular-nums text-[var(--ink)]">{formatDuration(completedMs)}</strong> sürede çözdün.</>
+                  : activeStartedAt !== null
+                    ? 'Süren sen yokken de işledi.'
+                    : 'Süre, Başla dediğin an işler.'}
+                {isArchive && ' Arşiv oyunları sıralamaya girmez.'}
+              </p>
+              {error && <p role="alert" className="mb-3 text-sm font-medium text-[var(--wrong)]">{error}</p>}
+              {alreadyCompleted ? (
+                // İki eylem AÇIKÇA ayrılır: eskiden hiçbir şeye dokunmadan yeni
+                // bir oturum açılıyor, oyuncu çalışan bir sayacın içine düşüyordu.
+                <div className="flex flex-col gap-2">
+                  <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary w-full text-lg">
+                    {phase === 'starting' ? 'Yükleniyor…' : 'Sonucumu Gör'}
+                  </button>
+                  <button type="button" onClick={() => void start(true)} disabled={phase === 'starting'} className="btn btn-secondary w-full">
+                    <RotateCcw aria-hidden className="h-4 w-4" /> Sıfırdan Oyna
+                  </button>
+                </div>
+              ) : (
+                <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'} className="btn btn-primary min-h-[3.5rem] w-full text-lg">
+                  <Play aria-hidden className="h-[18px] w-[18px] fill-current" />
+                  {phase === 'starting' ? 'Hazırlanıyor…' : activeStartedAt !== null ? 'Devam Et' : 'Başla'}
+                </button>
+              )}
             </div>
-          ) : (
-            <button type="button" onClick={() => void start(false)} disabled={phase === 'starting'}
-              className="btn-wipe mt-6 w-full rounded-2xl bg-[var(--ink)] py-3.5 text-lg font-semibold text-[var(--paper)] shadow-lg transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-50">
-              {phase === 'starting' ? 'Hazırlanıyor…' : activeStartedAt !== null ? 'Devam Et' : 'Başla'}
-            </button>
-          )}
+          </div>
         </div>
         <HowToModal />
       </div>
@@ -755,7 +747,7 @@ export function GameBoard({
         isRanked={result?.isRanked ?? false} streak={result?.streak ?? null}
         stats={result?.stats} sessionId={session?.sessionId ?? null} siblings={siblings}
         hintCount={hintCount} puzzleNumber={puzzleNumber} isArchive={isArchive}
-        difficulty={puzzle.difficulty} date={puzzle.date} />
+        difficulty={puzzle.difficulty} date={puzzle.date} black={puzzle.black} />
     );
   }
 
@@ -910,7 +902,7 @@ export function GameBoard({
                 Bitişte kaldırılır: çözülmüş grid'e dokunmak mobilde klavyeyi
                 boşuna açıyordu. */}
             {inGame && <input ref={inputRef} type="text" inputMode="text" lang="tr"
-              defaultValue={INPUT_PAD} aria-label="Bulmaca — harf gir"
+              defaultValue={INPUT_PAD} aria-label="Bulmaca, harf gir"
               className="absolute inset-0 z-10 h-full w-full cursor-pointer select-none rounded-2xl bg-transparent text-transparent outline-none"
               style={{
                 fontSize: 16, caretColor: 'transparent',
@@ -936,7 +928,7 @@ export function GameBoard({
                 Başlığın en sağ ucundaki eski konumları, ortalanmış oyun
                 alanından çok uzaktı — göz sürekli köşeye gidip geliyordu. */}
             {session && (
-              <div className="mb-3 shrink-0 rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-4 shadow-[0_18px_40px_-34px_var(--ink)]">
+              <div className="mb-3 shrink-0 rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-4 shadow-[0_18px_40px_-34px_var(--shade)]">
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-xs font-medium text-[var(--ink-soft)]">Süre</p>
@@ -1039,7 +1031,7 @@ export function GameBoard({
 
       {howToOpen && <HowToModal forceOpen onClose={() => setHowToOpen(false)} />}
 
-      <FinishDialog open={phase === 'done' && finishOpen}
+      <FinishDialog black={puzzle.black} open={phase === 'done' && finishOpen}
         // Bitişte gizli grid input'u kaldırıldığından odak tuzağının geri
         // vereceği bir hedef kalmıyor ve odak <body>'ye düşüyordu. Klavyeyle
         // oynayan için doğal hedef, sonucu geri açan düğme (mobilde düğmeye

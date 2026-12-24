@@ -1,77 +1,65 @@
 import Link from 'next/link';
-import { Lock } from 'lucide-react';
+import { ArrowRight, Check, Lock } from 'lucide-react';
 import { Tilt } from '@/components/motion/Tilt';
-import { LetterTile } from '@/components/ui/LetterTile';
-import { DIFFICULTY_BADGE_CLASS } from '@/lib/difficulty';
+import { GridShape } from '@/components/ui/GridShape';
+import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { formatDuration } from '@/lib/share';
 import type { Difficulty } from '@/lib/types';
 
-const META: Record<Difficulty, { label: string; blurb: string }> = {
-  easy: { label: 'Kolay', blurb: 'Isınma Turu' },
-  medium: { label: 'Orta', blurb: 'Kahve Molası' },
-  hard: { label: 'Zor', blurb: 'Günün Sınavı' },
+const BLURB: Record<Difficulty, string> = {
+  easy: 'Isınma Turu', medium: 'Kahve Molası', hard: 'Günün Sınavı',
+};
+const PANEL: Record<Difficulty, string> = {
+  easy: 'bg-[var(--diff-easy-soft)]',
+  medium: 'bg-[var(--diff-medium-soft)]',
+  hard: 'bg-[var(--diff-hard-soft)]',
+};
+// Siluetin boyu zorlukla büyür: 6×6 küçük, 10×10 paneli doldurur.
+const SHAPE: Record<Difficulty, string> = {
+  easy: 'w-11 md:w-[7.5rem]', medium: 'w-[3.4rem] md:w-[9rem]', hard: 'w-16 md:w-[10.5rem]',
 };
 
-// Kartın sol yarısında zorluk renginde çok hafif bir yıkama — dinlenme
-// halinde bile üç kart ayrışır; via/to ile kartın sağı temiz kâğıt kalır.
-const WASH_CLASS: Record<Difficulty, string> = {
-  easy: 'from-[var(--diff-easy-soft)]',
-  medium: 'from-[var(--diff-medium-soft)]',
-  hard: 'from-[var(--diff-hard-soft)]',
-};
-const GLOW_CLASS: Record<Difficulty, string> = {
-  easy: 'shadow-[0_12px_30px_-22px_var(--diff-easy)] hover:shadow-[0_20px_44px_-18px_var(--diff-easy)]',
-  medium: 'shadow-[0_12px_30px_-22px_var(--diff-medium)] hover:shadow-[0_20px_44px_-18px_var(--diff-medium)]',
-  hard: 'shadow-[0_12px_30px_-22px_var(--diff-hard)] hover:shadow-[0_20px_44px_-18px_var(--diff-hard)]',
-};
-
-export function DailyCard({ difficulty, size, wordCount, date, status, durationMs, locked = false }: {
-  difficulty: Difficulty; size: number; wordCount: number; date: string;
+export function DailyCard({ difficulty, size, wordCount, black, date, status, durationMs, locked = false }: {
+  difficulty: Difficulty; size: number; wordCount: number; black: boolean[][]; date: string;
   status: 'yeni' | 'devam' | 'bitti'; durationMs: number | null;
-  /** Üye olmayan ziyaretçi: karta dokunduğunda giriş duvarına çarpacağını
-   *  ÖNCEDEN bilsin. Eskiden hiçbir işaret yoktu. */
+  /** Üye olmayan ziyaretçi: kart üyeliğe götürür ve bunu ÖNCEDEN söyler. */
   locked?: boolean;
 }) {
-  const meta = META[difficulty];
+  const done = !locked && status === 'bitti';
+  const play = `/play/${date}/${difficulty}`;
   return (
-    // Eğim fareyle çalışır; dokunmatikte basılı tutma geri bildirimi
-    // active:scale ile gelir.
-    <Tilt>
-    <Link href={locked ? `/login?next=/play/${date}/${difficulty}` : `/play/${date}/${difficulty}`}
-      className={`group flex items-center gap-4 rounded-[1.6rem] border border-[var(--line)] bg-gradient-to-r ${WASH_CLASS[difficulty]} via-[var(--paper-raised)] to-[var(--paper-raised)] p-4 transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${GLOW_CLASS[difficulty]}`}>
-      <span className="tile-wobble"><LetterTile difficulty={difficulty} /></span>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <p className="font-display text-2xl">{meta.label}</p>
-          <span className={`rounded-full px-2 py-0.5 font-mono text-xs font-semibold tabular-nums ${DIFFICULTY_BADGE_CLASS[difficulty]}`}>
-            {size}×{size}
+    // Telefonda yatay satır, masaüstünde dikey poster: aynı işaretleme.
+    <Tilt className="h-full">
+      <Link href={locked ? `/register?next=${play}` : play}
+        className="group flex h-full items-center gap-4 overflow-hidden rounded-[1.4rem] border border-[var(--line)] bg-[var(--paper-raised)] p-2.5 shadow-[0_18px_44px_-34px_var(--shade)] transition-[border-color,box-shadow] duration-300 hover:border-[color:color-mix(in_srgb,var(--accent)_55%,var(--line))] hover:shadow-[0_26px_54px_-30px_var(--shade)] md:flex-col md:items-stretch md:gap-0 md:p-3">
+        <span className={`grid-paper flex h-[5.25rem] w-[5.25rem] shrink-0 items-center justify-center rounded-[1rem] md:h-52 md:w-full ${done ? 'bg-[var(--correct-soft)]' : PANEL[difficulty]}`}>
+          <GridShape black={black} difficulty={difficulty} solved={done} wave className={SHAPE[difficulty]} />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col md:px-2 md:pb-1.5 md:pt-4">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className="font-display text-[1.6rem] leading-tight md:text-3xl">{DIFFICULTY_LABELS[difficulty]}</span>
+            <span className="hidden font-mono text-sm font-semibold tabular-nums text-[var(--ink-soft)] md:inline">{size}×{size}</span>
           </span>
-        </div>
-        <p className="mt-0.5 truncate text-sm text-[var(--ink-soft)]">
-          {meta.blurb} · {wordCount} kelime
-        </p>
-      </div>
-      <div className="shrink-0 text-right text-sm">
-        {!locked && status === 'bitti' && durationMs !== null && (
-          <span className="flex items-center gap-1 rounded-full bg-[var(--correct-soft)] px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-[var(--correct)]">
-            ✓ {formatDuration(durationMs)}
+          <span className="mt-0.5 text-sm text-[var(--ink-soft)] md:text-base">
+            <span className="block md:inline">{BLURB[difficulty]}<span className="hidden md:inline">, </span></span>
+            <span className="block md:inline">{wordCount} kelime</span>
           </span>
-        )}
-        {!locked && status === 'devam' && <span className="font-medium text-[var(--accent)]">Devam Et →</span>}
-        {locked && (
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--paper-raised)] text-[var(--ink-soft)]">
-            <Lock aria-label="Üyelik gerekir" className="h-4 w-4" />
-          </span>
-        )}
-        {!locked && status === 'yeni' && (
-          // Ok, düğmenin içinde sağa kayıp çıkar ve soldan yeniden girer.
-          <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] bg-[var(--paper-raised)] text-[var(--ink-soft)] transition-colors duration-300 group-hover:border-transparent group-hover:bg-[var(--ink)] group-hover:text-[var(--paper)]">
-            <span className="transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-[180%]">→</span>
-            <span aria-hidden className="absolute -translate-x-[180%] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-0">→</span>
-          </span>
-        )}
-      </div>
-    </Link>
+        </span>
+        <span className="shrink-0 pr-1.5 md:mt-3 md:px-2 md:pb-1.5">
+          {done ? (
+            <span className="flex min-h-11 items-center gap-1.5 rounded-[0.9rem] bg-[var(--correct-soft)] px-3 font-mono text-sm font-semibold tabular-nums text-[var(--correct)] md:justify-center">
+              <Check aria-label="Çözüldü" className="h-4 w-4" strokeWidth={3} />
+              {durationMs !== null && formatDuration(durationMs)}
+            </span>
+          ) : (
+            <span className={`btn btn-sm md:w-full ${status === 'devam' && !locked ? 'btn-primary' : 'btn-secondary'} group-hover:border-transparent group-hover:bg-[var(--accent)] group-hover:text-[var(--on-accent)]`}>
+              {locked && <Lock aria-label="Üyelik gerekir" className="h-4 w-4" />}
+              {!locked && status === 'devam' ? 'Devam Et' : 'Oyna'}
+              {!locked && <ArrowRight aria-hidden className="btn-arrow h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
+            </span>
+          )}
+        </span>
+      </Link>
     </Tilt>
   );
 }

@@ -1,29 +1,29 @@
 import { Skeleton, SkeletonPage } from '@/components/ui/Skeleton';
 
-// Kök yükleme sınırı: kendi loading.tsx'i olmayan tüm rotalar (ana sayfa,
-// giriş, kayıt, profil, nasıl oynanır) bunu kullanır. Bu yüzden ana sayfanın
-// birebir kopyası değil, o ölçülere oturan NÖTR bir sayfa kabuğu: ortalanmış
-// başlık + içerik blokları. Ana sayfa için kart yerleşimini birebir tutturur,
-// diğerlerinde de "sayfa geliyor" mesajını doğru verir.
+// Kök yükleme sınırı: kendi loading.tsx'i olmayan rotalar (ana sayfa, giriş,
+// kayıt, profil, nasıl oynanır) bunu kullanır. Ana sayfanın yerleşimini tutar,
+// diğerlerinde de nötr bir sayfa kabuğu olarak durur.
 //
-// Başlık yerinde bloğun yerine küçük bir "yazılıyor" kelimesi: beş hücre,
-// sırayla dolup boşalan — iskeletin oyunun diliyle konuşan tek parçası.
+// Başlığın yerinde küçük bir "yazılıyor" kelimesi: beş hücre, sırayla dolup
+// boşalan; iskeletin oyunun diliyle konuşan tek parçası.
 export default function Loading() {
   return (
-    <SkeletonPage className="mx-auto max-w-lg px-4 py-8 sm:py-12">
-      <Skeleton className="mx-auto h-6 w-44 rounded-full" />
-      <div aria-hidden className="mx-auto mt-5 flex h-11 w-fit items-center gap-1.5 sm:h-14">
+    <SkeletonPage className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+      <div aria-hidden className="flex h-11 w-fit items-center gap-1.5 sm:h-16">
         {Array.from({ length: 5 }, (_, i) => (
-          <span key={i} className="loader-cell h-9 w-9 sm:h-11 sm:w-11" style={{ '--d': i * 110 } as React.CSSProperties} />
+          <span key={i} className="loader-cell h-10 w-10 sm:h-14 sm:w-14" style={{ '--d': i * 110 } as React.CSSProperties} />
         ))}
       </div>
-      <Skeleton className="mx-auto mt-5 h-5 w-56 max-w-full rounded-full" />
-      <div className="mt-8 flex flex-col gap-3">
+      <Skeleton className="mt-3 h-6 w-56 max-w-full" />
+      <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
         {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-[5.5rem] rounded-[1.6rem]" />
+          <Skeleton key={i} className="h-[6.6rem] rounded-[1.4rem] md:h-[23.5rem]" />
         ))}
       </div>
-      <Skeleton className="mx-auto mt-8 h-4 w-52 max-w-full rounded-full" />
+      <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-[1.35fr_1fr] md:gap-4">
+        <Skeleton className="h-52 rounded-[1.4rem]" />
+        <Skeleton className="h-52 rounded-[1.4rem]" />
+      </div>
     </SkeletonPage>
   );
 }

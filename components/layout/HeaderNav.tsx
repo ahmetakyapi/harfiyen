@@ -25,7 +25,7 @@ export function HeaderNav() {
             <span className="ink-link">{label}</span>
             {active && (
               <motion.span layoutId="header-nav-mark" aria-hidden
-                className="absolute -bottom-[0.875rem] left-0 right-0 h-[2px] rounded-full bg-[var(--accent)]"
+                className="absolute -bottom-[1.125rem] left-0 right-0 h-[2px] rounded-full bg-[var(--accent)]"
                 transition={{ type: 'spring', stiffness: 420, damping: 36 }} />
             )}
           </Link>

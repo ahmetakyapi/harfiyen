@@ -12,7 +12,7 @@ export const INTRO_SCRIPT = `(function(){try{
 var d=document.documentElement,k='harfiyen:intro';
 if(sessionStorage.getItem(k)||location.pathname.indexOf('/play/')===0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 sessionStorage.setItem(k,'1');d.classList.add('intro-playing');
-setTimeout(function(){d.classList.remove('intro-playing')},3600);
+setTimeout(function(){d.classList.remove('intro-playing')},3200);
 }catch(e){}})();`;
 
 export function Intro() {

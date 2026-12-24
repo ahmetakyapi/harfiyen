@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import type { Db } from '@/lib/db';
 import { puzzles } from '@/lib/schema';
 import type { ClientPuzzle, Difficulty, Entry } from '@/lib/types';
@@ -26,6 +26,18 @@ export async function getClientPuzzle(
     size: row.size, black: row.black as boolean[][], entries: row.entries as Entry[],
     wordHashes: row.wordHashes as Record<string, string>,
   };
+}
+
+/** Bir günün bulmacasının YALNIZCA biçimi: siyah/beyaz düzen, ipucu ve cevap yok. */
+export type DayShape = { date: string; difficulty: Difficulty; black: boolean[][] };
+
+/** Verilen günlerin ızgara siluetleri (arşiv kartları, açılış sayfası vitrini). */
+export async function getDayShapes(db: Db, dates: string[]): Promise<DayShape[]> {
+  if (dates.length === 0) return [];
+  const rows = await db.select({
+    date: puzzles.date, difficulty: puzzles.difficulty, black: puzzles.black,
+  }).from(puzzles).where(inArray(puzzles.date, dates));
+  return rows.map((r) => ({ ...r, black: r.black as boolean[][] }));
 }
 
 /** Test amaçlı: istemciye giden kolon adları. */

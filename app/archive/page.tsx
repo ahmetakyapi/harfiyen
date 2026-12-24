@@ -4,13 +4,13 @@ import { AutoRefresh } from '@/components/layout/AutoRefresh';
 import { ArchiveGallery } from '@/components/archive/ArchiveGallery';
 import { LAUNCH_DATE, addDays, gameDay, isValidGameDate } from '@/lib/date';
 import { getDb } from '@/lib/db';
-import { guestArchiveDates } from '@/lib/guestCache';
+import { guestArchiveDates, guestDayShapes } from '@/lib/guestCache';
 import { archivePageOf } from '@/lib/game/calendar';
 import { playSessions, puzzles } from '@/lib/schema';
 
 export const metadata = {
   title: 'Arşiv',
-  description: 'Geçmiş Harfiyen bulmacaları — pratik modunda, sıralamasız.',
+  description: 'Harfiyen’in geçmiş bulmacaları. İstediğin günü seç ve çöz.',
 };
 export const dynamic = 'force-dynamic';
 
@@ -101,10 +101,14 @@ export default async function ArchivePage(props: {
     }
   }
 
+  // Yayınlanmış bir ızgaranın biçimi değişmez: oyuncu da misafir de önbellekten.
+  const shapes = new Map((await guestDayShapes(dates))
+    .map((s) => [`${s.date}:${s.difficulty}`, s.black] as const));
+
   return (
-    <main className="page-enter mx-auto max-w-5xl px-4 py-10">
+    <main className="page-enter mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
       <AutoRefresh />
-      <ArchiveGallery dates={dates} doneMs={doneMs}
+      <ArchiveGallery dates={dates} doneMs={doneMs} shapes={shapes}
         page={safePage} pageCount={pageCount} totalDays={totalDays}
         today={today} highlight={jumpTo} latest={dates[0] ?? addDays(today, -1)} />
     </main>

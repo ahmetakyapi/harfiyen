@@ -13,7 +13,7 @@ function safeNext(next: string | undefined): string {
 }
 
 // Odakta çerçeve vurgu rengine döner ve hafifçe "kalkar".
-const INPUT = 'min-h-11 rounded-lg border border-[var(--line)] bg-transparent px-3 py-2 transition-[border-color,box-shadow] duration-300 focus:border-[var(--accent)] focus:shadow-[0_8px_24px_-16px_var(--accent)]';
+const INPUT = 'w-full min-h-12 rounded-[0.9rem] border border-[color:color-mix(in_srgb,var(--ink)_38%,transparent)] bg-[var(--paper)] px-3.5 py-2 text-base transition-[border-color,box-shadow] duration-300 focus:border-[var(--accent)] focus:shadow-[0_8px_24px_-16px_var(--accent)]';
 
 export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: string }) {
   const router = useRouter();
@@ -54,10 +54,10 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
 
   return (
     <form onSubmit={submit}
-      className="deal mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-6 shadow-[0_28px_70px_-48px_var(--ink)]"
+      className="deal panel flex w-full flex-col gap-5 p-5 shadow-[0_28px_70px_-48px_var(--shade)] sm:p-6"
       style={{ '--i': 1 } as React.CSSProperties}>
-      <div className="flex flex-col gap-1 text-sm">
-        <label htmlFor={`${id}-user`}>Kullanıcı Adı</label>
+      <div className="flex flex-col gap-2">
+        <label className="font-semibold" htmlFor={`${id}-user`}>Kullanıcı Adı</label>
         <input id={`${id}-user`}
           value={username}
           onChange={(e) => setUsername(normalizeUsername(e.target.value))}
@@ -69,13 +69,13 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
         {/* Kuralı hata gelmeden söyle: "neden olmadı" sorusunun cevabı
             eskiden ancak gönderdikten sonra geliyordu. */}
         {mode === 'register' && (
-          <p id={`${id}-user-hint`} className="text-xs text-[var(--ink-soft)]">
-            3–20 karakter: a-z, rakam ve alt çizgi. Türkçe harf kullanılamaz.
+          <p id={`${id}-user-hint`} className="text-sm text-[var(--ink-soft)]">
+            En az 3, en çok 20 karakter. Küçük harf, rakam ve alt çizgi kullanabilirsin; Türkçe harf olmaz.
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-1 text-sm">
-        <label htmlFor={`${id}-pass`}>Şifre</label>
+      <div className="flex flex-col gap-2">
+        <label className="font-semibold" htmlFor={`${id}-pass`}>Şifre</label>
         <div className="relative">
           <input id={`${id}-pass`}
             type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)}
@@ -86,20 +86,20 @@ export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: st
           />
           <button type="button" onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'} aria-pressed={showPassword}
-            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]">
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[0.9rem] text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]">
             {showPassword ? <EyeOff aria-hidden className="h-[18px] w-[18px]" /> : <Eye aria-hidden className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
       {mode === 'register' && (
-        <p className="text-xs text-[var(--ink-soft)]">
-          E-posta istemiyoruz; bu yüzden şifreni unutursan kurtaramayız. Güvenli bir yere not et.
+        <p className="text-sm text-[var(--ink-soft)]">
+          En az 8 karakter. Şifreni unutursan geri getiremeyiz, bir yere not et.
         </p>
       )}
       {/* Hata, yanlış kelime gibi kısa bir sarsıntıyla gelir. */}
       {error && <p role="alert" key={error} className="form-error text-sm text-[var(--wrong)]">{error}</p>}
       <button type="submit" disabled={busy}
-        className="btn-wipe flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ink)] py-2 font-medium text-[var(--paper)] disabled:opacity-50">
+        className="btn btn-primary text-base">
         {busy && <span aria-hidden className="spinner" />}
         {mode === 'register' ? 'Üye Ol' : 'Giriş Yap'}
       </button>

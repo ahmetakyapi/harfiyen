@@ -21,20 +21,20 @@ export function LeaderboardTable({ rows, myUsername, isToday = true }: {
 }) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--line)] px-5 py-12 text-center">
-        <p className="font-display text-xl">
+      <div className="panel grid-paper px-5 py-16 text-center">
+        <p className="font-display text-2xl">
           {isToday ? 'Bugün Henüz Kimse Bitirmedi' : 'O Gün Sıralama Boş Kaldı'}
         </p>
-        <p className="mt-2 text-sm text-[var(--ink-soft)]">
+        <p className="mt-2 text-[var(--ink-soft)]">
           {isToday
-            ? 'İlk sen ol — adın listenin en üstünde kalır.'
-            : 'O günün oyunu artık pratik; süren sıralamaya girmez.'}
+            ? 'İlk bitiren sen ol, adın en üste yazılsın.'
+            : 'Bu bulmacayı arşivden çözebilirsin ama süren sıralamaya girmez.'}
         </p>
       </div>
     );
   }
   return (
-    <ol className="rise overflow-hidden rounded-2xl border border-[var(--line)]" style={{ '--i': 3 } as React.CSSProperties}>
+    <ol className="rise panel overflow-hidden" style={{ '--i': 3 } as React.CSSProperties}>
       {rows.map((r, i) => {
         const podium = PODIUM[r.rank];
         const isMe = r.username === myUsername;
@@ -42,7 +42,7 @@ export function LeaderboardTable({ rows, myUsername, isToday = true }: {
           // İlk ekranı dolduran satırlar sırayla kayarak girer; sonrası
           // kaydırdıkça (CSS kaydırma zaman çizelgesi).
           <li key={r.rank} style={{ '--i': i } as React.CSSProperties}
-            className={`${i < 12 ? 'row-in' : 'reveal'} flex items-center gap-3 border-b border-[var(--line)] px-3 py-2.5 transition-colors last:border-b-0 ${
+            className={`${i < 12 ? 'row-in' : 'reveal'} flex items-center gap-3 px-3 py-2 transition-colors sm:px-5 ${
               isMe ? 'bg-[var(--row-me)]' : 'bg-[var(--paper-raised)] hover:bg-[var(--row-hover)]'
             }`}>
             {podium
@@ -63,7 +63,7 @@ export function LeaderboardTable({ rows, myUsername, isToday = true }: {
             {/* Kendi satırını renk farkıyla bulmak, uzun listede tarama
                 gerektiriyordu; rozet onu tek bakışta veriyor. */}
             {isMe && (
-              <span className="shrink-0 rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-semibold text-[var(--paper)]">
+              <span className="shrink-0 rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-semibold text-[var(--on-accent)]">
                 Sen
               </span>
             )}

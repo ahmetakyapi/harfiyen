@@ -1,14 +1,16 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Check, ChevronDown, Flame, Lightbulb, Share2, Sparkles, Trophy, X } from 'lucide-react';
+import { ArrowRight, BarChart3, Check, ChevronDown, Flame, Lightbulb, Share2, Trophy, X } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LetterBurst } from '@/components/motion/LetterBurst';
 import { useCountUp } from '@/components/motion/useCountUp';
+import { GridShape } from '@/components/ui/GridShape';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { DIFFICULTY_BADGE_CLASS, DIFFICULTY_LABELS, DIFFICULTY_STRIPE_CLASS } from '@/lib/difficulty';
 import { buildShareText, formatDuration } from '@/lib/share';
+import { percentAblative } from '@/lib/tr';
 import { DIFFICULTIES, type Difficulty, type Entry } from '@/lib/types';
 
 export type FinishStats = {
@@ -24,7 +26,7 @@ const DIR_LABEL: Record<'across' | 'down', string> = {
 
 export function FinishDialog({
   open, onClose, durationMs, rank, isRanked, hintCount, puzzleNumber, difficulty, date,
-  streak, stats, sessionId, siblings, gridLines, celebrate = false, isArchive = false,
+  streak, stats, sessionId, siblings, gridLines, celebrate = false, isArchive = false, black,
 }: {
   open: boolean;
   /** Verilmezse diyalog kapatılamaz (arşiv "revisit" akışında kapatılacak bir
@@ -46,6 +48,8 @@ export function FinishDialog({
   /** Geçmiş günün bulmacası: "Bugün çözenlerin…" ve "Bugünün Kelimeleri"
    *  arşivde yanlıştı — o gün çoktan kapandı. */
   isArchive?: boolean;
+  /** Çözülen ızgaranın biçimi: kartın tepesinde yeşil olarak durur. */
+  black: boolean[][];
 }) {
   const [copied, setCopied] = useState(false);
   const [words, setWords] = useState<SolvedEntry[] | null>(null);
@@ -120,6 +124,11 @@ export function FinishDialog({
     }
   }
 
+  const facts = [
+    ...(isRanked && rank !== null ? [{ label: 'Günün Sırası', value: `${rank}.`, Icon: Trophy, tone: 'text-[var(--accent)]' }] : []),
+    ...(streak && streak.current > 0 ? [{ label: 'Günlük Seri', value: String(streak.current), Icon: Flame, tone: 'text-[var(--flame)]' }] : []),
+    ...(hintCount > 0 ? [{ label: 'Açılan Harf', value: String(hintCount), Icon: Lightbulb, tone: 'text-[var(--flame)]' }] : []),
+  ];
   const others = DIFFICULTIES.filter((d) => d !== difficulty);
   const allDone = others.every((d) => siblings?.[d] !== undefined);
 
@@ -140,7 +149,7 @@ export function FinishDialog({
             transition={{ type: 'spring', stiffness: 260, damping: 24 }}
             // my-auto + max-h: kısa ekranda (yatay telefon) kart taşarsa
             // kendi içinde kaydırılır, düğmeler erişilemez kalmaz.
-            className="relative z-10 my-auto w-full max-w-sm overflow-hidden rounded-3xl bg-[var(--paper-raised)] text-center shadow-2xl">
+            className="relative z-10 my-auto w-full max-w-md overflow-hidden rounded-[1.4rem] bg-[var(--paper-raised)] text-center shadow-2xl">
             {/* Zorlukla eşleşen ince üst şerit — kartın kime ait olduğunu (hangi
                 zorluk) tek bakışta, ikinci bir metin okumadan verir. */}
             <div className={`h-1.5 w-full ${DIFFICULTY_STRIPE_CLASS[difficulty]}`} />
@@ -154,11 +163,10 @@ export function FinishDialog({
               </button>
             )}
             <div className="finish-card px-6 pb-6 pt-5">
-              <motion.div className="finish-icon mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--correct-soft)]"
-                initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.12 }}>
-                <Sparkles aria-hidden className="h-6 w-6 text-[var(--correct)]" />
-              </motion.div>
+              {/* Az önce çözülen ızgaranın kendisi, tamamı yeşil. */}
+              <div className="finish-icon mx-auto w-20">
+                <GridShape black={black} difficulty={difficulty} solved wave className="w-full" />
+              </div>
               <p className="finish-title font-display-flourish mt-3 font-display text-4xl">Bitirdin!</p>
               <p className="mt-1 flex items-center justify-center gap-2 text-sm text-[var(--ink-soft)]">
                 <span>Harfiyen #{puzzleNumber}</span>
@@ -180,22 +188,16 @@ export function FinishDialog({
               {stats?.isPersonalBest && stats.previousBestMs !== null && (
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--correct-soft)] px-3 py-1 text-sm font-medium text-[var(--correct)]">
                   <Trophy aria-hidden className="h-4 w-4" />
-                  Yeni Rekor · önceki {formatDuration(stats.previousBestMs)}
+                  Yeni Rekor, önceki {formatDuration(stats.previousBestMs)}
                 </p>
               )}
-              {hintCount > 0 && (
-                <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-[var(--ink-soft)]">
-                  <Lightbulb aria-hidden className="h-3.5 w-3.5 text-[var(--flame)]" /> {hintCount} harf açıldı
-                </p>
-              )}
-
               {/* Süre dağılımı: ham süreyi anlama çeviren tek satır. */}
-              {stats && stats.fasterThanPct !== null && stats.medianMs !== null && (
+              {stats && stats.fasterThanPct !== null && stats.fasterThanPct > 0 && stats.medianMs !== null && (
                 <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2.5 text-left">
                   <p className="flex items-center gap-1.5 text-sm">
                     <BarChart3 aria-hidden className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                     <span>
-                      {isArchive ? 'O gün' : 'Bugün'} çözenlerin <strong>%{stats.fasterThanPct}</strong>&apos;inden hızlısın
+                      {isArchive ? 'O gün' : 'Bugün'} çözenlerin <strong>{percentAblative(stats.fasterThanPct)}</strong> hızlısın
                     </span>
                   </p>
                   {/* Kendi süren ile medyanın göreli konumu: çubuk soldan
@@ -207,29 +209,26 @@ export function FinishDialog({
                       transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.45 }} />
                   </div>
                   <p className="mt-1.5 text-xs tabular-nums text-[var(--ink-soft)]">
-                    Medyan süre <span className="font-mono">{formatDuration(stats.medianMs)}</span> · {stats.solverCount} kişi çözdü
+                    Ortanca süre <span className="font-mono">{formatDuration(stats.medianMs)}</span>, {stats.solverCount} kişi çözdü
                   </p>
                 </div>
               )}
 
-              {isRanked && rank !== null && (
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-medium">
-                  <Trophy aria-hidden className="h-4 w-4 text-[var(--accent)]" /> Bugün <strong>{rank}.</strong> sıradasın
-                </p>
-              )}
-              {/* Seri, günlük oyunun geri dönüş kancası — bitiş anında
-                  göstermek "yarın da gel" mesajının en doğal yeri. */}
-              {streak && streak.current > 0 && (
-                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-sm">
-                  <Flame aria-hidden className="h-4 w-4 text-[var(--flame)]" />
-                  <strong>{streak.current}</strong> Günlük Seri
-                  {streak.best > streak.current && (
-                    <span className="text-[var(--ink-soft)]">· En İyi {streak.best}</span>
-                  )}
-                </p>
+              {/* Üç sayı yan yana: sıra, seri (geri dönüş kancası), açılan harf. */}
+              {facts.length > 0 && (
+                <dl className="mt-3 grid auto-cols-fr grid-flow-col gap-2">
+                  {facts.map(({ label, value, Icon, tone }) => (
+                    <div key={label} className="flex flex-col-reverse rounded-xl bg-[var(--paper)] px-1 py-2.5">
+                      <dt className="text-xs text-[var(--ink-soft)]">{label}</dt>
+                      <dd className="flex items-center justify-center gap-1.5 font-display text-2xl leading-tight">
+                        <Icon aria-hidden className={`h-4 w-4 ${tone}`} />{value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               )}
               {!isRanked && (
-                <p className="mt-3 text-sm text-[var(--ink-soft)]">Pratik oyunu — sıralamaya girmedi.</p>
+                <p className="mt-3 text-sm text-[var(--ink-soft)]">Arşiv oyunu, sıralamaya girmedi.</p>
               )}
 
               {/* "Bugünün Kelimeleri": bulmaca bitince bütün bilgi kayboluyordu.
@@ -274,12 +273,12 @@ export function FinishDialog({
 
               <div className="finish-actions mt-6 flex flex-col gap-2">
                 <button type="button" onClick={share} ref={shareRef}
-                  className="btn-wipe flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] font-medium text-[var(--paper)] transition-transform active:scale-[0.98] [--wipe:var(--ink)]">
+                  className="btn btn-primary">
                   {copied ? <Check aria-hidden className="h-4 w-4" /> : <Share2 aria-hidden className="h-4 w-4" />}
                   {copied ? 'Kopyalandı' : 'Sonucu Paylaş'}
                 </button>
                 <Link href={`/leaderboard?date=${date}&difficulty=${difficulty}`}
-                  className="flex min-h-11 items-center justify-center rounded-xl border border-[var(--line)] text-sm font-medium">
+                  className="btn btn-secondary btn-sm">
                   Sıralamayı Gör
                 </Link>
                 {/* Günün diğer zorluklarına tek dokunuşla geçiş; bitmiş olan
@@ -290,17 +289,17 @@ export function FinishDialog({
                     const done = doneMs !== undefined;
                     return (
                       <Link key={d} href={`/play/${date}/${d}`}
-                        className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border text-sm font-medium transition-colors ${
+                        className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[0.9rem] border text-sm font-semibold transition-colors ${
                           done
                             ? 'border-[var(--line)] bg-[var(--paper)] text-[var(--ink-soft)]'
-                            : 'border-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--row-hover)]'
+                            : 'border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--row-hover)]'
                         }`}>
                         {done && <Check aria-hidden className="h-3.5 w-3.5 text-[var(--correct)]" strokeWidth={3} />}
                         {DIFFICULTY_LABELS[d]}
                         {done && doneMs !== null && (
                           <span className="font-mono text-xs tabular-nums">{formatDuration(doneMs)}</span>
                         )}
-                        {!done && ' →'}
+                        {!done && <ArrowRight aria-hidden className="h-4 w-4" />}
                       </Link>
                     );
                   })}
@@ -309,7 +308,7 @@ export function FinishDialog({
                   // Ürün her gün üç bulmaca vaat ediyor ama üçünü bitirmenin
                   // hiçbir görsel karşılığı yoktu.
                   <p className="mt-1 rounded-xl bg-[var(--correct-soft)] px-3 py-2 text-sm font-medium text-[var(--correct)]">
-                    Günün Üçlüsü Tamam · 3/3
+                    Günün Üçlüsü Tamam
                   </p>
                 )}
                 <Link href="/" className="py-1 text-sm text-[var(--ink-soft)] underline">

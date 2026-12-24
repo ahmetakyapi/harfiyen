@@ -9,25 +9,25 @@ import { DIFFICULTIES, type Difficulty } from '@/lib/types';
 // sayfa sunucuda yeniden render edilse de bu bileşen ağaçta aynı yerde
 // kaldığı için framer-motion eski konumdan yenisine geçişi çizer.
 const PILL: Record<Difficulty, string> = {
-  easy: 'bg-[var(--diff-easy-soft)] ring-1 ring-[var(--diff-easy)]',
-  medium: 'bg-[var(--diff-medium-soft)] ring-1 ring-[var(--diff-medium)]',
-  hard: 'bg-[var(--diff-hard-soft)] ring-1 ring-[var(--diff-hard)]',
+  easy: 'bg-[var(--diff-easy-soft)]',
+  medium: 'bg-[var(--diff-medium-soft)]',
+  hard: 'bg-[var(--diff-hard-soft)]',
 };
 
 export function DifficultyTabs({ date, difficulty }: { date: string; difficulty: Difficulty }) {
   return (
-    <nav className="mb-6 flex justify-center gap-2">
+    <nav aria-label="Zorluk" className="grid grid-cols-3 gap-1 rounded-[0.9rem] border border-[var(--line)] bg-[var(--paper-raised)] p-1">
       {DIFFICULTIES.map((d) => {
         const active = d === difficulty;
         return (
           <Link key={d} href={`/leaderboard?date=${date}&difficulty=${d}`}
             aria-current={active ? 'page' : undefined}
-            className={`relative flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${
-              active ? 'text-[var(--ink)]' : 'text-[var(--ink-soft)] ring-1 ring-inset ring-[var(--line)] hover:text-[var(--ink)]'
+            className={`relative flex min-h-11 items-center justify-center rounded-[0.65rem] text-sm font-semibold transition-colors ${
+              active ? 'text-[var(--ink)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
             }`}>
             {active && (
               <motion.span layoutId="difficulty-tab" aria-hidden
-                className={`absolute inset-0 rounded-full ${PILL[d]}`}
+                className={`absolute inset-0 rounded-[0.65rem] ${PILL[d]}`}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
             )}
             <span className="relative">{DIFFICULTY_LABELS[d]}</span>

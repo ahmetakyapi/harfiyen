@@ -1,98 +1,76 @@
 import Link from 'next/link';
-import { Check } from 'lucide-react';
-import { LetterTile } from '@/components/ui/LetterTile';
+import { Check, Trophy } from 'lucide-react';
+import { GridShape } from '@/components/ui/GridShape';
 import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { formatDuration } from '@/lib/share';
 import { trUpper } from '@/lib/tr';
 import { DIFFICULTIES, type Difficulty } from '@/lib/types';
 
-// Arşiv kartı = bir gazete nüshası. Büyük display rakamı gün, üstünde ay adı
-// ve künye gibi duran baskı numarası; altında o günün üç bulmacası. Üç bulmaca
-// da çözülmüşse köşeye hafif eğik bir "TAMAMLANDI" mührü basılır — temanın
-// mühür/vermilyon diliyle, arşive göz gezdirirken tamamlananları bir bakışta
-// ayırt ettiren sessiz bir ödül.
+const PANEL: Record<Difficulty, string> = {
+  easy: 'bg-[var(--diff-easy-soft)]',
+  medium: 'bg-[var(--diff-medium-soft)]',
+  hard: 'bg-[var(--diff-hard-soft)]',
+};
+
+// Arşiv kartı = bir gün. Üstte takvim yaprağı gibi büyük gün sayısı, altında o
+// günün üç GERÇEK ızgarası yan yana. Çözülen ızgara yeşile döner; üçü de
+// bittiyse köşeye hafif eğik bir mühür basılır.
 export function ArchiveDayCard({
-  date, dayNumber, weekday, monthName, puzzleNo, doneMs, highlighted = false,
+  date, dayNumber, weekday, monthName, shapes, doneMs, highlighted = false,
 }: {
   date: string; dayNumber: string; weekday: string; monthName: string;
-  puzzleNo: number; doneMs: Map<string, number | null>;
+  shapes: Map<string, boolean[][]>; doneMs: Map<string, number | null>;
   /** Takvimden seçilerek gelinen gün: halka ile işaretlenir ve #gun-… ile
    *  tarayıcı buraya kaydırır (JS kapalıyken de çalışır). */
   highlighted?: boolean;
 }) {
-  const solved = DIFFICULTIES.filter((d) => doneMs.has(`${date}:${d}`));
-  const allDone = solved.length === DIFFICULTIES.length;
+  const allDone = DIFFICULTIES.every((d) => doneMs.has(`${date}:${d}`));
 
   return (
     <section id={`gun-${date}`}
-      className={`relative scroll-mt-20 overflow-hidden rounded-[1.4rem] border bg-[var(--paper-raised)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 ${
+      className={`relative scroll-mt-20 rounded-[1.4rem] border bg-[var(--paper-raised)] p-3 ${
         highlighted
           ? 'border-[var(--accent)] ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--paper)]'
-          : allDone
-            ? 'border-[color:color-mix(in_srgb,var(--correct)_35%,transparent)] shadow-[0_14px_40px_-30px_var(--correct)]'
-            : 'border-[var(--line)] shadow-[0_14px_40px_-32px_var(--ink)] hover:shadow-[0_20px_50px_-28px_var(--ink)]'
+          : 'border-[var(--line)]'
       }`}>
-      {/* Kâğıt kenarı hissi: üstte zorluk merdivenini taşıyan çok ince bir cetvel */}
-      <div aria-hidden className="flex h-[3px] w-full">
-        <span className="flex-1 bg-[color:color-mix(in_srgb,var(--diff-easy)_50%,transparent)]" />
-        <span className="flex-1 bg-[color:color-mix(in_srgb,var(--diff-medium)_50%,transparent)]" />
-        <span className="flex-1 bg-[color:color-mix(in_srgb,var(--diff-hard)_50%,transparent)]" />
-      </div>
-
-      <header className="flex items-baseline gap-2.5 px-4 pb-2 pt-3.5">
-        <span className="font-display text-[2.6rem] font-semibold leading-none tracking-tight text-[var(--ink)]">
-          {dayNumber}
-        </span>
+      <header className="flex items-center gap-3 px-1.5 pb-3 pt-1">
+        <span className="font-display text-5xl font-semibold leading-none tracking-tight">{dayNumber}</span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-display text-sm text-[var(--ink)]">{monthName}</span>
-          <span className="block text-xs font-medium text-[var(--ink-soft)]">
-            {weekday}
+          <span className="block truncate font-semibold leading-tight">{monthName}</span>
+          <span className="block text-sm text-[var(--ink-soft)]">{weekday}</span>
+        </span>
+        {allDone && (
+          // Dekoratif: "çözüldü" bilgisi zaten aşağıdaki bağlantılarda okunuyor.
+          <span aria-hidden
+            className="stamp hidden -rotate-[7deg] select-none rounded-md border-2 border-[color:color-mix(in_srgb,var(--correct)_45%,transparent)] px-1.5 py-0.5 font-display text-xs font-bold tracking-[0.04em] text-[var(--correct)] min-[360px]:block">
+            {trUpper('Tamam')}
           </span>
-        </span>
-        {/* Künye sütunu: baskı numarası, altında (gün tamamlandıysa) mühür.
-            Mühür AKIŞ İÇİNDE duruyor — mutlak konumlandırıldığında baskı
-            numarasının üstüne biniyordu. */}
-        <span className="flex shrink-0 flex-col items-end gap-1.5">
-          {/* Arşivden o günün sıralamasına geçiş yoktu; künye numarası artık
-              oraya götürüyor. */}
-          <Link href={`/leaderboard?date=${date}&difficulty=easy`}
-            aria-label={`${dayNumber} ${monthName} sıralaması`}
-            className="font-mono text-xs text-[var(--ink-soft)] underline-offset-2 hover:underline">
-            #{puzzleNo}
-          </Link>
-          {allDone && (
-            // Dekoratif: "3/3 çözüldü" bilgisi zaten aşağıdaki satırlardan geliyor.
-            <span aria-hidden
-              className="stamp -rotate-[7deg] select-none rounded-md border-2 border-[color:color-mix(in_srgb,var(--correct)_40%,transparent)] px-1.5 py-0.5 font-display text-xs font-bold tracking-[0.04em] text-[color:color-mix(in_srgb,var(--correct)_80%,transparent)]">
-              {trUpper('Tamamlandı')}
-            </span>
-          )}
-        </span>
+        )}
+        <Link href={`/leaderboard?date=${date}&difficulty=easy`} aria-label={`${dayNumber} ${monthName} sıralaması`}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.9rem] text-[var(--ink-soft)] transition-colors hover:bg-[var(--row-hover)] hover:text-[var(--ink)]">
+          <Trophy aria-hidden className="h-[18px] w-[18px]" />
+        </Link>
       </header>
 
-      <div className="mx-4 border-t border-dashed border-[var(--line)]" />
-
-      <div className="divide-y divide-[color:color-mix(in_srgb,var(--line)_60%,transparent)]">
+      <div className="grid grid-cols-3 gap-2">
         {DIFFICULTIES.map((d) => {
           const key = `${date}:${d}`;
           const isDone = doneMs.has(key);
           const ms = doneMs.get(key) ?? null;
+          const black = shapes.get(key);
           return (
             <Link key={d} href={`/play/${date}/${d}`}
-              className="group/row flex min-h-11 items-center gap-2.5 px-4 py-2 transition-colors hover:bg-[var(--paper)]"
-              aria-label={`${dayNumber} ${monthName} ${DIFFICULTY_LABELS[d]}${isDone ? ' — çözüldü' : ''}`}>
-              <span className="transition-transform duration-500 ease-[var(--ease-expo)] group-hover/row:-rotate-[8deg] group-hover/row:scale-110">
-                <LetterTile difficulty={d} size="sm" />
+              className="group block rounded-xl pb-1 text-center"
+              aria-label={`${dayNumber} ${monthName} ${DIFFICULTY_LABELS[d]}${isDone ? ', çözüldü' : ''}`}>
+              <span className={`flex aspect-square items-center justify-center rounded-xl ring-inset ring-[var(--accent)] transition-shadow duration-200 group-hover:ring-2 ${isDone ? 'bg-[var(--correct-soft)]' : PANEL[d]}`}>
+                {black && <GridShape black={black} difficulty={d} solved={isDone} className="w-[72%] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-110" />}
               </span>
-              <span className="flex-1 text-sm font-medium">{DIFFICULTY_LABELS[d]}</span>
-              {isDone
-                ? <span className="flex items-center gap-1 rounded-full bg-[var(--correct-soft)] px-2 py-1 text-xs font-semibold text-[var(--correct)]">
-                    <Check aria-hidden className="h-3 w-3" strokeWidth={3} />
-                    {ms !== null && <span className="font-mono tabular-nums">{formatDuration(ms)}</span>}
-                  </span>
-                : <span className="text-xs text-[var(--ink-soft)] transition-[color,transform] duration-500 ease-[var(--ease-expo)] group-hover/row:translate-x-1 group-hover/row:text-[var(--accent)]">
-                    Oyna →
-                  </span>}
+              <span className="mt-2 block text-sm font-semibold leading-tight">{DIFFICULTY_LABELS[d]}</span>
+              <span className={`flex h-5 items-center justify-center gap-1 text-xs ${isDone ? 'font-semibold text-[var(--correct)]' : 'text-[var(--ink-soft)] group-hover:text-[var(--accent)]'}`}>
+                {isDone
+                  ? <><Check aria-hidden className="h-3 w-3" strokeWidth={3} />{ms !== null && <span className="font-mono tabular-nums">{formatDuration(ms)}</span>}</>
+                  : 'Oyna'}
+              </span>
             </Link>
           );
         })}
@@ -100,5 +78,3 @@ export function ArchiveDayCard({
     </section>
   );
 }
-
-export type { Difficulty };

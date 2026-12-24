@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import { LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { auth, signOut } from '@/lib/auth';
 import { AutoRefresh } from '@/components/layout/AutoRefresh';
 import { LetterTile } from '@/components/ui/LetterTile';
-import { SectionTitle } from '@/components/ui/SectionTitle';
 import { DIFFICULTY_LABELS } from '@/lib/difficulty';
 import { getDb } from '@/lib/db';
 import { CALENDAR_DAYS, getProfileStats } from '@/lib/game/stats';
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   if (!stats) return { title: 'Profil' };
   return {
     title: stats.username,
-    description: `${stats.username} · ${stats.totalSolved} bulmaca · ${stats.currentStreak} günlük seri`,
+    description: `${stats.username}: ${stats.totalSolved} bulmaca, ${stats.currentStreak} günlük seri`,
   };
 }
 
@@ -57,11 +57,11 @@ function StreakCalendar({ calendar }: { calendar: Record<string, number> }) {
           : 'bg-[color:color-mix(in_srgb,var(--line)_70%,transparent)]';
 
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-4">
+    <div className="mt-5">
       <div className="flex gap-2">
-        <div aria-hidden className="flex flex-col gap-1 pt-px">
+        <div aria-hidden className="flex flex-col gap-1">
           {TR_WEEKDAY_SHORT.map((d) => (
-            <span key={d} className="flex h-4 items-center text-xs font-medium leading-none text-[var(--ink-soft)]">
+            <span key={d} className="flex h-6 items-center text-xs sm:h-8 font-medium leading-none text-[var(--ink-soft)]">
               {d}
             </span>
           ))}
@@ -71,14 +71,14 @@ function StreakCalendar({ calendar }: { calendar: Record<string, number> }) {
             // grid-flow-col: index sütun sütun ilerler, satır = haftanın günü.
             const date = addDays(start, i);
             if (date > today) {
-              return <span key={date} aria-hidden className="h-4 rounded-[3px]" />;
+              return <span key={date} aria-hidden className="h-6 rounded-[4px] sm:h-8" />;
             }
             const n = calendar[date] ?? 0;
             // Takvim soldan sağa, haftadan haftaya dalga halinde dolar.
             return (
-              <span key={date} title={`${formatTrtDate(date)} · ${n}/3`}
+              <span key={date} title={`${formatTrtDate(date)}: ${n}/3`}
                 style={{ '--d': Math.floor(i / 7) * 45 + (i % 7) * 12 } as React.CSSProperties}
-                className={`cal-cell h-4 rounded-[3px] ${tone(n)}`}>
+                className={`cal-cell h-6 rounded-[4px] sm:h-8 ${tone(n)}`}>
                 <span className="sr-only">{formatTrtDate(date)}: {n} bulmaca</span>
               </span>
             );
@@ -104,117 +104,114 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
   const initial = stats.username.charAt(0).toLocaleUpperCase('tr-TR');
 
   return (
-    <main className="page-enter mx-auto max-w-lg px-4 py-10">
+    <main className="page-enter mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
       <AutoRefresh />
-
-      {/* Künye: baş harf taşı, başlıktaki avatarla aynı dil. */}
-      <header className="flex flex-col items-center text-center">
-        <span className="avatar-pop block h-16 w-16 rounded-full bg-gradient-to-br from-[var(--ladder-2-from)] to-[var(--ladder-2-to)] p-[3px] shadow-md">
-          <span className="flex h-full w-full items-center justify-center rounded-full bg-[var(--tile-face)] font-display text-2xl font-bold text-[var(--ladder-2-ink)]">
+      <header className="flex flex-wrap items-center gap-x-5 gap-y-4">
+        <span className="avatar-pop block h-16 w-16 shrink-0 rounded-full bg-[var(--accent)] p-[3px] sm:h-24 sm:w-24">
+          <span className="flex h-full w-full items-center justify-center rounded-full bg-[var(--tile-face)] font-display text-3xl font-bold text-[var(--ladder-3-ink)] sm:text-5xl">
             {initial}
           </span>
         </span>
-        <KineticTitle text={stats.username}
-          className="font-display-flourish mt-3 font-display text-[2.5rem] leading-tight tracking-tight" />
-        <p className="rise mt-1 text-sm text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
-          {formatTrtDate(stats.memberSince)} tarihinden beri üye
-        </p>
+        <div className="min-w-0 flex-1">
+          {/* 20 karaktere kadar tek sözcük: kelime ortasından kırılabilir. */}
+          <KineticTitle text={stats.username}
+            className={`font-display leading-tight tracking-[-0.02em] ${stats.username.length > 12 ? 'text-[1.45rem] sm:text-5xl' : 'text-4xl sm:text-6xl'}`} />
+          <p className="rise text-[var(--ink-soft)] sm:text-lg" style={{ '--i': 2 } as React.CSSProperties}>
+            {formatTrtDate(stats.memberSince)} tarihinden beri üye
+          </p>
+        </div>
+        {isOwn && (
+          <form className="w-full sm:w-auto" action={async () => { 'use server'; await signOut({ redirectTo: '/' }); }}>
+            <button type="submit" className="btn btn-danger btn-sm">
+              <LogOut aria-hidden className="h-4 w-4" /> Çıkış Yap
+            </button>
+          </form>
+        )}
       </header>
 
-      <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-        {[
-          { label: 'Çözülen', value: stats.totalSolved },
-          { label: 'Seri', value: stats.currentStreak },
-          { label: 'En İyi Seri', value: stats.bestStreak },
-        ].map((s, i) => (
-          <div key={s.label} className="deal rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)] p-3 shadow-sm sm:p-4"
-            style={{ '--i': i, '--tilt': (i - 1) * 2 } as React.CSSProperties}>
-            <p className="font-display text-2xl sm:text-3xl"><CountUp value={s.value} /></p>
-            <p className="mt-1 text-xs text-[var(--ink-soft)]">{s.label}</p>
-          </div>
-        ))}
-      </div>
-      {stats.practiceSolved > 0 && (
-        // Arşivde harcanan emek hiçbir yerde görünmüyordu; süreleri günlük
-        // rekorları kirletmesin diye ayrı bir satırda duruyor.
-        <p className="mt-3 text-center text-sm text-[var(--ink-soft)]">
-          Arşivde ayrıca <strong className="text-[var(--ink)]">{stats.practiceSolved}</strong> bulmaca çözüldü.
-        </p>
-      )}
-
-      <div className="reveal">
-        <SectionTitle>Son 8 Hafta</SectionTitle>
-        <StreakCalendar calendar={stats.calendar} />
-      </div>
-
-      <div className="reveal">
-        <SectionTitle>Zorluğa Göre</SectionTitle>
-        {/* Tablo yerine liste: dört sütunlu tablo 320 px'te yatay kaydırma
-            kutusuna sıkışıyordu ve o kutu dikey kaydırmayı da yutuyordu. */}
-        <ul className="divide-y divide-[var(--line)] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)]">
-          {DIFFICULTIES.map((d) => {
-            const p = stats.perDifficulty[d];
-            return (
-              <li key={d} className="flex items-center gap-3 px-4 py-3">
-                <LetterTile difficulty={d} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{DIFFICULTY_LABELS[d]}</span>
-                  <span className="block text-xs text-[var(--ink-soft)]">
-                    {p.solved > 0 ? `${p.solved} bulmaca` : 'Henüz çözülmedi'}
-                  </span>
-                </span>
-                <span className="shrink-0 text-right">
-                  <span className="block font-mono text-sm font-semibold tabular-nums">
-                    {p.bestMs !== null ? formatDuration(p.bestMs) : '—'}
-                  </span>
-                  <span className="block text-xs text-[var(--ink-soft)]">
-                    Ortalama <span className="font-mono tabular-nums">{p.avgMs !== null ? formatDuration(p.avgMs) : '—'}</span>
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {stats.recent.length > 0 && (
-        <div className="reveal">
-          <SectionTitle>Son Oyunlar</SectionTitle>
-          <ul className="divide-y divide-[var(--line)] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-raised)]">
-            {stats.recent.map((r) => (
-              <li key={`${r.date}:${r.difficulty}`}>
-                <Link href={`/leaderboard?date=${r.date}&difficulty=${r.difficulty}`}
-                  className="flex min-h-11 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[var(--row-hover)]">
-                  <LetterTile difficulty={r.difficulty} size="sm" />
-                  <span className="min-w-0 flex-1 truncate text-sm">
-                    {formatTrtDate(r.date)}
-                    <span className="ml-1.5 text-xs text-[var(--ink-soft)]">
-                      {DIFFICULTY_LABELS[r.difficulty]}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-mono text-sm tabular-nums">
-                    {formatDuration(r.durationMs)}
-                  </span>
-                </Link>
-              </li>
+      <div className="mt-8 grid grid-cols-1 gap-3 md:gap-4 lg:grid-cols-[1fr_1.35fr]">
+        <div className="flex flex-col gap-3 md:gap-4">
+          <dl className="grid grid-cols-2 gap-3 md:gap-4">
+            <div className="deal col-span-2 flex items-end justify-between rounded-[1.4rem] bg-[var(--accent)] px-5 py-5 text-[var(--on-accent)] sm:px-6" style={{ '--i': 0, '--tilt': -1 } as React.CSSProperties}>
+              <dt className="pb-1 text-lg font-medium">Çözülen Bulmaca</dt>
+              <dd className="font-display text-6xl leading-none"><CountUp value={stats.totalSolved} /></dd>
+            </div>
+            {[
+              { label: 'Günlük Seri', value: stats.currentStreak },
+              { label: 'En İyi Seri', value: stats.bestStreak },
+            ].map((s, i) => (
+              <div key={s.label} className="deal panel flex flex-col-reverse px-5 py-4 sm:px-6"
+                style={{ '--i': i + 1, '--tilt': i ? 1 : -1 } as React.CSSProperties}>
+                <dt className="text-[var(--ink-soft)]">{s.label}</dt>
+                <dd className="font-display text-4xl"><CountUp value={s.value} /></dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <section className="reveal panel flex-1 overflow-hidden">
+            <h2 className="px-5 pt-5 font-display text-2xl sm:px-6 sm:pt-6">Son Oyunlar</h2>
+            {stats.recent.length === 0 ? (
+              <div className="px-5 pb-6 pt-2 sm:px-6">
+                <p className="text-[var(--ink-soft)]">Bitirilen bulmacalar burada listelenir.</p>
+                <Link href="/" className="btn btn-primary mt-5">Bugünün Bulmacaları</Link>
+              </div>
+            ) : (
+              <ul className="px-2 pb-3 pt-2 sm:px-3">
+                {stats.recent.slice(0, 6).map((r) => (
+                  <li key={`${r.date}:${r.difficulty}`}>
+                    <Link href={`/leaderboard?date=${r.date}&difficulty=${r.difficulty}`}
+                      className="flex min-h-12 items-center gap-3 rounded-[0.9rem] px-3 transition-colors hover:bg-[var(--row-hover)]">
+                      <LetterTile difficulty={r.difficulty} size="sm" />
+                      <span className="min-w-0 flex-1 truncate">{formatTrtDate(r.date)}</span>
+                      <span className="hidden text-sm text-[var(--ink-soft)] sm:inline">{DIFFICULTY_LABELS[r.difficulty]}</span>
+                      <span className="w-16 shrink-0 text-right font-mono tabular-nums">{formatDuration(r.durationMs)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-      )}
 
-      <Link href="/"
-        className="btn-wipe mt-8 flex min-h-12 items-center justify-center rounded-2xl bg-[var(--ink)] font-semibold text-[var(--paper)] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]">
-        Bugünün Bulmacaları
-      </Link>
+        <div className="grid content-start gap-3 md:gap-4">
+          <section className="reveal panel p-5 sm:p-6">
+            <h2 className="font-display text-2xl">Son 8 Hafta</h2>
+            <StreakCalendar calendar={stats.calendar} />
+          </section>
 
-      {isOwn && (
-        <form className="mt-6 text-center"
-          action={async () => { 'use server'; await signOut({ redirectTo: '/' }); }}>
-          <button type="submit" className="min-h-11 px-4 text-sm text-[var(--ink-soft)] underline">
-            Çıkış Yap
-          </button>
-        </form>
-      )}
+          <section className="reveal panel p-5 sm:p-6">
+            <h2 className="font-display text-2xl">Bölüm Süreleri</h2>
+            <ul className="mt-4 grid gap-4">
+              {DIFFICULTIES.map((d) => {
+                const p = stats.perDifficulty[d];
+                return (
+                  <li key={d} className="flex items-center gap-3">
+                    <LetterTile difficulty={d} size="sm" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold leading-tight">{DIFFICULTY_LABELS[d]}</span>
+                      <span className="block text-sm text-[var(--ink-soft)]">
+                        {p.solved > 0 ? `${p.solved} bulmaca` : 'Henüz çözülmedi'}
+                      </span>
+                    </span>
+                    {p.bestMs !== null && (
+                      <span className="shrink-0 text-right">
+                        <span className="block text-sm">En iyi <span className="font-mono font-semibold tabular-nums">{formatDuration(p.bestMs)}</span></span>
+                        {p.avgMs !== null && <span className="block text-sm text-[var(--ink-soft)]">Ortalama <span className="font-mono tabular-nums">{formatDuration(p.avgMs)}</span></span>}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {stats.practiceSolved > 0 && (
+              // Süreleri günlük rekorları kirletmesin diye arşiv ayrı bir satır.
+              <p className="mt-5 border-t border-[var(--line)] pt-4 text-sm text-[var(--ink-soft)]">
+                Arşivden de <strong className="text-[var(--ink)]">{stats.practiceSolved}</strong> bulmaca çözüldü.
+              </p>
+            )}
+          </section>
+        </div>
+      </div>
     </main>
   );
 }

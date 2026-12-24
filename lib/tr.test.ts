@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TR_LETTERS, isTrLetter, isValidWord, trUpper } from './tr';
+import { TR_LETTERS, isTrLetter, isValidWord, trUpper, percentAblative } from './tr';
 
 describe('trUpper', () => {
   it('i → İ ve ı → I dönüşümünü doğru yapar', () => {
@@ -33,5 +33,13 @@ describe('isValidWord', () => {
     expect(isValidWord('ABCÇDEFGĞHI')).toBe(false); // 11 harf
     expect(isValidWord('TAXİ')).toBe(false); // X yok
     expect(isValidWord('KA LEM')).toBe(false);
+  });
+});
+
+describe('percentAblative', () => {
+  it('eki sayının okunuşuna uydurur', () => {
+    expect([0, 9, 40, 50, 75, 78, 86, 100].map(percentAblative)).toEqual([
+      "%0'ından", "%9'undan", "%40'ından", "%50'sinden", "%75'inden", "%78'inden", "%86'sından", "%100'ünden",
+    ]);
   });
 });

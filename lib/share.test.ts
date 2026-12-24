@@ -14,14 +14,14 @@ describe('buildShareText', () => {
     const text = buildShareText({ number: 42, difficulty: 'hard', durationMs: 134_000, rank: 12, hintCount: 1 });
     expect(text).toBe(
       '🧩 Harfiyen #42 · 🔴 Zor\n⏱ 2:14 · 🏅 12. sıra\n💡 1 harf açıldı'
-      + '\n\nharfiyen • günlük kelime bulmacası\nhttps://harfiyen.vercel.app',
+      + '\n\nHarfiyen, günlük Türkçe bulmaca\nhttps://harfiyen.vercel.app',
     );
   });
   it('sıra ve ipucu olmadan da doğru biçimlenir', () => {
     const text = buildShareText({ number: 42, difficulty: 'easy', durationMs: 61_000 });
     expect(text).toBe(
       '🧩 Harfiyen #42 · 🟢 Kolay\n⏱ 1:01'
-      + '\n\nharfiyen • günlük kelime bulmacası\nhttps://harfiyen.vercel.app',
+      + '\n\nHarfiyen, günlük Türkçe bulmaca\nhttps://harfiyen.vercel.app',
     );
   });
   it('rekor ve yüzdelik satırlarını ekler', () => {

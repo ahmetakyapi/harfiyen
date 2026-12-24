@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { readFlag, writeFlag } from '@/lib/storage';
+import { TypeScene } from '@/components/howto/Scenes';
 import { KineticTitle } from '@/components/motion/KineticTitle';
 
 const SEEN_KEY = 'harfiyen:howto-seen';
@@ -50,26 +51,25 @@ export function HowToModal({ forceOpen = false, onClose }: {
     // oynuyor, kuralları hatırlamak istiyor.
     <div role="dialog" aria-modal="true" aria-label={forceOpen ? 'Nasıl oynanır' : "Harfiyen'e hoş geldin"}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--overlay)] p-4 backdrop-blur-sm">
-      <div ref={panelRef} className="my-auto w-full max-w-sm rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper-raised)] p-6 shadow-2xl">
-        <KineticTitle as="p" text={forceOpen ? 'Nasıl Oynanır?' : "Harfiyen'e Hoş Geldin"}
-          className="font-display-flourish font-display text-[1.75rem] leading-tight tracking-tight" />
-        <ul className="mt-3 space-y-2 text-sm text-[var(--ink-soft)]">
-          <li>İpuçlarından kelimeleri bul, kesişimleri kullan. Doğru biten kelime yeşil yanar.</li>
-          <li>Hücreye dokununca kelime seçilir; aynı hücreye ikinci dokunuş yönü değiştirir.</li>
-          <li>Takılırsan harf aç (+15 sn) — açılan harf köşesinde turuncu işaretle kilitlenir.</li>
-          {/* Yalnızca fareli cihazlarda: dokunmatikte bu tuşlar yok. */}
-          <li className="hidden [@media(hover:hover)_and_(pointer:fine)]:list-item">
-            Klavyede oklar hücre değiştirir, <kbd className="kbd">Boşluk</kbd> yönü çevirir,{' '}
-            <kbd className="kbd">Enter</kbd> sonraki kelimeye geçer.
-          </li>
-        </ul>
-        <p className="mt-3 text-sm">
-          <Link href="/how-to-play" className="underline" onClick={close}>Ayrıntılı Anlatım</Link>
-        </p>
-        <button type="button" onClick={close} ref={closeRef}
-          className="mt-5 min-h-12 w-full rounded-xl bg-[var(--ink)] font-medium text-[var(--paper)] transition-transform duration-150 active:scale-[0.98]">
-          {forceOpen ? 'Oyuna Dön' : 'Anladım, Başlayalım'}
-        </button>
+      <div ref={panelRef} className="my-auto w-full max-w-md overflow-hidden rounded-[1.4rem] border border-[var(--line)] bg-[var(--paper-raised)] shadow-2xl">
+        <div className="howto-scene grid-paper flex h-44 items-center justify-center border-b border-[var(--line)] bg-[var(--wash)]">
+          <TypeScene size="clamp(2.2rem, 11vw, 3rem)" />
+        </div>
+        <div className="p-6">
+          <KineticTitle as="p" text={forceOpen ? 'Nasıl Oynanır?' : "Harfiyen'e Hoş Geldin"}
+            className="font-display text-3xl leading-tight tracking-tight" />
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[var(--ink-soft)] marker:text-[var(--accent)]">
+            <li>Doğru biten kelime yeşile döner, yanlış kelime kendiliğinden boşalır.</li>
+            <li>Aynı kareye ikinci kez dokunursan yön değişir.</li>
+            <li>Harf Aç, sürene 15 saniye ekler.</li>
+          </ul>
+          <div className="mt-6 flex gap-2">
+            <button type="button" onClick={close} ref={closeRef} className="btn btn-primary flex-1">
+              {forceOpen ? 'Oyuna Dön' : 'Anladım'}
+            </button>
+            <Link href="/how-to-play" className="btn btn-secondary" onClick={close}>Ayrıntılar</Link>
+          </div>
+        </div>
       </div>
     </div>
   );

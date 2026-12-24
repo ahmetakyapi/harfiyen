@@ -6,7 +6,7 @@ import type { MetadataRoute } from 'next';
 // (Çevrimdışı/service worker spec §10'da kapsam dışı — bu yalnızca manifest.)
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Harfiyen — Günlük Kelime Bulmacası',
+    name: 'Harfiyen: Günlük Türkçe Bulmaca',
     short_name: 'Harfiyen',
     description: 'Her gün 09:00\'da üç yeni Türkçe kare bulmaca. Çöz, süreni gör, sıralamaya gir.',
     start_url: '/',

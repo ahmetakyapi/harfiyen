@@ -33,7 +33,7 @@ export function Tilt({ children, className = '' }: { children: React.ReactNode; 
 
   return (
     <div ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}
-      className={`tilt relative rounded-[1.6rem] ${className}`}>
+      className={`tilt relative rounded-[1.4rem] ${className}`}>
       {children}
       <span aria-hidden className="tilt-sheen" />
     </div>

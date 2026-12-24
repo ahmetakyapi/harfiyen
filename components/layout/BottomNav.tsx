@@ -77,9 +77,7 @@ export function BottomNav() {
                 yüzden yarı saydam DEĞİL — saydam olsaydı halkanın altından
                 sayfa içeriği sızar, dikiş yeri görünürdü. */}
             <span className="rounded-full bg-[var(--paper-raised)] p-1.5">
-              <span className={`flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)] shadow-[0_10px_24px_-10px_var(--ink)] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
-                playing ? 'ring-2 ring-inset ring-[var(--accent)]' : ''
-              }`}>
+              <span className={`flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_10px_24px_-10px_var(--shade)] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95`}>
                 {/* Üçgen glifin optik merkezi geometrik merkezinin solundadır —
                     1 px sağa itilmezse daire içinde sola kaymış görünür. */}
                 <Play aria-hidden className="h-6 w-6 translate-x-[1px] fill-current" />

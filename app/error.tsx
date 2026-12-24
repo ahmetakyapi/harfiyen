@@ -16,24 +16,19 @@ export default function ErrorBoundary({ error, reset }: {
   }, [error]);
 
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <KineticTitle as="h1" text="Bir Şeyler Ters Gitti"
-        className="font-display-flourish font-display text-4xl leading-tight tracking-tight" />
-      <p className="mt-3 text-sm text-[var(--ink-soft)]">
-        Baskı makinesi takıldı. Süren sunucuda güvende — oyuna kaldığın yerden dönebilirsin.
+    <main className="mx-auto flex min-h-[72vh] max-w-xl flex-col items-center justify-center px-4 text-center">
+      <KineticTitle as="h1" text="Bir Şeyler Ters Gitti" className="section-title" />
+      <p className="mt-3 text-lg text-[var(--ink-soft)]">
+        Sayfa yüklenemedi. Oyundaysan süren kayıtlı, kaldığın yerden devam edebilirsin.
       </p>
-      <div className="mt-6 flex w-full flex-col gap-2">
-        <button type="button" onClick={reset}
-          className="btn-wipe flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--ink)] font-semibold text-[var(--paper)] transition-transform active:scale-[0.98]">
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={reset} className="btn btn-primary">
           <RotateCcw aria-hidden className="h-4 w-4" /> Tekrar Dene
         </button>
-        <Link href="/"
-          className="flex min-h-11 items-center justify-center rounded-2xl border border-[var(--line)] text-sm font-medium">
-          Ana Sayfa
-        </Link>
+        <Link href="/" className="btn btn-secondary">Ana Sayfa</Link>
       </div>
       {error.digest && (
-        <p className="mt-6 font-mono text-xs text-[var(--ink-soft)]">hata kodu: {error.digest}</p>
+        <p className="mt-6 font-mono text-xs text-[var(--ink-soft)]">Hata kodu: {error.digest}</p>
       )}
     </main>
   );

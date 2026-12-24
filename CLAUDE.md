@@ -54,6 +54,20 @@ Bu kural sahibinin tüm repolarında geçerli (9 Ekim 2026).
   kaydırmaya bağlı açılışlar `.reveal`/`.reveal-fold` (saf CSS,
   `animation-timeline: view()`). Giriş animasyonu `backwards` dolgulu biter,
   geride transform bırakmaz. Özel imleç YOK (CellCursor Ekim 2026'da kaldırıldı).
+- Ortak parçalar `app/globals.css` → "ORTAK PARÇALAR": `.btn` + `-primary` (vurgu
+  rengi, ekrandaki tek ana eylem) / `-secondary` / `-danger` / `-sm`, `.panel`,
+  `.page-title`, `.section-title`. Yeni düğme ya da kart elle çizilmez. Vurgu
+  zemininde yazı `--on-accent`, gölge `--shade` (`--ink` koyuda parlar), sayfa
+  boyu renkli panel `--wash`. Sayfa kabı `max-w-6xl px-4`; telefonda ızgaraya
+  `grid-cols-1` ver, yoksa içerik 320 px'te taşar.
+- Görsel dil ızgaranın kendisidir: `components/ui/GridShape.tsx` gerçek
+  bulmacanın siyah/beyaz düzenini çizer (`getDayShapes`, misafirde
+  `guestDayShapes`; harf taşımaz). Dönen anlatım sahneleri `components/howto/`.
+- Açılışın oynanabilir tahtası `lib/demo.ts`teki UYDURMA bulmacadır; oraya
+  gerçek bir günün kelimelerini koyma, cevapları istemcide durur.
+- Paylaşım görseli `app/opengraph-image.png` durağandır: kahraman bölümü
+  değişirse ekran görüntüsünü yenile.
+- Görünen metinde uzun tire yok; başlık ve düğmeler Title Case.
 - Oyun yerleşimi `.play-layout` adlandırılmış grid alanlarıyla kurulu; medya
   sorgusunda `.play-grid`e `grid-row` verme (otomatik yerleşime düşer, bitişte
   çözülmüş grid büzülür).

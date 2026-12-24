@@ -73,7 +73,7 @@ export function Grid({
 
   return (
     <div role="grid" aria-label={`${puzzle.size}×${puzzle.size} bulmaca`}
-      className="pointer-events-none grid h-full w-full select-none rounded-2xl border border-[var(--line)] bg-[var(--line)] shadow-[0_24px_60px_-42px_var(--ink)]"
+      className="pointer-events-none grid h-full w-full select-none rounded-2xl border border-[var(--line)] bg-[var(--line)] shadow-[0_24px_60px_-42px_var(--shade)]"
       style={{
         gridTemplateColumns: `repeat(${puzzle.size}, minmax(0, 1fr))`,
         gap: GRID_GAP, padding: GRID_PAD,
@@ -113,7 +113,7 @@ export function Grid({
                   (numberAt.has(key) ? `, ${numberAt.get(key)} numaralı kelimenin başı` : '') +
                   `, ${letter ?? 'boş'}` +
                   (isCorrect ? ', doğru' : '') +
-                  (isWrong ? ', yanlış — temizleniyor' : '') +
+                  (isWrong ? ', yanlış, temizleniyor' : '') +
                   (hintCells.has(key) ? ', ipucuyla açıldı' : '')
                 }
                 style={enterStyle(r, c)}

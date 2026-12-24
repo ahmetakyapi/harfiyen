@@ -1,34 +1,23 @@
 import { Skeleton, SkeletonPage } from '@/components/ui/Skeleton';
 
-// Sıralama sayfanın en ağır sorgusu; iskeletin gerçek yerleşime OTURMASI
-// burada en çok işe yarıyor — gün gezinmesi, zorluk sekmeleri ve liste kabı
-// aynı yüksekliklerde durduğu için veri geldiğinde hiçbir şey yerinden
-// oynamıyor (layout shift yok, geçiş "kasma" değil "dolma" gibi hissediliyor).
+// Sıralama sayfanın en ağır sorgusu; iskelet gerçek yerleşime oturur ki veri
+// geldiğinde hiçbir şey yerinden oynamasın.
 export default function Loading() {
   return (
-    <SkeletonPage className="mx-auto max-w-lg px-4 py-8">
-      <Skeleton className="mx-auto h-9 w-40 rounded-2xl" />
-      <div className="mb-5 mt-2 flex items-center justify-center gap-3">
-        <Skeleton className="h-8 w-8 rounded-full" />
-        <Skeleton className="h-5 w-40 rounded-full" />
-        <Skeleton className="h-8 w-8 rounded-full" />
+    <SkeletonPage className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pb-16 pt-8 sm:pt-12 lg:grid-cols-[21rem_1fr] lg:gap-14">
+      <div>
+        <Skeleton className="h-11 w-56 sm:h-16" />
+        <div className="mt-5 flex items-center justify-between gap-2">
+          <Skeleton className="h-11 w-11" />
+          <Skeleton className="h-11 w-44" />
+          <Skeleton className="h-11 w-11" />
+        </div>
+        <Skeleton className="mt-3 h-[3.4rem]" />
+        <Skeleton className="mt-4 h-12" />
       </div>
-      <div className="mb-6 flex justify-center gap-2">
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-8 w-20 rounded-full" />
-        ))}
-      </div>
-      <Skeleton className="mb-5 h-12 rounded-2xl" />
-      {/* Sekiz satır: telefonda ilk ekranı tam dolduran sayı. Daha fazlası
-          görünmeyen DOM üretir, daha azı listenin "kısa" olduğunu düşündürür. */}
-      <div className="overflow-hidden rounded-2xl border border-[var(--line)]">
-        {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="flex items-center gap-3 border-b border-[var(--line)] px-3 py-2.5 last:border-b-0">
-            <Skeleton className="h-9 w-9 shrink-0 rounded-[0.7rem]" />
-            <Skeleton className="h-4 flex-1 rounded-full" />
-            <Skeleton className="h-4 w-14 shrink-0 rounded-full" />
-          </div>
-        ))}
+      <div>
+        <Skeleton className="h-[19.5rem] rounded-[1.4rem] sm:h-[22rem]" />
+        <Skeleton className="mt-3 h-80 rounded-[1.4rem] md:mt-4" />
       </div>
     </SkeletonPage>
   );

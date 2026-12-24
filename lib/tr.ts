@@ -37,6 +37,14 @@ export function normalizeUsername(input: string): string {
     .normalize('NFC');
 }
 
+/** Sayıya gelen "-inden" eki okunuşa uyar: 75'inden, 100'ünden, 40'ından. */
+export function percentAblative(n: number): string {
+  const ones = ['', 'inden', 'sinden', 'ünden', 'ünden', 'inden', 'sından', 'sinden', 'inden', 'undan'];
+  const tens = ['ından', 'undan', 'sinden', 'undan', 'ından', 'sinden', 'ından', 'inden', 'inden', 'ından'];
+  const suffix = n === 100 ? 'ünden' : n % 10 ? ones[n % 10] : tens[Math.floor(n / 10)];
+  return `%${n}'${suffix}`;
+}
+
 export function isValidWord(s: string): boolean {
   if (s.length < MIN_WORD_LEN || s.length > MAX_WORD_LEN) return false;
   return [...s].every(isTrLetter);

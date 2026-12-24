@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, Inter } from 'next/font/google';
 import { BottomNav } from '@/components/layout/BottomNav';
+import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { HeaderSlot } from '@/components/layout/HeaderSlot';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
@@ -28,14 +29,14 @@ export const metadata: Metadata = {
   // metadataBase olmadan göreli openGraph görselleri çözülemiyor ve paylaşılan
   // bağlantı çıplak bir URL olarak görünüyordu.
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Harfiyen — Günlük Kelime Bulmacası', template: '%s — Harfiyen' },
+  title: { default: 'Harfiyen: Günlük Türkçe Bulmaca', template: '%s | Harfiyen' },
   description: DESCRIPTION,
   applicationName: 'Harfiyen',
   keywords: ['bulmaca', 'kare bulmaca', 'Türkçe', 'günlük oyun', 'kelime oyunu'],
   icons: { icon: '/icon.svg' },
   openGraph: {
     type: 'website', locale: 'tr_TR', siteName: 'Harfiyen',
-    title: 'Harfiyen — Günlük Kelime Bulmacası', description: DESCRIPTION, url: SITE_URL,
+    title: 'Harfiyen: Günlük Türkçe Bulmaca', description: DESCRIPTION, url: SITE_URL,
   },
   twitter: { card: 'summary_large_image', title: 'Harfiyen', description: DESCRIPTION },
 };
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <HeaderSlot><Header /></HeaderSlot>
           {children}
+          <Footer />
           <BottomNav />
           <RouteCurtain />
         </ThemeProvider>

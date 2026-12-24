@@ -149,7 +149,7 @@ export function DatePicker({ selected, today, onSelect, label, maxSelectable }: 
     <>
       <button ref={triggerRef} type="button" onClick={() => setOpen(true)}
         aria-haspopup="dialog" aria-expanded={open}
-        aria-label={`Tarih Seç — şu an ${formatTrtDate(selected)}`}
+        aria-label={`Tarih seç, şu an ${formatTrtDate(selected)}`}
         className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 transition-colors hover:bg-[var(--paper-raised)]">
         {label ?? <span className="font-medium">{formatTrtDate(selected)}</span>}
         <CalendarDays aria-hidden className="h-4 w-4 shrink-0 text-[var(--ink-soft)]" />
@@ -268,7 +268,7 @@ function Cell({
   // döşeme VAR / döşeme YOK.
   const base = 'relative flex aspect-square min-h-11 flex-col items-center justify-center text-sm';
   const tone = isSelected
-    ? 'bg-[var(--ink)] text-[var(--paper)] font-semibold'
+    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
     : state === 'yok'
       ? 'cell-void text-[color:color-mix(in_srgb,var(--ink-soft)_50%,transparent)]'
       : state === 'yayinlanmadi'
@@ -302,8 +302,8 @@ function Cell({
             {[0, 1, 2].map((i) => (
               <span key={i} className={`h-[3px] rounded-full ${
                 i < done
-                  ? (isSelected ? 'bg-[var(--paper)]' : 'bg-[var(--correct)]')
-                  : (isSelected ? 'bg-[color:color-mix(in_srgb,var(--paper)_30%,transparent)]' : 'bg-[var(--line)]')
+                  ? (isSelected ? 'bg-[var(--on-accent)]' : 'bg-[var(--correct)]')
+                  : (isSelected ? 'bg-[color:color-mix(in_srgb,var(--on-accent)_35%,transparent)]' : 'bg-[var(--line)]')
               }`} />
             ))}
           </span>

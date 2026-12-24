@@ -1,3 +1,4 @@
+import { percentAblative } from './tr';
 import type { Difficulty } from './types';
 
 const LABELS: Record<Difficulty, string> = { easy: 'Kolay', medium: 'Orta', hard: 'Zor' };
@@ -8,7 +9,7 @@ const DIFFICULTY_EMOJI: Record<Difficulty, string> = { easy: '🟢', medium: '�
 // Özel alan adına geçildiğinde ya da önizleme dağıtımlarında paylaşım metninin
 // yanlış adrese işaret etmemesi için env'den okunur.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://harfiyen.vercel.app';
-const TAGLINE = 'harfiyen • günlük kelime bulmacası';
+const TAGLINE = 'Harfiyen, günlük Türkçe bulmaca';
 
 export function formatDuration(ms: number): string {
   const total = Math.round(ms / 1000);
@@ -51,7 +52,7 @@ export function buildShareText(opts: {
   ];
   if (opts.isPersonalBest) lines.push('🏆 Yeni rekor');
   if (opts.fasterThanPct != null && opts.fasterThanPct > 0) {
-    lines.push(`📈 Çözenlerin %${opts.fasterThanPct}'inden hızlı`);
+    lines.push(`📈 Çözenlerin ${percentAblative(opts.fasterThanPct)} hızlı`);
   }
   if (opts.hintCount) lines.push(`💡 ${opts.hintCount} harf açıldı`);
   if (opts.gridLines && opts.gridLines.length > 0) lines.push('', ...opts.gridLines);

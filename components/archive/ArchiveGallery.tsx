@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ArchiveDayCard } from '@/components/archive/ArchiveDayCard';
 import { DateJump } from '@/components/calendar/DateJump';
 import {
-  formatTrtDayMonth, formatTrtDayNumber, formatTrtMonth, formatTrtWeekday, puzzleNumber,
+  formatTrtDayMonth, formatTrtDayNumber, formatTrtMonth, formatTrtWeekday,
 } from '@/lib/date';
 import { DIFFICULTIES } from '@/lib/types';
 import { KineticTitle } from '@/components/motion/KineticTitle';
@@ -12,10 +12,12 @@ import { KineticTitle } from '@/components/motion/KineticTitle';
 // yerleşim/tipografi burada. Böylece tasarım gerçek veriye ihtiyaç duymadan
 // da render edilip doğrulanabiliyor.
 export function ArchiveGallery({
-  dates, doneMs, page, pageCount, totalDays, today, highlight, latest,
+  dates, doneMs, shapes, page, pageCount, totalDays, today, highlight, latest,
 }: {
   dates: string[];
   doneMs: Map<string, number | null>;
+  /** `${date}:${difficulty}` → o bulmacanın siyah/beyaz düzeni. */
+  shapes: Map<string, boolean[][]>;
   page: number; pageCount: number; totalDays: number;
   /** Oyun günü — takvimde bundan sonrası "henüz yayınlanmadı". */
   today: string;
@@ -29,43 +31,41 @@ export function ArchiveGallery({
 
   return (
     <>
-      <header className="text-center">
-        <KineticTitle text="Arşiv"
-          className="font-display-flourish font-display text-[2.75rem] leading-tight tracking-tight sm:text-6xl" />
-        <p className="rise mt-2 text-sm text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
-          Geçmiş bulmacalar pratik içindir; süren sıralamaya girmez.
-        </p>
-        {totalDays > 0 && (
-          // Sözcük taşıyan küçük künye satırı sans: mono yalnızca saf rakamda.
-          <p className="rise mt-1 text-xs font-medium tabular-nums text-[var(--ink-soft)]" style={{ '--i': 3 } as React.CSSProperties}>
-            {totalDays} gün · {totalDays * 3} bulmaca
-            {solvedOnPage > 0 && ` · bu sayfada ${solvedOnPage} gün tamamlandı`}
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <KineticTitle text="Arşiv" className="page-title" />
+          <p className="rise mt-2 max-w-[44ch] text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
+            {totalDays > 0 && `${totalDays} günde ${totalDays * 3} bulmaca. `}Buradaki oyunlar sıralamaya girmez.
           </p>
-        )}
+        </div>
         {/* 12'şer sayfalarda ay öncesine gitmek onlarca tık ediyordu. */}
         {totalDays > 0 && (
-          <div className="rise mt-4 flex justify-center" style={{ '--i': 4 } as React.CSSProperties}>
+          <div className="rise w-fit rounded-[0.9rem] border border-[var(--line)] bg-[var(--paper-raised)]" style={{ '--i': 3 } as React.CSSProperties}>
             <DateJump selected={highlight ?? latest} today={today} maxSelectable={latest}
               hrefPattern="/archive?gun={date}#gun-{date}"
-              label={<span className="font-medium">Güne Git</span>} />
+              label={<span className="text-sm font-semibold">Güne Git</span>} />
           </div>
         )}
-        {highlight && (
-          <p role="status" className="mt-3 text-sm text-[var(--ink-soft)]">
-            {dates.includes(highlight)
-              ? `${formatTrtDayMonth(highlight)} aşağıda işaretlendi.`
-              : `${formatTrtDayMonth(highlight)} için bulmaca yok — en yakın günler aşağıda.`}
-          </p>
-        )}
       </header>
-
-      {dates.length === 0 && (
-        <p className="py-16 text-center text-[var(--ink-soft)]">
-          Arşiv, lansmandan sonra dolmaya başlayacak.
+      {(highlight || solvedOnPage > 0) && (
+        <p role="status" className="mt-4 text-sm text-[var(--ink-soft)]">
+          {highlight
+            ? dates.includes(highlight)
+              ? `${formatTrtDayMonth(highlight)} aşağıda işaretlendi.`
+              : `${formatTrtDayMonth(highlight)} için bulmaca yok. En yakın günler aşağıda.`
+            : `Bu sayfadaki ${solvedOnPage} günü eksiksiz bitirdin.`}
         </p>
       )}
 
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {dates.length === 0 && (
+        <div className="panel mt-8 px-5 py-14 text-center">
+          <p className="font-display text-2xl">Arşiv Henüz Boş</p>
+          <p className="mt-2 text-[var(--ink-soft)]">Bugünün bulmacaları yarın sabah buraya taşınır.</p>
+          <Link href="/" className="btn btn-primary mt-6">Bugünün Bulmacaları</Link>
+        </div>
+      )}
+
+      <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {/* İlk sıra sayfa açılırken dağıtılır; sonrakiler kaydırdıkça gazete
             sayfası gibi üst kenarından katlanarak açılır (saf CSS, bkz.
             .reveal-fold). Animasyon sarmalayıcıda: kartın kendi hover
@@ -77,8 +77,7 @@ export function ArchiveGallery({
               dayNumber={formatTrtDayNumber(date)}
               weekday={formatTrtWeekday(date)}
               monthName={formatTrtMonth(date)}
-              puzzleNo={puzzleNumber(date)}
-              doneMs={doneMs} />
+              shapes={shapes} doneMs={doneMs} />
           </div>
         ))}
       </div>
@@ -87,18 +86,18 @@ export function ArchiveGallery({
         <nav aria-label="Arşiv sayfaları" className="mt-10 flex items-center justify-center gap-3">
           {page > 1
             ? <Link href={pageHref(page - 1)} rel="prev"
-                className="flex min-h-11 items-center justify-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper-raised)] px-4 text-sm font-medium transition-colors hover:bg-[var(--row-hover)] sm:w-[8.5rem] sm:px-0">
+                className="btn btn-secondary btn-sm sm:w-[8.5rem] sm:px-0">
                 <ChevronLeft aria-hidden className="h-4 w-4" /> Daha Yeni
               </Link>
             : <span aria-hidden className="hidden sm:block sm:h-11 sm:w-[8.5rem]" />}
 
           <span className="shrink-0 text-center font-mono text-sm tabular-nums text-[var(--ink-soft)]">
-            {page} <span className="text-[var(--line)]">/</span> {pageCount}
+            {page} / {pageCount}
           </span>
 
           {page < pageCount
             ? <Link href={pageHref(page + 1)} rel="next"
-                className="flex min-h-11 items-center justify-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper-raised)] px-4 text-sm font-medium transition-colors hover:bg-[var(--row-hover)] sm:w-[8.5rem] sm:px-0">
+                className="btn btn-secondary btn-sm sm:w-[8.5rem] sm:px-0">
                 Daha Eski <ChevronRight aria-hidden className="h-4 w-4" />
               </Link>
             : <span aria-hidden className="hidden sm:block sm:h-11 sm:w-[8.5rem]" />}
