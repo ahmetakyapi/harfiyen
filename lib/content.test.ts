@@ -29,6 +29,17 @@ describe('loadBank (gerçek dosya)', () => {
     expect(bank.filter((e) => e.difficulty === 2).length).toBeGreaterThanOrEqual(330);
     expect(bank.filter((e) => e.difficulty === 3).length).toBeGreaterThanOrEqual(180);
   });
+  it('günlük Türkçede bilinmeyen kelimeler bankaya geri dönmez', () => {
+    // Zorluk bilinmeyen kelimeden değil dolaylı ipucundan gelir: ipucunu
+    // çözen oyuncu "bunu biliyordum" demeli. Bunlar oyuncu geri bildirimiyle
+    // çıkarılan eski dil ve uzmanlık terimleri.
+    const banned = new Set([
+      'TEENNİ', 'FİRKAT', 'HİCRAN', 'TUFEYLİ', 'NEKES', 'FERASET', 'BASİRET', 'İTİDAL',
+      'RİAYET', 'TEFEKKÜR', 'MÜNZEVİ', 'DERBEDER', 'ÇULLUK', 'KEMENT', 'KADIRGA', 'FORSA',
+      'OBUA', 'NATÜRMORT', 'KAMBİYO', 'TEMYİZ', 'MÜSRİF', 'ELEM', 'GÜRZ', 'OTAĞ',
+    ]);
+    expect(loadBank().filter((e) => banned.has(e.word)).map((e) => e.word)).toEqual([]);
+  });
   it('kısa kelime havuzu geniştir (3-4 harf ≥ 180 adet)', () => {
     expect(loadBank().filter((e) => e.word.length <= 4).length).toBeGreaterThanOrEqual(180);
   });

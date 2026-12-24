@@ -11,9 +11,10 @@ import { DIFFICULTIES } from '@/lib/types';
 
 const ROW = 'grid grid-cols-[1fr_repeat(3,3.5rem)] min-[360px]:grid-cols-[1fr_repeat(3,3.9rem)] items-center sm:grid-cols-[1fr_repeat(3,7rem)]';
 
-// Arşiv tek bir çizelgedir: satır gün, sütun zorluk. Her hücre doğrudan
-// oyunu açar; çözülmüş olan soluk süresini gösterir, renk yalnız oynanacak olandadır. Görsel katman veriden
-// ayrıdır, sayfa yalnızca sorgu atar.
+// Arşiv tek bir çizelgedir: satır gün, sütun zorluk. Her hücre doğrudan oyunu
+// açar: çözülmüş olan soluk süresini, oynanmamış olan boş bir bulmaca karesini
+// gösterir. Hücreye "Oyna" yazılmaz, misafirde sayfa boyu tekrar ediyordu.
+// Görsel katman veriden ayrıdır, sayfa yalnızca sorgu atar.
 export function ArchiveGallery({
   dates, doneMs, page, pageCount, today, highlight, latest,
 }: {
@@ -45,7 +46,7 @@ export function ArchiveGallery({
           )}
         </div>
         <p className="rise mt-2 text-lg text-[var(--ink-soft)]" style={{ '--i': 2 } as React.CSSProperties}>
-          Buradaki oyunlar sıralamaya girmez.
+          Boş kareye dokun, o bulmacayı oyna. Sıralamaya girmez.
         </p>
       </header>
       {highlight && !dates.includes(highlight) && (
@@ -86,12 +87,12 @@ export function ArchiveGallery({
                   return (
                     <Link key={d} href={`/play/${date}/${d}`}
                       aria-label={`${formatTrtDayMonth(date)} ${DIFFICULTY_LABELS[d]}${done ? ', çözüldü' : ', oyna'}`}
-                      className={`flex min-h-11 items-center justify-center gap-1 rounded-[0.65rem] transition-colors hover:bg-[var(--row-hover)] ${
-                        done ? 'font-mono text-sm tabular-nums text-[var(--ink-soft)] sm:text-base' : 'font-semibold text-[var(--accent)]'
+                      className={`group flex min-h-11 items-center justify-center gap-1 rounded-[0.65rem] transition-colors hover:bg-[var(--row-hover)] ${
+                        done ? 'font-mono text-sm tabular-nums text-[var(--ink-soft)] sm:text-base' : ''
                       }`}>
                       {done
                         ? <>{ms !== null ? formatDuration(ms) : <Check className="h-4 w-4" strokeWidth={3} />}</>
-                        : 'Oyna'}
+                        : <span aria-hidden className="h-[1.15rem] w-[1.15rem] border-[1.5px] border-[var(--accent)] bg-[var(--cell)] transition-colors group-hover:bg-[var(--accent)]" />}
                     </Link>
                   );
                 })}

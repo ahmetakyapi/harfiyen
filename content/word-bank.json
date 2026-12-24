@@ -36,15 +36,6 @@
     "difficulty": 2
   },
   {
-    "word": "MAHYA",
-    "clues": [
-      "Ramazan'da iki minare arasına kurulan ışıklı yazı",
-      "Çatının en tepesindeki yatay kiriş",
-      "Bayram gecelerinde camileri süsleyen ışıklı süsleme"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "IHLAMUR",
     "clues": [
       "Çiçeği kaynatılıp içilen ağaç",
@@ -3528,24 +3519,6 @@
     "difficulty": 2
   },
   {
-    "word": "SAMUR",
-    "clues": [
-      "Değerli kürküyle bilinen küçük yırtıcı hayvan",
-      "Kürkü kürk mantoda kullanılan hayvan",
-      "Koyu kahverengi, ipeksi kürküyle anılan sansargil"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "VAŞAK",
-    "clues": [
-      "Kulak püsküllü, orman yaşayan yabani kedigil",
-      "Sivri kulaklı, Anadolu ormanlarında yaşayan yabani kedi",
-      "Kar üstünde iz bırakan, geniş pençeli benekli yaban kedisi"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "CEYLAN",
     "clues": [
       "Zarif ve hızlı koşan boynuzlu hayvan",
@@ -4478,15 +4451,6 @@
       "Nehrin denize döküldüğü üçgen biçimli alan",
       "Nehir ağzında biriken alüvyonlu toprak",
       "Kızılırmak'ın denize kavuştuğu geniş ova"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "STEP",
-    "clues": [
-      "Ağaçsız, otlarla kaplı geniş düzlük",
-      "Orta Asya'ya özgü otlak düzlüğü",
-      "Bozkırın Batı dillerinden gelen karşılığı"
     ],
     "difficulty": 3
   },
@@ -5895,15 +5859,6 @@
     "difficulty": 2
   },
   {
-    "word": "TAMBUR",
-    "clues": [
-      "Uzun saplı, ince telli klasik çalgı",
-      "Türk sanat müziğinin ince sesli telli çalgısı",
-      "Mızrapla titreşen telleriyle ince ses veren uzun saplı saz"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "ORG",
     "clues": [
       "Kilise müziğinde kullanılan büyük tuşlu çalgı",
@@ -5931,15 +5886,6 @@
     "difficulty": 2
   },
   {
-    "word": "TROMBON",
-    "clues": [
-      "Sürgülü borusuyla ses değiştiren nefesli çalgı",
-      "Uzatılıp kısaltılan boruyla çalınan çalgı",
-      "Caz topluluklarında ileri geri kayan boruyla ses bulan bakır çalgı"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "KLARNET",
     "clues": [
       "Tek kamışlı ahşap nefesli çalgı",
@@ -5947,15 +5893,6 @@
       "Roman havalarında cıvıl cıvıl öten tek kamışlı çalgı"
     ],
     "difficulty": 2
-  },
-  {
-    "word": "OBUA",
-    "clues": [
-      "Çift kamışlı ince sesli nefesli çalgı",
-      "Orkestrada akort vermekle görevli üflemeli çalgı",
-      "Burun sesini andıran tınısıyla bilinen çift kamışlı çalgı"
-    ],
-    "difficulty": 3
   },
   {
     "word": "BATERİ",
@@ -6201,15 +6138,6 @@
     "difficulty": 1
   },
   {
-    "word": "NATÜRMORT",
-    "clues": [
-      "Cansız nesneleri konu alan resim türü",
-      "Meyve ve vazoların betimlendiği resim türü",
-      "Ölü doğa olarak da anılan resim dalı"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "SERGİ",
     "clues": [
       "Sanat eserlerinin izleyiciye sunulduğu etkinlik",
@@ -6424,15 +6352,6 @@
       "Ramazan davulcusunun kapı önünde söylediği dörtlük"
     ],
     "difficulty": 3
-  },
-  {
-    "word": "DÜET",
-    "clues": [
-      "İki sanatçının birlikte söylediği şarkı",
-      "İkili seslendirilen müzik parçası",
-      "Kadın ve erkek sesinin dönüşümlü söylediği parça"
-    ],
-    "difficulty": 2
   },
   {
     "word": "SOLO",
@@ -7207,15 +7126,6 @@
       "Banka kartına gömülü elektronik parça"
     ],
     "difficulty": 2
-  },
-  {
-    "word": "TRANSİSTÖR",
-    "clues": [
-      "Elektronik devrelerin temel yapı taşı",
-      "Akımı kontrol eden küçük yarı iletken parça",
-      "Çipin içinde milyarlarcası bulunan minik anahtar"
-    ],
-    "difficulty": 3
   },
   {
     "word": "KABLO",
@@ -9063,15 +8973,6 @@
     "difficulty": 2
   },
   {
-    "word": "ELEM",
-    "clues": [
-      "İçe işleyen derin acı",
-      "Eski dilde kullanılan üzüntü sözcüğü",
-      "Yürekte iz bırakan sızı"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "NEŞE",
     "clues": [
       "İçten gelen sevinç ve canlılık hâli",
@@ -10116,15 +10017,6 @@
     "difficulty": 2
   },
   {
-    "word": "HAHAM",
-    "clues": [
-      "Musevi din adamı",
-      "Sinagogda dinî törenleri yöneten kişi",
-      "Tevrat öğreten Musevi din bilgini"
-    ],
-    "difficulty": 2
-  },
-  {
     "word": "RAHİP",
     "clues": [
       "Manastırda yaşayan din adamı",
@@ -10161,51 +10053,6 @@
     "difficulty": 3
   },
   {
-    "word": "ABDAL",
-    "clues": [
-      "Gönül erenlerinden sayılan gezgin derviş",
-      "Halk arasında evliya sayılan başıboş kişi",
-      "Anadolu'da gezginci ermiş olarak bilinen kişi"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "DERBEDER",
-    "clues": [
-      "Düzensiz ve başıboş yaşayan kişi",
-      "Sürekli dağınık ve perişan görünen kişi",
-      "Ne yapacağı belli olmayan, savruk yaşayan kimse"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "AVARE",
-    "clues": [
-      "İşsiz güçsüz sokaklarda gezinen kişi",
-      "Amaçsızca dolaşıp duran kişi",
-      "Elini işe sürmeden günü tüketen kimse"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "MÜNZEVİ",
-    "clues": [
-      "İnsanlardan uzak, yalnız yaşayan kişi",
-      "Kendini toplumdan soyutlayan kişi",
-      "Kulübesinde tek başına yaşamayı seçen kimse"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "SERDAR",
-    "clues": [
-      "Osmanlı ordusunda başkomutan",
-      "Sefere çıkan orduyu yöneten baş kumandan",
-      "Eski dilde ordunun başı anlamına gelen unvan"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "VEZİR",
     "clues": [
       "Padişahın en yetkili yardımcısı",
@@ -10229,15 +10076,6 @@
       "Ekinin tanelerinden ayrıldığı toplama alanı",
       "Hasat sonrası başakların döküldüğü yer",
       "Çay ve tütünde karışım anlamına da gelen söz"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "AĞIL",
-    "clues": [
-      "Koyunların geceyi geçirdiği kapalı alan",
-      "Sürünün gece barındığı çit çevrili yer",
-      "Kuzuların kışın barındığı taş duvarlı yer"
     ],
     "difficulty": 3
   },
@@ -10314,56 +10152,11 @@
     "difficulty": 3
   },
   {
-    "word": "ÇULLUK",
-    "clues": [
-      "Nemli ormanlarda yaşayan uzun gagalı av kuşu",
-      "Gagasıyla toprağı eşeleyen saklı renkli kuş",
-      "Bataklık kenarında gizlenen benekli av kuşu"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "ARDIÇ",
-    "clues": [
-      "Mavimsi meyveleriyle bilinen iğne yapraklı ağaç",
-      "Cin içkisine kokusunu veren yemişli ağaç",
-      "Kokusuyla et tütsülemede kullanılan dağ ağacı"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "DEFNE",
     "clues": [
       "Yemeklere koku katan çalı yaprağı",
       "Zafer taçlarının örüldüğü kutsal bitki",
       "Akdeniz kıyılarında yetişen, yaprağı baharat olan ağaç"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "MUŞMULA",
-    "clues": [
-      "Sonbaharda olgunlaşan ekşimsi az bilinen meyve",
-      "Yumuşayınca yenen kahverengi kabuklu meyve",
-      "Karadeniz'de yetişen, geç toplanan sarımsı meyve"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "ALIÇ",
-    "clues": [
-      "Kırmızı küçük taneli dikenli çalı meyvesi",
-      "Çocukların ağaçtan koparıp yediği ekşi meyve",
-      "Kalbe iyi geldiği söylenen, çayı yapılan yabani meyve"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "FUNDA",
-    "clues": [
-      "Kıraç arazilerde yetişen küçük çalı",
-      "Makilik alanlarda sık görülen bodur bitki",
-      "Balı da olan, mor çiçekli kır çalısı"
     ],
     "difficulty": 3
   },
@@ -10382,24 +10175,6 @@
       "İçine yağ konup fitille yakılan eski lamba",
       "Mübarek gecelere de adını veren yağ lambası",
       "Zeytinyağıyla yanan, türbelerde asılı duran ışık"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "LÜLE",
-    "clues": [
-      "Saçın kıvrımlı hâli ya da pipo ucu",
-      "Kıvrım kıvrım dökülen saç tutamı",
-      "Eski çeşmelerde suyun aktığı borucuk"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "YULAR",
-    "clues": [
-      "Hayvanı yönlendirmek için başına takılan kayış",
-      "Atın başlığına bağlı çekme kayışı",
-      "Hayvanı ahırdan çıkarırken elde tutulan bağ"
     ],
     "difficulty": 3
   },
@@ -10431,15 +10206,6 @@
     "difficulty": 3
   },
   {
-    "word": "KEMENT",
-    "clues": [
-      "Ucu ilmekli, hayvan yakalamada kullanılan ip",
-      "Kovboyların hayvan yakalarken attığı halat",
-      "Vahşi atı durdurmak için havada savrulan ilmek"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "KALKAN",
     "clues": [
       "Savaşçının darbelerden korunmak için taşıdığı levha",
@@ -10458,56 +10224,11 @@
     "difficulty": 3
   },
   {
-    "word": "GÜRZ",
-    "clues": [
-      "Ucu topuzlu, ağır darbe silahı",
-      "Ortaçağ şövalyelerinin kullandığı ağır topuzlu silah",
-      "Destan kahramanlarının savurduğu ağır başlı sopa"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "ZIRH",
     "clues": [
       "Vücudu darbelerden koruyan metal giysi",
       "Şövalyelerin savaşta giydiği metal kaplama",
       "Askerî araçların dışını kaplayan çelik levha"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "MİĞFER",
-    "clues": [
-      "Başı korumak için giyilen metal başlık",
-      "Savaşçının kafasını koruyan sert metal örtü",
-      "Tolga da denen sert savaş başlığı"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "KALYON",
-    "clues": [
-      "Yelkenli savaş gemisi türü",
-      "Osmanlı donanmasının büyük yelkenli gemisi",
-      "Top lumbarları sıralı, çok katlı eski yelkenli"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "KADIRGA",
-    "clues": [
-      "Kürekli ve yelkenli eski savaş gemisi",
-      "Forsaların kürek çektiği uzun dar gemi",
-      "Kürek mahkûmlarının çalıştığı alçak bordalı savaş gemisi"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "FORSA",
-    "clues": [
-      "Kadırgada zorla kürek çektirilen esir",
-      "Eski gemilerde zincirli kürekçi köle",
-      "Davul temposuna göre kürek çeken zincirli tutsak"
     ],
     "difficulty": 3
   },
@@ -10548,29 +10269,11 @@
     "difficulty": 3
   },
   {
-    "word": "TUĞRA",
-    "clues": [
-      "Padişahın imza yerine kullandığı özel işaret",
-      "Osmanlı belgelerinin başındaki süslü simge",
-      "Hattatların istifle çizdiği sultan imzası"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "SANCAK",
     "clues": [
       "Ordunun taşıdığı bayrak",
       "Osmanlı'da bir idari bölge adı da olan bayrak",
       "Bir geminin sağ tarafına verilen ad"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "OTAĞ",
-    "clues": [
-      "Hükümdarın seferde kaldığı büyük çadır",
-      "Padişahın ordugahtaki özel çadırı",
-      "Seferde kurulup sökülen görkemli hükümdar konağı"
     ],
     "difficulty": 3
   },
@@ -10593,101 +10296,11 @@
     "difficulty": 3
   },
   {
-    "word": "FERASET",
-    "clues": [
-      "İnce sezgiyle durumu kavrama yeteneği",
-      "Söylenmeyeni anlayabilme keskin sezgisi",
-      "Bir bakışta insanı çözebilme kabiliyeti"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "BASİRET",
-    "clues": [
-      "Olayları önceden görebilme yeteneği",
-      "Geleceği sezen ileri görüşlülük",
-      "Akıl gözüyle görme, sağduyulu öngörü gücü"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "RİAYET",
-    "clues": [
-      "Bir kurala titizlikle uyma",
-      "Kararlara gösterilen özenli bağlılık",
-      "Trafik kurallarına gösterilmesi gereken uyum"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "İTİDAL",
-    "clues": [
-      "Aşırılıktan kaçınıp ölçülü davranma",
-      "Öfkelenmeden dengeli kalabilme hâli",
-      "Kriz anında sakin kalabilme becerisi"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "TEENNİ",
-    "clues": [
-      "Acele etmeden ölçülü ve temkinli davranma",
-      "Her adımı düşünerek atma hâli",
-      "Acelenin tersi, ağırdan alarak ilerleme"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "FERAGAT",
-    "clues": [
-      "Bir haktan gönüllü olarak vazgeçme",
-      "Kendi çıkarından başkası için vazgeçiş",
-      "Mirastan pay istemeyip payını bırakma davranışı"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "TEVEKKÜL",
-    "clues": [
-      "Kadere razı olup sonucu bekleme hâli",
-      "Elinden geleni yapıp gerisini kadere bırakma",
-      "Endişeyi bırakıp sonuca teslim olma tutumu"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "KANAAT",
-    "clues": [
-      "Elindekiyle yetinme erdemi",
-      "Az ile yetinip şükretme hâli",
-      "Bir konuda edinilen kişisel görüş, hüküm"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "RIZA",
     "clues": [
       "Bir duruma gönülden razı olma",
       "İtiraz etmeden kabul etme hâli",
       "Hukukta geçerli sözleşme için gereken özgür onay"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "İNZİVA",
-    "clues": [
-      "Dünyadan uzaklaşıp yalnız kalma",
-      "Kalabalıktan kaçıp tek başına yaşama hâli",
-      "Dağ başındaki kulübeye çekilip el etek çekme"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "TEFEKKÜR",
-    "clues": [
-      "Derin düşünceye dalma hâli",
-      "Varoluş üzerine sessizce düşünüp taşınma",
-      "Gökyüzüne bakarken zihnin derinleşmesi hâli"
     ],
     "difficulty": 3
   },
@@ -10706,33 +10319,6 @@
       "Gerçek çözüm olmayan geçici rahatlatıcı söz",
       "Acıyı unutturmaya çalışan yüzeysel teselli",
       "Gerçeği değiştirmeyen, sadece oyalayan kendini kandırma"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "HİCRAN",
-    "clues": [
-      "Sevdiğinden ayrı kalmanın verdiği acı",
-      "Şiirlerde işlenen ayrılık acısı",
-      "Gurbetteki kişinin geride bıraktığına duyduğu yakıcı özlem"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "FİRKAT",
-    "clues": [
-      "Sevgiliden uzak kalmanın hüznü",
-      "Divan şiirinde sıkça işlenen ayrılık teması",
-      "Kavuşmanın zıddı, uzayıp giden ayrılık"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "GAM",
-    "clues": [
-      "İçe çöken hafif hüzün ve tasa",
-      "Şarkı sözlerinde sıkça geçen kederli duygu",
-      "Müzikte seslerin kalından inceye sıralanışı"
     ],
     "difficulty": 3
   },
@@ -10773,15 +10359,6 @@
     "difficulty": 3
   },
   {
-    "word": "NEKES",
-    "clues": [
-      "Parasını harcamaktan çekinen kişi",
-      "Cebindeki kuruşu bile zor çıkaran kişi",
-      "Hesap ödeme sırası gelince ortadan kaybolan kimse"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "PİNTİ",
     "clues": [
       "Aşırı cimri, eli sıkı kişi",
@@ -10809,15 +10386,6 @@
     "difficulty": 3
   },
   {
-    "word": "TUFEYLİ",
-    "clues": [
-      "Başka bir canlının sırtından geçinen varlık",
-      "Kendi emeği olmadan başkasının sofrasında yaşayan",
-      "Asalak sözcüğünün eski dildeki karşılığı"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "DALKAVUK",
     "clues": [
       "Çıkar için sürekli övgü yağdıran kişi",
@@ -10836,15 +10404,6 @@
     "difficulty": 3
   },
   {
-    "word": "MÜSRİF",
-    "clues": [
-      "Parasını gereğinden fazla harcayan kişi",
-      "Elindekini hesapsızca tüketen savurgan kişi",
-      "Tutumlunun tam karşıtı, savurgan kimse"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "KESTİRME",
     "clues": [
       "Uzun yola göre daha kısa alternatif yol",
@@ -10854,29 +10413,11 @@
     "difficulty": 3
   },
   {
-    "word": "SARNIÇ",
-    "clues": [
-      "Yağmur suyunun biriktirildiği yer altı deposu",
-      "İstanbul'un altındaki tarihî su deposu",
-      "Susuz köylerde damdan inen suyu toplayan hazne"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "KEMER",
     "clues": [
       "Bele dolanıp tokayla tutturulan bağ",
       "Su kanallarını taşıyan taş kavisli yapı",
       "Uçakta kalkıştan önce bağlanması istenen güvenlik bağı"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "MENZİL",
-    "clues": [
-      "Bir silahın veya sesin ulaşabildiği uzaklık",
-      "Okun ulaşabildiği en uzak nokta",
-      "Posta atlarının değiştirildiği eski konak yeri"
     ],
     "difficulty": 3
   },
@@ -11016,38 +10557,11 @@
     "difficulty": 3
   },
   {
-    "word": "TEMYİZ",
-    "clues": [
-      "Bir mahkeme kararına üst mercide itiraz",
-      "Kararın yeniden incelenmesi için başvuru",
-      "Yargıtay aşamasına götüren hukuk yolu"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "İTİRAZ",
     "clues": [
       "Bir karara veya söze karşı çıkma",
       "Kabul etmeyip karşı görüş bildirme",
       "Hakemin kararına karşı yükselen tepki"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "TESCİL",
-    "clues": [
-      "Resmi kayda geçirilme işlemi",
-      "Bir markanın veya aracın resmi kayda alınması",
-      "Rekorun resmen onaylanıp kayda geçmesi"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "FESİH",
-    "clues": [
-      "Bir sözleşmeyi sona erdirme işlemi",
-      "Anlaşmanın karşılıklı olarak iptal edilmesi",
-      "Kiracının kontratı süresinden önce bitirmesi"
     ],
     "difficulty": 3
   },
@@ -11066,15 +10580,6 @@
       "Borç için sorumluluk üstlenen kişi",
       "Birinin yerine imza atarak güvence veren kişi",
       "Kredi çekerken bulunması istenen güvenceci kimse"
-    ],
-    "difficulty": 3
-  },
-  {
-    "word": "TEMİNAT",
-    "clues": [
-      "Bir sözün veya borcun güvencesi",
-      "Bankaya bırakılan güvence bedeli",
-      "İhaleye girerken yatırılan güvence akçesi"
     ],
     "difficulty": 3
   },
@@ -11160,15 +10665,6 @@
     "difficulty": 3
   },
   {
-    "word": "KAMBİYO",
-    "clues": [
-      "Döviz alım satımının yapıldığı işlem alanı",
-      "Yabancı para birimlerinin değiştirildiği piyasa",
-      "Bankaların döviz ve çek işlemlerine bakan servisi"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "DÖVİZ",
     "clues": [
       "Yabancı ülke parası",
@@ -11205,15 +10701,6 @@
     "difficulty": 3
   },
   {
-    "word": "REHİN",
-    "clues": [
-      "Bir borcun karşılığı olarak elde tutulan eşya",
-      "Karşılık gösterilmek üzere teslim edilen değerli şey",
-      "Fidye için alıkonulan kimse anlamına da gelen söz"
-    ],
-    "difficulty": 3
-  },
-  {
     "word": "TAPU",
     "clues": [
       "Bir mülkün sahipliğini gösteren resmi belge",
@@ -11223,11 +10710,2090 @@
     "difficulty": 3
   },
   {
-    "word": "KADASTRO",
+    "word": "CAM",
     "clues": [
-      "Arazilerin sınır ve mülkiyetinin kayıt altına alınması",
-      "Toprakların haritalanıp tapuya bağlanması işi",
-      "Parsel sınırlarını ölçüp belirleyen devlet işi"
+      "Pencerenin saydam kısmı",
+      "Top çarpınca kırılan saydam yüzey",
+      "Kumun eritilmesiyle yapılan saydam madde"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "CEP",
+    "clues": [
+      "Pantolonda elin sokulduğu yer",
+      "Bozuk paranın durduğu kumaş göz",
+      "Anahtarı arayan elin ilk gittiği yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KEK",
+    "clues": [
+      "Kabartma tozuyla yapılan fırın tatlısı",
+      "Çayın yanına dilimlenen kabarık hamur işi",
+      "Üzümlüsü ve kakaolusu yapılan ev tatlısı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MAÇ",
+    "clues": [
+      "İki takımın karşılaşması",
+      "Hakemin düdüğüyle başlayan karşılaşma",
+      "Doksan dakika süren futbol olayı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "NOT",
+    "clues": [
+      "Unutmamak için kâğıda yazılan kısa yazı",
+      "Öğretmenin sınav kâğıdına verdiği puan",
+      "Buzdolabı kapağına mıknatısla tutturulan yazı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TEL",
+    "clues": [
+      "Metalden çekilmiş ince ip",
+      "Gitarda titreşip ses veren parça",
+      "Saçın tek bir parçası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TIR",
+    "clues": [
+      "Uzun yol yapan büyük yük aracı",
+      "Dorsesiyle otoyolda giden dev taşıt",
+      "Uluslararası yük taşıyan uzun kamyon"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TÜP",
+    "clues": [
+      "Mutfakta ocağa bağlanan gaz kabı",
+      "Diş macununun içinde durduğu kap",
+      "Dalgıcın sırtında taşıdığı hava kabı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "YEM",
+    "clues": [
+      "Hayvanlara verilen yiyecek",
+      "Oltanın ucuna takılan şey",
+      "Tavukların önüne serpilen tane"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "YIL",
+    "clues": [
+      "On iki ayın toplamı",
+      "Dünya'nın Güneş çevresindeki bir turu",
+      "Aralık bitince yenisi başlayan süre"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ZAR",
+    "clues": [
+      "Tavlada atılan noktalı küp",
+      "Altı yüzünde noktalar olan oyun parçası",
+      "Kızma birader oynarken elde sallanan küp"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BOT",
+    "clues": [
+      "Kışın giyilen bileği saran ayakkabı",
+      "Kürekle ilerletilen küçük şişme tekne",
+      "Karda ayağı kuru tutan ayakkabı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÇAN",
+    "clues": [
+      "Kilise kulesinde çalınan metal alet",
+      "Vurulunca çınlayan ağzı geniş metal",
+      "Koyunun boynunda sallanan ses aleti"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÇİT",
+    "clues": [
+      "Bahçeyi çevreleyen tahta engel",
+      "Koyunların üstünden atladığı engel",
+      "Uykusu gelmeyenin saydığı koyunların aştığı şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DEV",
+    "clues": [
+      "Masallardaki çok iri yaratık",
+      "Cücenin karşıtı",
+      "Fasulye sırığının tepesindeki masal kahramanı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "GÜN",
+    "clues": [
+      "Yirmi dört saatlik süre",
+      "Haftanın yedide biri",
+      "Takvimde tek bir kutuya sığan süre"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAT",
+    "clues": [
+      "Asansörde düğmesine basılan bina bölümü",
+      "Apartmanın üst üste dizilen bölümlerinden biri",
+      "Pastanın üst üste gelen her bir sırası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KÜL",
+    "clues": [
+      "Odun yanınca geriye kalan gri toz",
+      "Sobanın altından alınan yanık artığı",
+      "Sigaranın ucundan dökülen toz"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KÜP",
+    "clues": [
+      "Altı yüzü kare olan cisim",
+      "Turşu kurulan büyük toprak kap",
+      "Kesme şekerin geometrik biçimi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SAĞ",
+    "clues": [
+      "Solun karşıtı",
+      "Trafikte araçların aktığı yan",
+      "Çoğu insanın yazı yazdığı elin yanı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SOL",
+    "clues": [
+      "Sağın karşıtı",
+      "Kalbin göğüste bulunduğu yan",
+      "Araçta direksiyonun Türkiye'deki yeri"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SOS",
+    "clues": [
+      "Makarnanın üstüne dökülen karışım",
+      "Ketçap ve mayonezin ortak adı",
+      "Hamburgeri ıslatan lezzet karışımı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ŞEF",
+    "clues": [
+      "Mutfağın başındaki aşçı",
+      "Orkestrayı bagetle yöneten kişi",
+      "Restoranda menüyü hazırlayan kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TAÇ",
+    "clues": [
+      "Kralın başındaki süs",
+      "Topun yan çizgiden çıkmasıyla kullanılan atış",
+      "Güzellik kraliçesine takılan başlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HAP",
+    "clues": [
+      "Suyla yutulan küçük ilaç",
+      "Doktorun günde iki kez yutun dediği şey",
+      "Eczaneden kutuyla alınan yuvarlak ilaç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "JEL",
+    "clues": [
+      "Saça şekil veren yapışkan ürün",
+      "Krem ile sıvı arası kıvamdaki madde",
+      "Duş için şişede satılan köpüren ürün"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BEZ",
+    "clues": [
+      "Toz almakta kullanılan kumaş parçası",
+      "Bebeğin altına bağlanan şey",
+      "Market poşeti yerine kullanılan çantanın kumaşı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SIR",
+    "clues": [
+      "Kimseye söylenmemesi gereken bilgi",
+      "Kulağa fısıldanan gizli söz",
+      "En yakın arkadaşa \"Aramızda kalsın\" diye verilen şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DUT",
+    "clues": [
+      "İpek böceğinin yaprağını yediği ağacın meyvesi",
+      "Karası ve beyazı olan yaz meyvesi",
+      "Ağacın altına çarşaf serilip silkelenen meyve"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "FİŞEK",
+    "clues": [
+      "Kutlamada göğe atılıp patlayan şey",
+      "Tüfeğe doldurulan mermi",
+      "Yılbaşı gecesi gökyüzünü renklendiren havai şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KREP",
+    "clues": [
+      "Tavada pişirilen incecik hamur",
+      "Çikolata sürülüp katlanan ince hamur",
+      "Fransızların tavada çevirdiği ince kahvaltılık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KREM",
+    "clues": [
+      "Ele sürülen yumuşatıcı",
+      "Güneşe çıkmadan önce sürülen koruyucu",
+      "Kuruyan cilde iyi gelen ürün"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KASK",
+    "clues": [
+      "Motosiklet sürerken başa takılan koruyucu",
+      "İnşaat işçisinin başını koruyan sert başlık",
+      "Bisikletçinin düşmeye karşı taktığı şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAZAK",
+    "clues": [
+      "Kışın giyilen yünlü üst giysi",
+      "Anneannenin şişle ördüğü giysi",
+      "Balıkçı yakalısı da olan kışlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "CEKET",
+    "clues": [
+      "Takım elbisenin üst parçası",
+      "Gömleğin üstüne giyilen düğmeli giysi",
+      "Sandalyenin arkasına asılan üst giysi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MONT",
+    "clues": [
+      "Kışın sokağa çıkarken giyilen kalın giysi",
+      "Kapüşonlu ve fermuarlı kışlık",
+      "Askıda en çok yer tutan kışlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ETEK",
+    "clues": [
+      "Belden aşağı giyilen kadın giysisi",
+      "Mini ve pilili çeşitleri olan giysi",
+      "İskoç erkeklerinin de giydiği ekose giysi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ATKI",
+    "clues": [
+      "Kışın boyna dolanan örgü",
+      "Taraftarın maçta havaya kaldırdığı örgü",
+      "Bere ve eldivenle takım olan kışlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BERE",
+    "clues": [
+      "Kışın başa geçirilen örgü başlık",
+      "Kulakları soğuktan koruyan yünlü",
+      "Kardan adamın başına konan kışlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PASTA",
+    "clues": [
+      "Doğum gününde mumlarla gelen tatlı",
+      "Kat kat kremalı tatlı",
+      "Düğünde çiftin birlikte kestiği tatlı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DONDURMA",
+    "clues": [
+      "Külahta yalanan soğuk tatlı",
+      "Yaz sıcağında eriyen tatlı",
+      "Maraş'ta bıçakla kesilen tatlı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BİSKÜVİ",
+    "clues": [
+      "Çaya batırılan kuru tatlı",
+      "Mozaik pastanın içine kırılan malzeme",
+      "Kakaolusu arasına krema sürülen ince atıştırmalık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KRAKER",
+    "clues": [
+      "Tuzlu ve gevrek atıştırmalık",
+      "Paketi açılınca elin bir türlü durmadığı tuzlu",
+      "Peynir tabağında yanında duran ince gevrek"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SAKIZ",
+    "clues": [
+      "Çiğnenip yutulmayan şey",
+      "Şişirilip balon yapılan şey",
+      "Sıranın altına yapıştırılması ayıp olan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TURŞU",
+    "clues": [
+      "Tuzlu suda bekletilen sebze",
+      "Kuru fasulyenin yanında yenen ekşi",
+      "Limonla mı sirkeyle mi kurulur diye tartışılan yiyecek"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TOST",
+    "clues": [
+      "Kaşarlı sucuklu ızgara ekmek",
+      "Okul kantininin sıcak yiyeceği",
+      "Karışığı da olan iki ekmek arası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SUCUK",
+    "clues": [
+      "Yumurtayla kahvaltıda pişen baharatlı et",
+      "Mangalda ekmek arasına konan dilimler",
+      "Kangalı asılarak satılan et ürünü"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SALAM",
+    "clues": [
+      "İnce dilimlenip sandviçe konan pembe et",
+      "Sosisle aynı reyonda satılan et ürünü",
+      "Macarı ve İtalyanı olan soğuk et"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "OMLET",
+    "clues": [
+      "Çırpılmış yumurtadan yapılan kahvaltılık",
+      "İçine peynir ve mantar konup katlanan yemek",
+      "Tavada pişen, menemenin domatessiz akrabası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MENEMEN",
+    "clues": [
+      "Domatesli ve biberli yumurta yemeği",
+      "Soğanlı mı soğansız mı diye tartışılan yemek",
+      "Tavadan ekmek banılarak yenen kahvaltılık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÇEREZ",
+    "clues": [
+      "Film izlerken yenen kuru yemiş",
+      "Kuru yemişçiden karışık alınan şey",
+      "Misafire kâseyle çıkarılan leblebi ve benzeri"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "REYON",
+    "clues": [
+      "Markette ürünlerin dizildiği bölüm",
+      "Süt ürünleri ararken gidilen market köşesi",
+      "Mağazada ayakkabıların toplandığı bölüm"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "KASİYER",
+    "clues": [
+      "Markette ödemeyi alan çalışan",
+      "Barkodu okutup fiş veren kişi",
+      "Poşet ister misiniz diye soran çalışan"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MÜŞTERİ",
+    "clues": [
+      "Dükkâna alışverişe gelen kişi",
+      "Her zaman haklı olduğu söylenen kişi",
+      "Esnafın kapıda karşıladığı kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "İNDİRİM",
+    "clues": [
+      "Fiyatın düşürülmesi",
+      "Mağaza vitrininde yüzdeyle yazan duyuru",
+      "Sezon sonunda alışverişçinin beklediği şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PAZAR",
+    "clues": [
+      "Haftanın son tatil günü",
+      "Semtte tezgâhların kurulduğu alışveriş yeri",
+      "Fileyle gidilip sebze alınan yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MARKET",
+    "clues": [
+      "Alışveriş arabasıyla gezilen dükkân",
+      "Haftalık ihtiyacın alındığı yer",
+      "Kasasında sıra beklenen dükkân"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "FATURA",
+    "clues": [
+      "Elektrik ve su için her ay gelen kâğıt",
+      "Son ödeme tarihi olan belge",
+      "Bozulan ürünü iade ederken istenen belge"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MAAŞ",
+    "clues": [
+      "Çalışana her ay ödenen para",
+      "Ay başında hesaba yatan para",
+      "Memurun ayın on beşinde beklediği şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BANKA",
+    "clues": [
+      "Para yatırılan kurum",
+      "Kredi veren kurum",
+      "Numara alınıp gişe sırası beklenen yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KREDİ",
+    "clues": [
+      "Ev almak için bankadan çekilen para",
+      "Taksit taksit geri ödenen borç",
+      "Alışverişte nakit yerine kullanılan kartın türü"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "BÜTÇE",
+    "clues": [
+      "Gelirle giderin planı",
+      "Tatil planlarken aşılmaması gereken sınır",
+      "Ay sonunu getirmek için yapılan hesap"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "KUMBARA",
+    "clues": [
+      "Çocuğun para biriktirdiği kap",
+      "Domuz biçimlisi ünlü olan para kutusu",
+      "Dolunca kırılıp sayılan para kabı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PATİ",
+    "clues": [
+      "Kedinin ayağı",
+      "Köpeğe \"Ver\" denince uzattığı şey",
+      "Kar üstünde minik izler bırakan hayvan ayağı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KUYRUK",
+    "clues": [
+      "Köpeğin sevinince salladığı uzuv",
+      "Fırın önünde bekleyenlerin sırası",
+      "Kertenkelenin bırakıp kaçtığı uzuv"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "YELE",
+    "clues": [
+      "Aslanın boynunu saran uzun kıllar",
+      "At koşarken rüzgârda savrulan tüyler",
+      "Erkek aslanı dişisinden ayıran şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HAMSTER",
+    "clues": [
+      "Çarkında koşan minik ev hayvanı",
+      "Yanaklarına yem dolduran kemirgen",
+      "Kafeste beslenen tombul küçük kemirgen"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KÜMES",
+    "clues": [
+      "Tavukların barındığı yer",
+      "Tilkinin gece gizlice girdiği yer",
+      "Sabah yumurta toplanan barınak"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "AHIR",
+    "clues": [
+      "İneklerin kaldığı yer",
+      "Köyde sütün sağıldığı yer",
+      "Samanın ve yemliğin bulunduğu barınak"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÇİFTLİK",
+    "clues": [
+      "Hayvan ve ekin yetiştirilen arazi",
+      "Ali Baba'nın şarkıdaki yeri",
+      "Traktörün, ahırın ve tarlanın bir arada olduğu yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TARLA",
+    "clues": [
+      "Çiftçinin ekip biçtiği toprak",
+      "Traktörün sürdüğü yer",
+      "Buğdayın sarardığı arazi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TRAKTÖR",
+    "clues": [
+      "Tarla süren motorlu araç",
+      "Arka tekerlekleri çok büyük olan araç",
+      "Köy yolunda römork çeken araç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAMYON",
+    "clues": [
+      "Kasasında yük taşıyan büyük araç",
+      "Arkasında esprili yazılar olan araç",
+      "Taşınırken eşyaların yüklendiği araç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MİNİBÜS",
+    "clues": [
+      "Dolmuş olarak da çalışan küçük yolcu aracı",
+      "İçinde \"Müsait bir yerde\" denilen araç",
+      "Otobüsten küçük, otomobilden büyük taşıt"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "METRO",
+    "clues": [
+      "Yer altından giden toplu taşıma",
+      "Trafiğe takılmayan şehir içi tren",
+      "Yürüyen merdivenle inilip binilen ulaşım aracı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TRAMVAY",
+    "clues": [
+      "Şehir içinde raylarda giden taşıt",
+      "İstiklal Caddesi'nin kırmızı nostaljik aracı",
+      "Caddenin ortasındaki rayda ilerleyen araç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DURAK",
+    "clues": [
+      "Otobüsün yolcu aldığı yer",
+      "Yağmurda altına sığınılıp otobüs beklenen yer",
+      "Taksilerin sıra beklediği yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TRAFİK",
+    "clues": [
+      "İşe geç kalanların en sık bahanesi",
+      "Araçların yoldaki akışı",
+      "İstanbul'da köprüde sıkışan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KORNA",
+    "clues": [
+      "Şoförün bastığı ses düğmesi",
+      "Yeşil yanar yanmaz arkadan duyulan ses",
+      "Düğün konvoyunda durmadan çalınan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "FREN",
+    "clues": [
+      "Arabayı durduran pedal",
+      "Ani basılınca lastikleri öttüren pedal",
+      "Bisikletin gidonundan sıkılan parça"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "LASTİK",
+    "clues": [
+      "Arabanın tekerleğindeki siyah kauçuk",
+      "Kışlığı ve yazlığı olan araç parçası",
+      "Patlayınca kriko çıkarttıran parça"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BENZİN",
+    "clues": [
+      "Arabanın deposuna doldurulan yakıt",
+      "İstasyonda litreyle satılan yakıt",
+      "Gösterge kırmızıya inince alınan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DİREKSİYON",
+    "clues": [
+      "Arabayı yönlendiren yuvarlak parça",
+      "Şoförün iki eliyle tuttuğu parça",
+      "Sağa dönmek için sağa çevrilen parça"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MOTOR",
+    "clues": [
+      "Aracın kaputunun altındaki güç kaynağı",
+      "Kuryenin iki tekerlekli aracı",
+      "Kontak çevrilince çalışan parça"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "OTOPARK",
+    "clues": [
+      "Arabaların bırakıldığı yer",
+      "Alışveriş merkezinin eksi katlarındaki yer",
+      "Girişinde bariyer ve fiş olan alan"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KALDIRIM",
+    "clues": [
+      "Yayaların yol kenarında yürüdüğü yer",
+      "Park eden arabaların işgal ettiği yaya yolu",
+      "Caddeyle dükkânlar arasındaki yükselti"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PARK",
+    "clues": [
+      "Çocukların salıncağa bindiği yer",
+      "Bankları ve ağaçları olan şehir alanı",
+      "Arabayı iki çizgi arasına bırakma işi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SALINCAK",
+    "clues": [
+      "Çocuk parkında ileri geri giden oyuncak",
+      "İki iple asılıp sallanılan oturak",
+      "İtilince daha yükseğe çıkan park oyuncağı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAYDIRAK",
+    "clues": [
+      "Merdivenden çıkıp aşağı inilen park oyuncağı",
+      "Havuza hızla inmeyi sağlayan eğlence",
+      "Çocuğun oturup kendini bıraktığı eğimli oyuncak"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "OYUNCAK",
+    "clues": [
+      "Çocuğun eğlendiği eşya",
+      "Pelüş ayı ve lego gibi şeylerin ortak adı",
+      "Bayramda çocuğa alınan hediye"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BEBEK",
+    "clues": [
+      "Yeni doğmuş çocuk",
+      "Boğaz kıyısında bir İstanbul semti",
+      "Emzikle susturulan aile üyesi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BEŞİK",
+    "clues": [
+      "Bebeğin sallanarak uyutulduğu yatak",
+      "Ninni söylenirken sallanan eşya",
+      "Bebek odasının ilk mobilyası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "NİNNİ",
+    "clues": [
+      "Bebeği uyutmak için söylenen şarkı",
+      "\"Dandini dandini dastana\" diye başlayan ezgi",
+      "Beşik başında alçak sesle söylenen ezgi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MASAL",
+    "clues": [
+      "\"Bir varmış bir yokmuş\" diye başlayan anlatı",
+      "Uyumadan önce çocuğa okunan hikâye",
+      "Sonunda gökten üç elma düşen anlatı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "EMZİK",
+    "clues": [
+      "Bebeğin ağzındaki susturucu",
+      "Bebek ağlayınca ilk aranan eşya",
+      "Yere düşünce yıkanıp geri verilen bebek eşyası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KREŞ",
+    "clues": [
+      "Çalışan annelerin çocuğunu bıraktığı yer",
+      "Anaokulundan önce gidilen yer",
+      "Küçük çocukların gündüz bakıldığı kurum"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "OKUL",
+    "clues": [
+      "Zille girilip zille çıkılan yer",
+      "Öğretmenin çalıştığı yer",
+      "Eylülde açılıp haziranda kapanan yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SINIF",
+    "clues": [
+      "Tahtanın ve sıraların olduğu oda",
+      "Sonunda geçilen ya da kalınan öğretim yılı",
+      "Aynı öğretmenden ders alan öğrenci topluluğu"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SINAV",
+    "clues": [
+      "Öğrencinin bilgisini ölçen sorular",
+      "Kopya çekmenin yasak olduğu şey",
+      "Gece geç saate kadar çalışılıp girilen şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DERS",
+    "clues": [
+      "Kırk dakika süren okul saati",
+      "Matematik veya tarih gibi okul konusu",
+      "Yapılan hatadan çıkarılması gereken şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KARNE",
+    "clues": [
+      "Dönem sonunda notları gösteren belge",
+      "Ocak ve haziranda eve getirilen belge",
+      "Zayıfı olanın saklamak istediği kâğıt"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÖDEV",
+    "clues": [
+      "Öğretmenin evde yapılsın diye verdiği iş",
+      "Köpeğim yedi bahanesinin konusu",
+      "Pazar akşamı akla gelen okul işi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DEFTER",
+    "clues": [
+      "Derste içine yazı yazılan sayfalar",
+      "Çizgilisi ve karelisi olan okul eşyası",
+      "Kaplanıp üstüne etiket yapıştırılan okul gereci"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SİLGİ",
+    "clues": [
+      "Kurşun kalem yazısını yok eden okul gereci",
+      "Yanlış yapınca aranan okul gereci",
+      "Kullandıkça ufalıp kırıntı bırakan gereç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "CETVEL",
+    "clues": [
+      "Düz çizgi çizmeye yarayan araç",
+      "Üstünde santimetreler yazan araç",
+      "Geometri dersinde çantadan çıkan düz araç"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MAKAS",
+    "clues": [
+      "Kâğıt ve kumaş kesen alet",
+      "Berberin parmaklarına takıp kullandığı alet",
+      "Taş ve kâğıtla birlikte oynanan oyunun parçası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KİTAP",
+    "clues": [
+      "Kütüphaneden ödünç alınan şey",
+      "Arasına ayraç konan şey",
+      "Yazarın imza gününde imzaladığı şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SAYFA",
+    "clues": [
+      "Kitapta çevrilen yaprağın bir yüzü",
+      "Kitabın köşesinde numarası yazan yüz",
+      "Köşesi kıvrılarak işaretlenen kitap parçası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DERGİ",
+    "clues": [
+      "Haftada ya da ayda bir çıkan yayın",
+      "Kuaförde beklerken karıştırılan yayın",
+      "Kapağında ünlülerin yer aldığı süreli yayın"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SİNEMA",
+    "clues": [
+      "Patlamış mısırla film izlenen yer",
+      "Yedinci sanat",
+      "Işıklar sönünce perdeye bakılan salon"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KOMEDİ",
+    "clues": [
+      "İzleyeni güldüren film türü",
+      "Kemal Sunal filmlerinin türü",
+      "Dramın karşıtı olan tür"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DİZİ",
+    "clues": [
+      "Bölüm bölüm yayımlanan televizyon yapımı",
+      "Akşam ailece izlenip heyecanlı yerde kesilen yapım",
+      "Sezon finali olan yapım"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAMERA",
+    "clues": [
+      "Görüntü kaydeden alet",
+      "\"Motor!\" denince kayda başlayan alet",
+      "Apartman girişinde hırsızı kaydeden cihaz"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "FOTOĞRAF",
+    "clues": [
+      "Gülümseyin denince çekilen kare",
+      "Albümde saklanan anı",
+      "Kimliğe yapıştırılan yüz görüntüsü"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "REKLAM",
+    "clues": [
+      "Dizinin en heyecanlı yerinde giren ara",
+      "Ürünü tanıtan kısa film",
+      "Videodan önce \"Geç\" düğmesi aranan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HABER",
+    "clues": [
+      "Akşam televizyonda sunulan güncel bilgi",
+      "Gazetenin sayfalarını dolduran yazı",
+      "İyisi mi kötüsü mü önce verilsin diye sorulan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MESAJ",
+    "clues": [
+      "Telefondan yazılıp gönderilen kısa yazı",
+      "Altında mavi tik çıkan yazı",
+      "Bayramda herkese topluca atılan kutlama"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "VİDEO",
+    "clues": [
+      "Telefonla çekilen hareketli görüntü",
+      "İnternette beğenilip paylaşılan kısa görüntü",
+      "Nasıl yapılır diye arayınca izlenen kayıt"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KULAKLIK",
+    "clues": [
+      "Müziği tek başına dinlemeyi sağlayan alet",
+      "Otobüste herkesin taktığı küçük alet",
+      "Kablosuzunun teki hep kaybolan alet"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BATARYA",
+    "clues": [
+      "Telefonun gün sonunda biten parçası",
+      "Yüzde yirminin altına inince uyarı veren parça",
+      "Musluğun sıcak ve soğuğu karıştıran türü"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "ŞEMSİYE",
+    "clues": [
+      "Yağmurda açılan eşya",
+      "Rüzgârda ters dönen eşya",
+      "Plajda gölge yapan büyük eşya"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KIZAK",
+    "clues": [
+      "Karda kayılan taşıt",
+      "Noel Baba'nın geyiklerle çekilen aracı",
+      "Yokuş aşağı kar üstünde oturularak inilen şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TİPİ",
+    "clues": [
+      "Göz gözü görmeyen kar fırtınası",
+      "Rüzgârla savrulan yoğun kar",
+      "Köy yollarını kapatan kış havası"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "FIRTINA",
+    "clues": [
+      "Gemilerin limanda beklemesine yol açan hava",
+      "Çatıları uçuran şiddetli rüzgâr",
+      "Öncesinde sessizlik olduğu söylenen hava olayı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "GÜNLÜK",
+    "clues": [
+      "Her akşam içine duyguların yazıldığı defter",
+      "Kilitli olanı kardeşten saklanan defter",
+      "Taze yumurta kutusunda yazan söz"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "SABAH",
+    "clues": [
+      "Güneşin doğduğu vakit",
+      "Günaydın denilen vakit",
+      "Alarmın ertelenip durduğu vakit"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "AKŞAM",
+    "clues": [
+      "Güneşin battığı vakit",
+      "İşten eve dönülen vakit",
+      "Haberlerin ve dizilerin başladığı vakit"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "GECE",
+    "clues": [
+      "Ay ve yıldızların göründüğü vakit",
+      "Gündüzün karşıtı",
+      "Baykuşun uyanık olduğu vakit"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HAFTA",
+    "clues": [
+      "Yedi günün toplamı",
+      "Pazartesi başlayan süre",
+      "Sonu iple çekilen yedi günlük süre"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SANİYE",
+    "clues": [
+      "Dakikanın altmışta biri",
+      "Kronometrenin en hızlı değişen sayısı",
+      "\"Bir dakika\" yerine istenen daha kısa süre"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DAKİKA",
+    "clues": [
+      "Saatin altmışta biri",
+      "Altmış saniyelik süre",
+      "Makarna paketinde pişme süresini gösteren birim"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TAKSİT",
+    "clues": [
+      "Borcun aylara bölünmüş parçası",
+      "Buzdolabı alırken peşin yerine seçilen yol",
+      "Kasiyerin \"Kaç yapalım?\" diye sorduğu şey"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "ALARM",
+    "clues": [
+      "Sabahları uyandıran ses",
+      "Arabaya dokununca ötmeye başlayan sistem",
+      "Beş dakika daha diye ertelenen şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BATTANİYE",
+    "clues": [
+      "Kışın üstüne örtülen yünlü örtü",
+      "Kanepede film izlerken altına girilen örtü",
+      "Yorgandan ince, çarşaftan kalın örtü"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KORİDOR",
+    "clues": [
+      "Odaların açıldığı uzun geçiş yeri",
+      "Okulda koşulması yasak olan yer",
+      "Uçakta pencere yerine istenen koltuğun yanı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PASPAS",
+    "clues": [
+      "Kapının önünde ayak silinen eşya",
+      "Üstünde \"Hoş geldiniz\" yazan eşya",
+      "Altına yedek anahtar saklanan eşya"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ASKI",
+    "clues": [
+      "Gardıropta gömleğin asıldığı eşya",
+      "Girişte paltoların durduğu yer",
+      "Pantolonu omuzdan tutan bant"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KOVBOY",
+    "clues": [
+      "Vahşi Batı'nın şapkalı sığır çobanı",
+      "Red Kit'in mesleği",
+      "Düello yapıp at süren film kahramanı"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "PRENSES",
+    "clues": [
+      "Kralın kızı",
+      "Bezelye tanesini yatağın altından hisseden kız",
+      "Kurbağayı öpüp şaşıran masal kahramanı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KRAL",
+    "clues": [
+      "Taç giyen ülke yöneticisi",
+      "Sarayda tahtta oturan kişi",
+      "Aslanın ormandaki unvanı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SARAY",
+    "clues": [
+      "Padişahın yaşadığı yer",
+      "Topkapı ve Dolmabahçe'nin ortak adı",
+      "Kralın yüzlerce odalı evi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "CADI",
+    "clues": [
+      "Süpürgeyle uçan masal kişisi",
+      "Kazan kaynatan sivri şapkalı kadın",
+      "Pamuk Prenses'e elmayı veren kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HAYALET",
+    "clues": [
+      "Beyaz çarşafla canlandırılan ürkütücü varlık",
+      "Perili evde gezdiğine inanılan varlık",
+      "Duvardan geçtiği anlatılan varlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SİHİRBAZ",
+    "clues": [
+      "Şapkadan tavşan çıkaran gösterici",
+      "Değneğiyle numara yapan kişi",
+      "El çabukluğuyla parayı yok eden kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PALYAÇO",
+    "clues": [
+      "Kırmızı burunlu sirk çalışanı",
+      "Büyük ayakkabılarıyla çocukları güldüren kişi",
+      "Doğum gününde balonları hayvana çeviren kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BALON",
+    "clues": [
+      "Şişirilip ucu bağlanan süs",
+      "Kapadokya'da gün doğarken binilen araç",
+      "İğne değince patlayan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HEDİYE",
+    "clues": [
+      "Doğum gününde paketle verilen şey",
+      "Yılbaşında çam altına konan şey",
+      "Fiyat etiketi sökülüp kurdele bağlanan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SÜRPRİZ",
+    "clues": [
+      "Işıklar açılınca hep birlikte bağırılan söz",
+      "Beklenmedik güzel olay",
+      "Önceden söylenirse bozulan şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "BAYRAM",
+    "clues": [
+      "El öpülüp şeker toplanan gün",
+      "Yeni ayakkabıyla uyunan gecenin sabahı",
+      "Dargınların barıştığı günler"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HARÇLIK",
+    "clues": [
+      "Bayramda el öpünce alınan para",
+      "Çocuğa her hafta verilen para",
+      "Okul kantininde harcanan para"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TORUN",
+    "clues": [
+      "Dedenin çocuğunun çocuğu",
+      "Anneannenin en çok şımarttığı kişi",
+      "Ninenin el işi ördüğü küçük akraba"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KARDEŞ",
+    "clues": [
+      "Aynı anne babanın öbür çocuğu",
+      "Odayı ve oyuncağı paylaşmak zorunda kalınan kişi",
+      "Abla ya da abinin küçüğü"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KUZEN",
+    "clues": [
+      "Teyzenin veya amcanın çocuğu",
+      "Bayramda bahçede birlikte oynanan akraba",
+      "Halanın oğlu senin neyin olur sorusunun cevabı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "TEYZE",
+    "clues": [
+      "Annenin kız kardeşi",
+      "Sokakta yaşlı kadına söylenen hitap",
+      "Kuzenin anne tarafındaki annesi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DAYI",
+    "clues": [
+      "Annenin erkek kardeşi",
+      "Torpilli olanın arkasındaki akraba",
+      "Yeğenin anne tarafındaki erkek büyüğü"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HALA",
+    "clues": [
+      "Babanın kız kardeşi",
+      "Baba tarafından kuzenin annesi",
+      "Amcanın kız kardeşi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "AMCA",
+    "clues": [
+      "Babanın erkek kardeşi",
+      "Sokakta yaşlı erkeğe söylenen hitap",
+      "Baba tarafından kuzenin babası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DEDE",
+    "clues": [
+      "Babanın babası",
+      "Torununu dizine oturtan yaşlı erkek",
+      "Aile soyağacında babanın üstünde yazan kişi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "NİNE",
+    "clues": [
+      "Büyükanne",
+      "Kırmızı Başlıklı Kız'ın ziyarete gittiği kişi",
+      "Torununa çorap ören yaşlı kadın"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "GELİN",
+    "clues": [
+      "Düğünde beyaz giyen kişi",
+      "Buketini arkaya atan kişi",
+      "Kaynananın oğlunun eşi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "DAMAT",
+    "clues": [
+      "Düğünde gelinin yanındaki erkek",
+      "Kız istemeye gelip tuzlu kahve içen kişi",
+      "Kayınpederin kızının eşi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "HAVUZ",
+    "clues": [
+      "Bahçedeki yüzme yeri",
+      "Klor kokan yüzme yeri",
+      "Derin tarafına yalnız yüzme bilenin girdiği yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PLAJ",
+    "clues": [
+      "Şezlong ve şemsiyelerin dizildiği kıyı",
+      "Yazın kumda güneşlenilen yer",
+      "Kumdan kalelerin yapıldığı yer"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KULE",
+    "clues": [
+      "Galata'da ve Pisa'da ünlüsü olan yüksek yapı",
+      "Masal prensesinin saçını sarkıttığı yüksek yapı",
+      "Havalimanında uçaklara iniş izni verilen yapı"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KAMP",
+    "clues": [
+      "Çadır kurularak yapılan tatil",
+      "Akşamı ateş başında geçen doğa gezisi",
+      "Futbol takımının sezon öncesi gittiği hazırlık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ÇADIR",
+    "clues": [
+      "Kampta içinde uyunan bez barınak",
+      "Sirk gösterisinin yapıldığı büyük örtü",
+      "Kazıklarla yere sabitlenen barınak"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "PİKNİK",
+    "clues": [
+      "Hafta sonu çimde sofra kurma eğlencesi",
+      "Mangal ve semaverle ormana gidilen gezi",
+      "Karıncaların davetsiz geldiği açık hava sofrası"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "FENER",
+    "clues": [
+      "Elektrik kesilince aranan el ışığı",
+      "Gemilere yol gösteren kıyı ışığı",
+      "Kampta geceleri kafaya da takılan ışık"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "MERDANE",
+    "clues": [
+      "Hamur açmaya yarayan silindir",
+      "Oklavanın kalın kardeşi",
+      "Kurabiye hamurunu düzleyen mutfak aracı"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "KURABİYE",
+    "clues": [
+      "Bayram tepsisinde pudra şekerli hamur işi",
+      "Un ve yağla yapılıp ağızda dağılan tatlı",
+      "Çocukların kavanozdan aşırdığı hamur işi"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "KIYMA",
+    "clues": [
+      "Köftenin ana malzemesi",
+      "Kasabın makineden geçirdiği et",
+      "Lahmacunun üstüne sürülen harcın eti"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "SALÇA",
+    "clues": [
+      "Yemeğe renk veren domates ezmesi",
+      "Yazın damlarda güneşte kurutulan kırmızı ezme",
+      "Ekmeğe sürülüp sokakta yenen kırmızı şey"
+    ],
+    "difficulty": 1
+  },
+  {
+    "word": "ERİŞTE",
+    "clues": [
+      "Evde kesilip kurutulan ev makarnası",
+      "Yaz sonu kadınların birlikte kestiği hamur",
+      "Cevizlisi yapılan şerit şerit hamur"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "TOPLANTI",
+    "clues": [
+      "\"Bu bir e-posta olabilirdi\" denilen iş görüşmesi",
+      "Velilerin okula çağrıldığı buluşma",
+      "Masanın etrafında gündem konuşulan buluşma"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "RANDEVU",
+    "clues": [
+      "Doktora gitmeden önce alınan saat",
+      "Kuaförün deftere yazdığı saat",
+      "İki kişinin buluşmak üzere sözleşmesi"
+    ],
+    "difficulty": 2
+  },
+  {
+    "word": "MOLA",
+    "clues": [
+      "Uzun yolda çay içilen durak zamanı",
+      "Basketbolda koçun T işaretiyle istediği şey",
+      "Yorulan işçinin hak ettiği kısa ara"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "BAHANE",
+    "clues": [
+      "Ödevini yapmayanın ürettiği şey",
+      "\"Trafik vardı\" sözünün asıl adı",
+      "Gitmek istemeyenin arayıp bulduğu neden"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "DEDİKODU",
+    "clues": [
+      "Üçüncü kişi odadan çıkınca başlayan sohbet",
+      "Mahallede en hızlı yayılan şey",
+      "\"Bende kalsın\" denilip herkese anlatılan söz"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "ŞAKA",
+    "clues": [
+      "Nisanın ilk gününün geleneği",
+      "Alınganın kaldıramadığı söz",
+      "Dozu kaçınca küstüren söz"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TORPİL",
+    "clues": [
+      "İşe girerken tanıdığın yaptığı iyilik",
+      "Bayramda çocukların patlattığı gürültülü şey",
+      "Sırada bekleyeni kızdıran kayırma"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "UĞUR",
+    "clues": [
+      "Nazar boncuğundan beklenen şey",
+      "Dört yapraklı yoncanın getirdiği",
+      "Kırmızı kanatlı benekli böceğin ilk adı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "NAZAR",
+    "clues": [
+      "Mavi boncuğun kovduğu şey",
+      "\"Maşallah\" demeyenin değdirdiği",
+      "Kurşun döktürenin korktuğu bakış"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "DİLEK",
+    "clues": [
+      "Pasta mumunu üflerken tutulan",
+      "Yıldız kayınca gözü kapatıp geçirilen istek",
+      "Lambadan çıkan cinin üç tane verdiği şey"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "BÜYÜ",
+    "clues": [
+      "Gece on ikide bozulup arabayı balkabağı yapan",
+      "Harry Potter'ın okulda öğrendiği",
+      "Uyuyan Güzel'i yüz yıl uyutan şey"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TUZAK",
+    "clues": [
+      "Farenin peynir sandığı şey",
+      "Evde Tek Başına'daki çocuğun hırsızlara kurduğu",
+      "Kolay görünen sorunun içindeki tehlike"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "İPUCU",
+    "clues": [
+      "Dedektifin peşinde olduğu küçük iz",
+      "Şu an okuduğun cümlenin adı",
+      "Bulmacada takılanın istediği yardım"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "CEVAP",
+    "clues": [
+      "Bu kutulara yazman beklenen şey",
+      "Sorunun beklediği karşılık",
+      "Aramana geri dönmeyenden alamadığın şey"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "BULMACA",
+    "clues": [
+      "Şu anda çözdüğün şey",
+      "Gazetenin arka sayfasındaki oyun",
+      "Boş kareleri doldurma uğraşı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "HARF",
+    "clues": [
+      "Bu karelerin her birine sığan şey",
+      "Alfabede yirmi dokuz tane olan",
+      "Göz doktorunun duvarda okuttuğu"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KELİME",
+    "clues": [
+      "Boşlukla ayrılan anlamlı parça",
+      "Sözlükte sıra sıra dizilenlerden biri",
+      "Papağanın birkaç tanesini tekrarladığı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "VİRGÜL",
+    "clues": [
+      "Cümlede nefes aldıran işaret",
+      "\"Oku baban gibi\" sözünün anlamını değiştiren işaret",
+      "Noktalı olanı da bulunan küçük kıvrık"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "NOKTA",
+    "clues": [
+      "İ'nin tepesinde olup I'da olmayan",
+      "Cümleyi bitiren en küçük işaret",
+      "Üçü yan yana gelince sözü yarım bırakan"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "ALFABE",
+    "clues": [
+      "Birinci sınıfın ilk kitabı",
+      "A ile başlayıp Z ile biten dizi",
+      "1928'de Türkiye'de değişen"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "SÖZLÜK",
+    "clues": [
+      "Anlamı bilinmeyen için açılan başvuru eseri",
+      "A'dan başlayıp Z'de biten kalın eser",
+      "Yabancı dil öğrenenin çantasındaki yardımcı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "ATASÖZÜ",
+    "clues": [
+      "\"Damlaya damlaya göl olur\" gibi",
+      "Söyleyeni belli olmayan öğüt",
+      "Dedelerin konuşmaya bir tane sıkıştırdığı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "SAKAL",
+    "clues": [
+      "Noel Baba'nın beyaz olanı",
+      "Tıraş olmayınca çıkan",
+      "Dedenin torunun yüzüne batan yeri"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "BIYIK",
+    "clues": [
+      "Kedinin dar yerden geçerken ölçü aldığı",
+      "Barış Manço'nun yüzünün simgesi",
+      "Süt içince üst dudakta geçici olarak beliren"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "GAMZE",
+    "clues": [
+      "Gülünce yanakta beliren çukur",
+      "Yüzde iki tane olabilen tatlı girinti",
+      "Çocuğu daha sevimli yapan yanak izi"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "HORLAMA",
+    "clues": [
+      "Eşini başka odaya gönderen gece sesi",
+      "Uyuyanın farkında olmadığı gürültü",
+      "Yan dönünce bazen kesilen ses"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "HIÇKIRIK",
+    "clues": [
+      "Su içerek ya da korkutularak geçirilen şey",
+      "Birinin seni andığına yorulan ses",
+      "Ağlamanın sonunda kesik kesik gelen ses"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "SAKLAMBAÇ",
+    "clues": [
+      "Yüze kadar sayılıp \"Sobe\" denilen oyun",
+      "Dolabın içine girmenin mantıklı olduğu oyun",
+      "Bulunmamak için nefes tutulan oyun"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KÖREBE",
+    "clues": [
+      "Gözü bağlı oynanan oyun",
+      "Yakaladığını elle tanımaya çalışılan oyun",
+      "Ebenin hiçbir şey görmediği oyun"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "UÇURTMA",
+    "clues": [
+      "İple tutulup rüzgâra bırakılan",
+      "İpi kopunca ağlatan oyuncak",
+      "Kuyruğu olan ama hayvan olmayan şey"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TOPAÇ",
+    "clues": [
+      "İp sarılıp fırlatılınca kendi çevresinde dönen",
+      "Durunca yan yatan eski oyuncak",
+      "Beyblade'in dedesi"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "MİSKET",
+    "clues": [
+      "Sokakta çömelip parmakla vurulan cam top",
+      "Ankara'nın ünlü oyun havası",
+      "Kesede biriktirilen renkli küçük toplar"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "YAPBOZ",
+    "clues": [
+      "Son parçası hep kayıp olan oyun",
+      "Kenarlardan başlanarak tamamlanan resim",
+      "Bin parçayla gelen sabır işi"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "OKEY",
+    "clues": [
+      "Dört kişinin ıstakayla oynadığı oyun",
+      "Kahvede taşların şakırdadığı oyun",
+      "\"Tamam\" anlamında da kullanılan oyun adı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TAVLA",
+    "clues": [
+      "İki kişinin pul ve zarla oynadığı oyun",
+      "Kaybedenin koltuğunun altına verilen",
+      "\"Şeş beş\" sesinin geldiği oyun"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "PİYANGO",
+    "clues": [
+      "Yılbaşı gecesi milyonları heyecanlandıran çekiliş",
+      "Bilet alıp hayal kurduran şans oyunu",
+      "Kime vuracağı belli olmayan ikramiye"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KUMAR",
+    "clues": [
+      "Kazananın hep kasa olduğu oyun",
+      "Las Vegas'ın ünlü olduğu şey",
+      "Alışkanlığı evi barkı götüren oyun"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "ALTIN",
+    "clues": [
+      "Düğünde yakaya takılan",
+      "Olimpiyatta birincinin madalyası",
+      "Çeyreği ve gramı olan yatırım"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "GÜMÜŞ",
+    "clues": [
+      "İkincinin kazandığı madalya",
+      "Söz bu ise sükût altındır denilen metal",
+      "Kararınca parlatılan takı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "İNCİ",
+    "clues": [
+      "İstiridyenin içinden çıkan",
+      "Van Gölü'nün kefali ile anılan takı",
+      "Dişleri övmek için benzetilen beyaz"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "ELMAS",
+    "clues": [
+      "En sert doğal taş",
+      "Kömürle aynı maddeden oluşan değerli taş",
+      "Tek taş yüzüğün parlayan kısmı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "BRONZ",
+    "clues": [
+      "Üçüncünün boynuna takılan",
+      "Yazın plajdan dönenin ten rengi",
+      "Heykeltıraşın döktüğü metal"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KÖPÜK",
+    "clues": [
+      "Türk kahvesinin üstünde aranan",
+      "Berberin yüze sürdüğü beyazlık",
+      "Bebeği küvette mutlu eden beyazlık"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TELVE",
+    "clues": [
+      "Falcının baktığı şey",
+      "Fincanın dibinde kalan",
+      "Kahveyi bitirince içilmeyen kısım"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "DEMLİK",
+    "clues": [
+      "Çaydanlığın üst katı",
+      "Poşet çayın işsiz bıraktığı kap",
+      "Tavşan kanı rengin hazırlandığı kap"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KAHKAHA",
+    "clues": [
+      "İyi bir fıkranın sonunda duyulan",
+      "Komedi filminde salondan yükselen ses",
+      "Gülmenin en gürültülüsü"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "FIKRA",
+    "clues": [
+      "Temel ile Dursun'un başrolde olduğu",
+      "Sonunu unutanın anlatamadığı",
+      "Nasrettin Hoca'nın adıyla anılan kısa anlatı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "SELFİE",
+    "clues": [
+      "Kolunu uzatıp kendini çekme işi",
+      "Çubuğu bile satılan poz",
+      "Ön kamerayla yapılan"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "HAYRAN",
+    "clues": [
+      "Ünlünün kapısında imza bekleyen",
+      "Konserde her şarkıyı ezbere söyleyen",
+      "Odasının duvarını posterlerle dolduran kişi"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "MAGAZİN",
+    "clues": [
+      "Ünlülerin kimle yemek yediğini yazan basın",
+      "Kuaförde okunan haber türü",
+      "Paparazzilerin çalıştığı alan"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "SOYADI",
+    "clues": [
+      "Türkiye'de 1934'te herkesin aldığı",
+      "Kapı zilinde yazan",
+      "Futbolcunun formasının arkasındaki"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "İMZA",
+    "clues": [
+      "Sözleşmenin altına atılan",
+      "Hayranın ünlüden istediği",
+      "Herkesin kendine özgü karaladığı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "NÖBET",
+    "clues": [
+      "Eczanenin gece açık kalma sırası",
+      "Askerin uykusuz beklediği görev",
+      "Doktorun hastanede geçirdiği uzun gece"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "MESAİ",
+    "clues": [
+      "Akşam altıda biten",
+      "Patronun \"Kalabilir misin?\" diye uzattığı",
+      "Fazlasının ücreti istenen"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "İSTİFA",
+    "clues": [
+      "Çalışanın patrona verdiği son dilekçe",
+      "Taraftarın kötü giden maçta yönetime bağırdığı",
+      "Kendi isteğiyle işten ayrılma"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "TERFİ",
+    "clues": [
+      "Çalışanın unvanını ve maaşını yükselten haber",
+      "Müdür yardımcısının beklediği",
+      "Kutlaması iş arkadaşlarına ısmarlanan başarı"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "EMEKLİ",
+    "clues": [
+      "Artık alarm kurmasına gerek olmayan",
+      "İkramiyesiyle yazlık alan",
+      "Parkta sabahları satranç oynayan"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "KAPICI",
+    "clues": [
+      "Sabah ekmeği dairelere dağıtan",
+      "Apartmanı herkesten iyi tanıyan",
+      "Kemal Sunal'ın bir filmde kralı olduğu meslek"
+    ],
+    "difficulty": 3
+  },
+  {
+    "word": "YÖNETİCİ",
+    "clues": [
+      "Apartmanda aidat toplayan",
+      "Aşağıya kâğıt asıp \"Lütfen\" diye başlayan",
+      "Toplantıda en başta oturan"
     ],
     "difficulty": 3
   }
