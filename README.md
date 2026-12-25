@@ -33,6 +33,7 @@ Bunu iki katman korur:
 
 - `vercel.json` içindeki haftalık cron `GET /api/cron/generate` ucunu çağırır
   (`Authorization: Bearer $CRON_SECRET`). Havuz 30 günün altına inmişse 21 gün üretir.
+  Her koşuda, bankadan çıkarılmış kelime taşıyan oynanmamış ileri günleri de yeniler.
 - `GET /api/health` yanıtındaki `daysAhead` alanı izlemeye açıktır; `npm run db:stats`
   aynı bilgiyi terminalde verir.
 

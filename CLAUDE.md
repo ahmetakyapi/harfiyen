@@ -45,8 +45,8 @@ Bu kural sahibinin tüm repolarında geçerli (9 Ekim 2026).
 - Kelime bankası (`content/word-bank.json`): cevap herkesin bildiği günlük bir
   kelime olur (Aralık 2026, sahibinin isteği). Zorluk kelimeden değil dolaylı
   ipucundan gelir; eski dil, meslek ve uzmanlık terimi eklenmez. Her kelimeye üç
-  ipucu yazılır. Banka değişikliği yalnız yeni üretilen günlere yansır, üretilmiş
-  günler için `npm run regenerate:future`.
+  ipucu yazılır. Çıkarılan kelimeyi taşıyan oynanmamış ileri günleri haftalık cron
+  yerinde yeniler (`refreshStalePuzzles`); hepsi için `npm run regenerate:future`.
 - Üreteç ayarı değiştirilecekse önce `npm run generator:stats` ile ölç.
 - Mimari adlar İngilizce (rota/API/enum: easy|medium|hard); UI metinleri Türkçe.
   Rotalar: `/`, `/play/[date]/[difficulty]`, `/leaderboard`, `/profile/[username]`,

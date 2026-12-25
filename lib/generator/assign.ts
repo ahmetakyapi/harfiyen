@@ -1,9 +1,9 @@
-import { and, eq, gte, lt } from 'drizzle-orm';
+import { and, asc, eq, gt, gte, lt, lte, ne, notExists } from 'drizzle-orm';
 import type { BankEntry } from '@/lib/content';
 import { addDays } from '@/lib/date';
 import type { Db } from '@/lib/db';
 import { wordHash } from '@/lib/hash';
-import { puzzles } from '@/lib/schema';
+import { playSessions, puzzles } from '@/lib/schema';
 import { DIFFICULTIES, type Difficulty, hashKey } from '@/lib/types';
 import { generateWithRetries, type GeneratedPuzzle } from './generator';
 
@@ -92,4 +92,61 @@ export async function assignPuzzles(db: Db, opts: {
     }
   }
   return { created, skipped };
+}
+
+/**
+ * Bankadan çıkarılmış bir kelimeyi taşıyan İLERİ günlerin bulmacalarını yeni
+ * bankayla yerinde yeniler. Banka değişince üretilmiş günler eski kelimelerle
+ * kalıyordu.
+ *
+ * Satır silinmez, güncellenir: üretim yarıda kalsa bile hiçbir gün boş kalmaz.
+ * Bugün, geçmiş ve oynanmış bulmacalar değişmez; oynanmamışlık koşulu
+ * güncellemenin içindedir, arada başlayan bir oyun da korunur.
+ */
+export async function refreshStalePuzzles(db: Db, opts: {
+  bank: BankEntry[]; today: string; budgetMs: number;
+}): Promise<{ stale: number; refreshed: number }> {
+  const deadline = Date.now() + opts.budgetMs;
+  const known = new Set(opts.bank.map((e) => e.word));
+  const unplayed = notExists(
+    db.select({ id: playSessions.id }).from(playSessions).where(eq(playSessions.puzzleId, puzzles.id)),
+  );
+  const future = await db.select({
+    id: puzzles.id, date: puzzles.date, difficulty: puzzles.difficulty, words: puzzles.words,
+  }).from(puzzles).where(and(gt(puzzles.date, opts.today), unplayed)).orderBy(asc(puzzles.date));
+  const stale = future.filter((p) => (p.words as string[]).some((w) => !known.has(w)));
+
+  let refreshed = 0;
+  for (const p of stale) {
+    if (Date.now() >= deadline) break;
+    // Komşu günler zaten üretilmiş: tekrar penceresi iki yöne de bakar.
+    const near = await db.select({ date: puzzles.date, words: puzzles.words }).from(puzzles)
+      .where(and(
+        gte(puzzles.date, addDays(p.date, -REPEAT_WINDOW_DAYS)),
+        lte(puzzles.date, addDays(p.date, REPEAT_WINDOW_DAYS)),
+        ne(puzzles.id, p.id),
+      ));
+    let generated: GeneratedPuzzle | null = null;
+    for (const days of FALLBACK_WINDOWS) {
+      const from = addDays(p.date, -days);
+      const to = addDays(p.date, days);
+      const exclude = new Set(
+        near.filter((n) => n.date >= from && n.date <= to).flatMap((n) => n.words as string[]),
+      );
+      try {
+        generated = generateWithRetries({
+          difficulty: p.difficulty, bank: opts.bank, seed: seedFor(p.date, p.difficulty, 2), exclude,
+        });
+        break;
+      } catch {
+        // bu pencereyle üretilemedi; daraltıp yeniden dene
+      }
+    }
+    if (!generated) continue; // eski bulmaca yerinde kalır, gün boşalmaz
+    const updated = await db.update(puzzles)
+      .set(await buildPuzzleRow(generated, p.date, p.difficulty))
+      .where(and(eq(puzzles.id, p.id), unplayed)).returning({ id: puzzles.id });
+    refreshed += updated.length;
+  }
+  return { stale: stale.length, refreshed };
 }

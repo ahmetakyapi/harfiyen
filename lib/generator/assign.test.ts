@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { and, eq } from 'drizzle-orm';
 import { loadBank } from '@/lib/content';
-import { puzzles } from '@/lib/schema';
+import { playSessions, puzzles } from '@/lib/schema';
 import { DIFFICULTIES } from '@/lib/types';
 import { createTestDb } from '@/tests/helpers/testDb';
-import { assignPuzzles, buildPuzzleRow } from './assign';
+import { assignPuzzles, buildPuzzleRow, refreshStalePuzzles } from './assign';
 import { generateWithRetries } from './generator';
 
 const bank = loadBank();
@@ -128,5 +128,32 @@ describe('assignPuzzles', () => {
     // ise persisted satırın kelimelerini `sameDay`e tohumladığı için `bait`i
     // medium'un havuzundan tamamen çıkarır.
     expect(mediumWords).not.toContain(bait);
+  });
+});
+
+describe('refreshStalePuzzles', () => {
+  it('yalnız eski kelimeli, oynanmamış ileri günleri yerinde yeniler', async () => {
+    const db = await createTestDb();
+    await assignPuzzles(db, { bank, startDate: '2026-07-21', days: 4 });
+    const set = (date: string) => db.update(puzzles).set({ words: ['TEENNİ'] })
+      .where(and(eq(puzzles.date, date), eq(puzzles.difficulty, 'easy'))).returning({ id: puzzles.id });
+    await set('2026-07-21'); // bugün
+    await set('2026-07-22'); // yenilenecek
+    const [played] = await set('2026-07-23'); // oynanmış
+    await db.insert(playSessions).values({ puzzleId: played.id, anonId: 'x' });
+    const before = await db.select().from(puzzles);
+
+    const opts = { bank, today: '2026-07-21', budgetMs: 60_000 };
+    expect(await refreshStalePuzzles(db, { ...opts, budgetMs: 0 })).toEqual({ stale: 1, refreshed: 0 });
+    expect(await refreshStalePuzzles(db, opts)).toEqual({ stale: 1, refreshed: 1 });
+    expect(await refreshStalePuzzles(db, opts)).toEqual({ stale: 0, refreshed: 0 });
+
+    const after = new Map((await db.select().from(puzzles)).map((p) => [p.id, p]));
+    expect(after.size).toBe(before.length);
+    const changed = before.filter((p) => after.get(p.id)?.publicId !== p.publicId);
+    expect(changed.map((p) => [p.date, p.difficulty])).toEqual([['2026-07-22', 'easy']]);
+    const row = after.get(changed[0].id);
+    expect((row?.words as string[]).length).toBe((row?.entries as unknown[]).length);
+    expect(await db.select().from(playSessions)).toHaveLength(1);
   });
 });

@@ -3,7 +3,7 @@ import { desc, gte, sql } from 'drizzle-orm';
 import { loadBank } from '@/lib/content';
 import { addDays, gameDay } from '@/lib/date';
 import { getDb } from '@/lib/db';
-import { assignPuzzles } from '@/lib/generator/assign';
+import { assignPuzzles, refreshStalePuzzles } from '@/lib/generator/assign';
 import { puzzles } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +17,10 @@ const MIN_DAYS_AHEAD = 30;
 // penceresi altında bulmaca başına ~2,5 sn (npx tsx scripts/generator-stats.ts
 // ve 30 günlük simülasyon). 21 gün ≈ 160 sn — maxDuration'ın altında kalır.
 const GENERATE_DAYS = 21;
+// Eski kelimeli günlerin yenilenmesine ayrılan süre. Üretim de yapılacaksa kısa
+// tutulur ki ikisi birlikte maxDuration'a sığsın; kalanlar sonraki koşuda.
+const REFRESH_MS = 200_000;
+const REFRESH_WITH_GENERATE_MS = 60_000;
 
 /**
  * Bulmaca havuzu tükenirse site sessizce boşalır ve — daha kötüsü — o gün
@@ -44,8 +48,12 @@ export async function GET(req: Request): Promise<NextResponse> {
   ]);
 
   const ahead = Number(daysAhead);
+  const refresh = await refreshStalePuzzles(db, {
+    bank: loadBank(), today,
+    budgetMs: ahead >= MIN_DAYS_AHEAD ? REFRESH_MS : REFRESH_WITH_GENERATE_MS,
+  });
   if (ahead >= MIN_DAYS_AHEAD) {
-    return NextResponse.json({ ok: true, skipped: true, daysAhead: ahead });
+    return NextResponse.json({ ok: true, skipped: true, daysAhead: ahead, refresh });
   }
 
   const startDate = latest ? addDays(latest.date, 1) : today;
@@ -53,5 +61,5 @@ export async function GET(req: Request): Promise<NextResponse> {
     bank: loadBank(), startDate, days: GENERATE_DAYS,
   });
   console.warn(`[harfiyen] cron üretim: ${startDate} → ${result.created} bulmaca (havuz ${ahead} gündü)`);
-  return NextResponse.json({ ok: true, startDate, daysAhead: ahead, ...result });
+  return NextResponse.json({ ok: true, startDate, daysAhead: ahead, refresh, ...result });
 }
